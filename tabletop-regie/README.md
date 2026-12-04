@@ -4,6 +4,8 @@ Eine lokale Regie-App zum Durchführen von BCM-Tabletop-Übungen (Krisensimulati
 mit Live-Timer, Rollen, Bühnen-/Moderatoransicht, E-Mail-Benachrichtigungen an
 einzelne Rollen und Teilnahme-Urkunden per E-Mail (kein Ausdrucken nötig).
 
+**Schnellstart:** [KURZANLEITUNG.md](KURZANLEITUNG.md) – starten, Übung einrichten, durchführen, abschließen (eine Seite).
+
 **Eigenständiges Tool, getrennt vom [BCM Starter Kit](../README.md).** Es teilt
 weder Datenmodell noch Code mit dem Starter Kit — beide laufen unabhängig
 nebeneinander.
