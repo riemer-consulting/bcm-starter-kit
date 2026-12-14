@@ -45,7 +45,7 @@ Most Business Continuity Management tooling falls into one of two categories: ex
 - **Encrypted at rest** *(2.5.0)* — everything the app keeps in the browser (workbook, version history, automatic backups, recovery data) is encrypted with AES-256-GCM under a random data key that is itself protected by your password (PBKDF2-SHA-256, 600,000 iterations). Lock button, automatic lock after inactivity, password change; tampered entries are detected and quarantined. Other local HTML files can no longer read your BCM data from the shared browser storage.
 - **Strict Content-Security-Policy** *(2.5.0)* — no inline JavaScript at all: scripts run only via the SHA-256 hash of the single application script (no `'unsafe-inline'`, no `'unsafe-eval'`), no script-initiated network access, no frames, plugins or form targets. Imported data can never become executable code.
 - **Encrypted export for sharing** — password-protected export (AES-GCM, PBKDF2 600,000 iterations, Web Crypto API) for channels you don't fully trust; unencrypted exports are clearly marked `_UNVERSCHLUESSELT`.
-- **140 built-in self-tests** plus an automated test suite (static checks, 25 browser scenarios in Chromium and WebKitGTK) — see [`test/README.md`](test/README.md).
+- **140 built-in self-tests** plus an automated test suite (static checks, 25 browser scenarios in Chromium and WebKitGTK) — see [`test/README.md`](https://github.com/riemer-consulting/bcm-starter-kit/blob/main/test/README.md).
 - **Review Center** *(2.4.0)* — plans, tracks and prioritizes recurring reviews (process, BIA, emergency operations, resources) per process, with deterministically computed overdue/upcoming flags and no opaque scoring. Each review type can have its own optional review-cycle policy (3/6/12/24 months, custom, or event-driven) — no due date is ever invented when no policy is set.
 - **Measures management 2.0** *(2.4.0)* — measures now track where they came from (review, parking lot, quality finding, resilience check, or manual), a six-value status model (open/planned/in progress/blocked/done/discarded — "done" still never implies "effective"), and plausibility hints (blocked without a reason, done without effectiveness proof).
 - **BCM Timeline** *(2.4.0)* — a filterable, chronological view of business-relevant BCM events (process created, reviews planned/started/completed, measures created/completed, effectiveness checked, criticality/MTA/RTO/RPO/emergency-operations changes, versions and releases), derived entirely from existing timestamped data rather than a separate audit log.
@@ -64,7 +64,7 @@ No server, no build step, no dependencies to install. See [`docs/quickstart.md`]
 
 A separate, independent tool for running live BCM tabletop exercises (crisis simulations) — see [`tabletop-regie/README.md`](tabletop-regie/README.md). It shares no code or data model with BCM Starter Kit above; both just happen to live in the same repository.
 
-To start either tool, run `start.sh` (macOS/Linux) or `start.bat` (Windows) in the repository root and pick one from the menu — it either opens `bcm-starter-kit.html` directly, or starts the Tabletop-Regie server for you.
+To start either tool, run `start.sh` (macOS/Linux) or `start.bat` (Windows) in the repository root (repository checkout only — the release ZIP contains just the BCM Starter Kit) and pick one from the menu — it either opens `bcm-starter-kit.html` directly, or starts the Tabletop-Regie server for you.
 
 ### Try the demo workbook
 
@@ -88,7 +88,7 @@ By default, your workbook is kept **encrypted** in the browser's local storage o
 | PDF export (via browser print) | ✅ | ✅ | ✅ |
 | Encrypted export/import (Web Crypto API) | ✅ | ✅ | ✅ |
 
-A recent desktop browser is recommended; the interface is not optimized for small mobile screens. Automated tests for 2.5.0 ran in Chromium and in WebKitGTK (the WebKit engine, not Apple Safari); Firefox and Safari could not be tested automatically in the build environment — see [`audit/23_BROWSER_COMPATIBILITY.md`](audit/23_BROWSER_COMPATIBILITY.md).
+A recent desktop browser is recommended; the interface is not optimized for small mobile screens. Automated tests for 2.5.0 ran in Chromium and in WebKitGTK (the WebKit engine, not Apple Safari); Firefox and Safari could not be tested automatically in the build environment — see [`audit/23_BROWSER_COMPATIBILITY.md`](https://github.com/riemer-consulting/bcm-starter-kit/blob/main/audit/23_BROWSER_COMPATIBILITY.md).
 
 ## License
 
@@ -106,7 +106,7 @@ Contributions are welcome — bug reports, documentation improvements, and pull 
 
 ## Roadmap
 
-BCM Starter Kit was considered **functionally complete** for its original 2.x scope. Version **2.4.0 "Governance & Lifecycle"** completes the ongoing BCM lifecycle on top of that — Review Center, review cycles, Measures management 2.0, BCM Timeline, and the Governance Dashboard — see [`roadmap/RELEASE_2_4.md`](roadmap/RELEASE_2_4.md). Beyond 2.4, there is no committed roadmap of further new business features; a possible 2.5 is scoped to Reporting & Compliance only (see [`roadmap/RELEASE_2_5.md`](roadmap/RELEASE_2_5.md)). Other future work is expected to focus on:
+BCM Starter Kit was considered **functionally complete** for its original 2.x scope. Version **2.4.0 "Governance & Lifecycle"** completes the ongoing BCM lifecycle on top of that — Review Center, review cycles, Measures management 2.0, BCM Timeline, and the Governance Dashboard — see [`roadmap/RELEASE_2_4.md`](https://github.com/riemer-consulting/bcm-starter-kit/blob/main/roadmap/RELEASE_2_4.md). Beyond 2.4, there is no committed roadmap of further new business features; a possible 2.5 is scoped to Reporting & Compliance only (see [`roadmap/RELEASE_2_5.md`](https://github.com/riemer-consulting/bcm-starter-kit/blob/main/roadmap/RELEASE_2_5.md)). Other future work is expected to focus on:
 
 - Documentation and translation improvements — the application's own interface is German-only, and there is no internationalization infrastructure in place today
 - Additional demo/example workbooks
@@ -136,8 +136,8 @@ See [SECURITY.md](SECURITY.md) for how to report a vulnerability and [SUPPORT.md
 - [Architecture](docs/architecture.md) — how the application is built
 - [Data Storage & Privacy](docs/data-storage-and-privacy.md)
 - [Release Process](docs/release-process.md) — reproducible build, checksums, SBOM, verification
-- [Tests](test/README.md) — how to run all checks locally (identical to CI)
-- [Audit documents](audit/00_EXECUTIVE_SUMMARY.md) — security/privacy audit and the v2.5.0 hardening (from [`audit/18_SECURITY_HARDENING_CONCEPT.md`](audit/18_SECURITY_HARDENING_CONCEPT.md))
+- [Tests](https://github.com/riemer-consulting/bcm-starter-kit/blob/main/test/README.md) — how to run all checks locally (identical to CI)
+- [Audit documents](https://github.com/riemer-consulting/bcm-starter-kit/blob/main/audit/00_EXECUTIVE_SUMMARY.md) — security/privacy audit and the v2.5.0 hardening (from [`audit/18_SECURITY_HARDENING_CONCEPT.md`](https://github.com/riemer-consulting/bcm-starter-kit/blob/main/audit/18_SECURITY_HARDENING_CONCEPT.md))
 - [FAQ](docs/faq.md)
 
 ## Screenshots

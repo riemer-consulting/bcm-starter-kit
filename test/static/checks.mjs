@@ -2,7 +2,7 @@
 /**
  * Statische Sicherheits- und Konsistenzprüfungen (v2.5.0) — ohne Browser.
  *   S-01  CSP: Hash passt zum Skript, genau EIN Skript-Element ohne Attribute
- *   S-02  CSP: script-src ohne 'unsafe-inline'/'unsafe-eval', default-src 'none', connect-src 'none'
+ *   S-02  CSP: script-src ohne 'unsafe-inline'/'unsafe-eval', default-src/connect-src 'none', img-src nur data:, style-src-elem per Hash
  *   S-03  Keine Inline-Event-Handler (on…=) im gesamten Dokument
  *   S-04  Keine dynamische Code-Erzeugung: eval, new Function, setTimeout/setInterval mit String, javascript:-URLs
  *   S-05  Speicher-Schreibzugriffe nur über die freigegebenen Pfade (verschlüsselt, Tresor, Signale, Lizenz-Flag)
@@ -33,10 +33,21 @@ check('S-02', 'CSP-Richtlinie restriktiv', () => {
   const a = analyse(html); const p = Object.fromEntries(a.current.split(';').map(x => x.trim()).filter(Boolean).map(x => { const [k, ...v] = x.split(/\s+/); return [k, v.join(' ')]; }));
   if (!p['script-src'] || /unsafe-inline|unsafe-eval|unsafe-hashes|\*|https?:|data:|blob:/.test(p['script-src'])) fail('script-src zu offen: ' + p['script-src']);
   for (const k of ['default-src', 'connect-src', 'object-src', 'base-uri', 'form-action', 'frame-src', 'worker-src']) if (p[k] !== "'none'") fail(k + ' muss \'none\' sein: ' + p[k]);
-  if (/http:/.test(p['img-src'] || '')) fail('img-src erlaubt http:');
+  if (p['img-src'] !== 'data:') fail('img-src muss ausschließlich data: sein: ' + p['img-src']);
+  if (!/^'sha256-[A-Za-z0-9+/=]+'$/.test(p['style-src-elem'] || '')) fail('style-src-elem muss genau einen Hash enthalten: ' + p['style-src-elem']);
   return a.current;
 });
-check('S-03', 'Keine Inline-Event-Handler', () => { const m = html.match(/\son[a-z]{3,}\s*=\s*\\?["']/gi); if (m) fail(m.length + ' Fundstellen: ' + m.slice(0, 5).join(' ')); return '0 Fundstellen'; });
+check('S-03', 'Keine Inline-Event-Handler', () => {
+  // Markup außerhalb des Skripts: jede Form (auch ohne Anführungszeichen, Review-Befund).
+  const markup = html.slice(0, sStart) + html.slice(sEnd);
+  const m1 = markup.match(/<[a-z][^>]*\son[a-z]{3,}\s*=/gi) || [];
+  // Im Skript erzeugtes Markup (Strings): Tag mit on…=-Attribut, mit oder ohne Anführungszeichen.
+  const m2 = script.match(/<[a-zA-Z][^<>'"`]*\son[a-z]{3,}\s*=/g) || [];
+  const m3 = script.match(/\son[a-z]{3,}\s*=\s*\\?["']/g) || [];
+  const all = m1.concat(m2, m3);
+  if (all.length) fail(all.length + ' Fundstellen: ' + all.slice(0, 5).join(' '));
+  return '0 Fundstellen';
+});
 check('S-04', 'Keine dynamische Code-Erzeugung', () => {
   const pats = [/\beval\s*\(/, /new\s+Function\s*\(/, /set(Timeout|Interval)\s*\(\s*['"`]/, /(href|src|location)\s*[=:]\s*['"`]javascript:/i, /\.innerHTML\s*=\s*[^;]*\bon[a-z]+=/i, /insertAdjacentHTML|document\.write\s*\(/];
   const hits = [];
@@ -55,8 +66,9 @@ check('S-05', 'Speicher-Schreibzugriffe nur über freigegebene Pfade', () => {
   return found.length + ' Schreibstellen, alle freigegeben';
 });
 check('S-06', 'Syntax des App-Skripts', () => {
-  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'bcm-static-')), 'app.js'); fs.writeFileSync(f, script);
-  const r = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' }); if (r.status !== 0) fail(r.stderr.split('\n').slice(0, 4).join(' ')); return 'OK';
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bcm-static-')); const f = path.join(dir, 'app.js'); fs.writeFileSync(f, script);
+  try { const r = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' }); if (r.status !== 0) fail(r.stderr.split('\n').slice(0, 4).join(' ')); return 'OK'; }
+  finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 check('S-07', 'Versionskonsistenz', () => {
   const v = (script.match(/const APP_VERSION = '([^']+)'/) || [])[1];

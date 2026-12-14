@@ -29,6 +29,7 @@ const PW2 = 'Neues-Synthetisches-Passwort-2027';
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const BROWSERS = (opt('--browser', 'chromium') === 'all' ? ['chromium', 'webkitgtk'] : [opt('--browser', 'chromium')]);
+if (BROWSERS.some(b => !['chromium', 'webkitgtk'].includes(b))) { console.error('Unbekannter Browser: ' + BROWSERS.join(',') + ' (erlaubt: chromium, webkitgtk, all)'); process.exit(2); }
 const ONLY = opt('--only', '') ? opt('--only', '').split(',') : null;
 const LEGACY = opt('--legacy', process.env.BCM_LEGACY_HTML || '');
 const REPORT = opt('--report', '');
@@ -111,8 +112,10 @@ T('T-03', 'Kein Klartext im dauerhaften Speicher (Arbeitsstand, Sicherungen, Ver
 });
 T('T-04', 'Fremde lokale HTML-Datei kann aus dem gemeinsamen Speicher keine BCM-Daten lesen', BOTH, async d => {
   await fresh(d); await setup(d); await withDemo(d, 'SYNTH-MARKER-T04');
-  await d.goto(FOREIGN); await sleep(500);
-  const r = await d.eval(() => window.__fremd);
+  // Chromium übernimmt Schreibvorgänge asynchron in den prozessübergreifenden Speicher;
+  // bis zu drei Versuche, damit der Testaufbau nicht vom Timing abhängt.
+  let r = null;
+  for (let i = 0; i < 3; i++) { await sleep(400 * (i + 1)); await d.goto(FOREIGN); await sleep(300); r = await d.eval(() => window.__fremd); if (r && r.keys.includes('bcm_vault_v1')) break; }
   assert(r && r.keys.includes('bcm_vault_v1'), 'Testaufbau: fremde Datei sieht den gemeinsamen Speicher nicht (Ursprung getrennt?)', r && r.keys);
   assert(r.plaintextHits.length === 0 && r.parsedWorkbooks === 0, 'Fremde Datei konnte BCM-Daten lesen', r);
 });
@@ -185,11 +188,12 @@ T('T-09', 'Abbruch der Migration: kein Datenverlust, Fortsetzung nach Neustart, 
 });
 T('T-10', 'Automatische Sperre nach Inaktivität', BOTH, async d => {
   await fresh(d); await setup(d); await withDemo(d, 'SYNTH-MARKER-T10');
-  await d.eval(() => { LAST_ACTIVITY_AT = Date.now() - (AUTOLOCK_MINUTES * 60000 + 2000); return true; });
+  // Review-Befund: wirklich UNGESPEICHERTE Änderung (Autosave noch ausstehend) vor der Sperre.
+  await d.eval(() => { STATE.processes[0].steckbrief.name = 'SYNTH-UNGESPEICHERT-T10'; autosave(); LAST_ACTIVITY_AT = Date.now() - (AUTOLOCK_MINUTES * 60000 + 2000); return true; });
   await waitFor(d, () => !SecureStore.isUnlocked(), 5000, 'Automatische Sperre');
-  assert(await d.eval(() => STATE.processes.length === 0 && !document.body.innerText.includes('SYNTH-MARKER')), 'Daten nach Sperre noch sichtbar');
+  assert(await d.eval(() => STATE.processes.length === 0 && !document.body.innerText.includes('SYNTH-')), 'Daten nach Sperre noch sichtbar');
   await unlock(d);
-  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-MARKER-T10', 'Ungespeicherte Änderungen vor Sperre verloren');
+  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-UNGESPEICHERT-T10', 'Ungespeicherte Änderungen vor Sperre verloren');
 });
 T('T-11', 'Abbruch einer Speicherung (Speicher voll): Fehler sichtbar, kein Klartext, spätere Speicherung klappt', BOTH, async d => {
   await fresh(d); await setup(d); await withDemo(d, 'SYNTH-MARKER-T11');
@@ -373,13 +377,13 @@ T('T-23', 'Fehlerhafter Download bei „Erst sichern, dann bereinigen“: deutli
   assert(/vollständig heruntergeladen/.test(promptText), 'Keine Warnung zur Prüfung des Downloads', promptText);
   assert(await d.eval(() => SecureStore.isUnlocked() && STATE.processes.length > 0) && Object.keys(await d.eval(pg.dump)).includes('bcm_enc_workbook'), 'Abbruch hat Daten gelöscht');
 });
-T('T-24', 'Logo: https-URL geladen (abgefangen), http-URL nicht geladen + Hinweis, hochgeladenes Logo eingebettet', CHR, async d => {
+T('T-24', 'Logo: keine Netzabrufe (auch nicht für https-Adressen), Hinweis bei Altwert, hochgeladenes Logo (data:) angezeigt', CHR, async d => {
   await fresh(d); await setup(d);
-  await d.eval(() => { STATE.meta.logoData = ''; STATE.meta.logoUrl = 'https://logo.example.com/l.png'; render(); return true; }); await sleep(500);
-  assert(d.external.some(u => u.startsWith('https://logo.example.com/')), 'https-Logo nicht angefordert');
-  await d.eval(() => { STATE.meta.logoUrl = 'http://logo.example.com/l.png'; go('settings'); return true; }); await sleep(500);
-  assert(!d.external.some(u => u.startsWith('http://logo.example.com/')), 'http-Logo wurde angefordert');
-  assert(await d.eval(() => document.body.innerText.includes('nur https-Adressen zulässig')), 'Kein Hinweis zur http-Logo-Adresse');
+  await d.eval(() => { STATE.meta.logoData = ''; STATE.meta.logoUrl = 'https://logo.example.com/l.png'; render(); go('settings'); return true; }); await sleep(600);
+  assert(!d.external.some(u => u.includes('logo.example.com')), 'Logo-Adresse wurde aus dem Netz angefordert', d.external);
+  assert(await d.eval(() => document.body.innerText.includes('wird nicht mehr geladen')), 'Kein Hinweis zur früheren Logo-Adresse');
+  await d.eval(() => { STATE.meta.logoData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='; render(); return true; }); await sleep(400);
+  assert(await d.eval(() => Array.from(document.querySelectorAll('img')).some(i => i.src.startsWith('data:image/png') && i.naturalWidth > 0)), 'Hochgeladenes Logo nicht angezeigt');
 });
 T('T-25', 'Ältere Version (echte v2.4.2-Datei): Migration, Koexistenz, paralleles Klartext-Schreiben wird übernommen', CHR, async d => {
   if (!LEGACY || !fs.existsSync(LEGACY)) return 'SKIP: --legacy <v2.4.2-Datei> nicht angegeben';
@@ -397,6 +401,143 @@ T('T-25', 'Ältere Version (echte v2.4.2-Datei): Migration, Koexistenz, parallel
 });
 
 // ---------- Runner ----------
+// ---------- Review-Nachtests (audit/26_INDEPENDENT_REVIEW_V250.md) ----------
+const lockAndWait = async d => { await d.eval(() => { lockVault('manual'); return true; }); await waitFor(d, () => !SecureStore.isUnlocked(), 10000, 'gesperrt'); };
+T('T-26', 'Fremde Datei: gefälschtes Migrations-Flag + Klartext ersetzt weder Arbeitsstand noch Sicherungen (RT-P0/CR-P1-1)', BOTH, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-ORIGINAL-T26');
+  await lockAndWait(d);
+  await d.eval(p => { const v = JSON.parse(localStorage.getItem('bcm_vault_v1')); v.migration = 'pending'; localStorage.setItem('bcm_vault_v1', JSON.stringify(v)); Object.entries(p).forEach(([k, val]) => localStorage.setItem(k, val)); return true; }, legacyPayload('SYNTH-ANGREIFER-T26'));
+  await reload(d); await unlock(d); await sleep(500);
+  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-ORIGINAL-T26', 'Arbeitsstand wurde durch fremde Daten ersetzt', await d.eval(() => STATE.processes[0].steckbrief.name));
+  assert(await d.eval(() => listAutoBackups().every(b => !JSON.stringify(b).includes('SYNTH-ANGREIFER'))), 'Sicherungen durch fremde Daten überschrieben');
+  assert(await d.eval(() => listRecoverySnapshots().some(r => String(SecureStore.get(r.key)).includes('SYNTH-ANGREIFER'))), 'Fremde Daten nicht als getrennte Wiederherstellungsdaten abgelegt');
+  assert(await d.eval(() => !!document.querySelector('[data-notice="legacy-writer"]')), 'Kein Hinweis auf fremde unverschlüsselte Daten', await d.eval(() => { const m = document.querySelector('.modal'); return m ? m.innerText.slice(0, 160) : 'kein Dialog'; }));
+  assert(plaintextHits(await d.eval(pg.dump)).length === 0, 'Klartext bleibt liegen');
+});
+T('T-27', 'Präparierte Daten auf allen Wegen nach STATE (Laden, Recovery, Sicherung, Version) werden wie ein Import geprüft — kein Markup (RT-P1)', BOTH, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-BASIS-T27');
+  const r = await d.eval(async () => {
+    const evil = '<b id="SYNTHB">x</b><img src="data:," id="SYNTHXSS">';
+    const mk = () => { const b = JSON.parse(JSON.stringify(persistableSnapshot())); b.versions = [];
+      b.processes[0].steckbrief.kritikalitaet = evil; b.resources[0].kritikalitaet = evil; b.resources[0].kategorie = evil; b.resources[0].alternative = evil;
+      b.massnahmen[0].status = evil; b.massnahmen[0].prioritaet = evil;
+      const bk = Object.keys(b.processes[0].bia)[0]; b.processes[0].bia[bk].bewertung = evil;
+      if (b.processes[0].resilienz && b.processes[0].resilienz[0]) b.processes[0].resilienz[0].status = evil; return b; };
+    const out = {};
+    const check = label => {
+      const routes = ['dashboard', 'massnahmen', 'cluster', 'quality', 'summary', 'timeline'];
+      let hits = 0; routes.forEach(rt => { try { go(rt); } catch (e) {} hits += document.querySelectorAll('#SYNTHB, #SYNTHXSS').length; });
+      ['steckbrief', 'bia', 'ressourcen', 'resilienz', 'massnahmen'].forEach(tab => { try { go('process', STATE.processes[0].id, tab); } catch (e) {} hits += document.querySelectorAll('#SYNTHB, #SYNTHXSS').length; });
+      out[label] = { hits, krit: STATE.processes[0].steckbrief.kritikalitaet === evil, mstatus: STATE.massnahmen[0] && STATE.massnahmen[0].status === evil };
+    };
+    STATE = loadStateFromRaw(JSON.stringify(mk())); check('laden');
+    await SecureStore.set('recovery_1700000000001', JSON.stringify(mk())); await App.attemptRecoveryAction('recovery_1700000000001'); check('recovery');
+    const b = createAutoBackup('test', mk()); await b.written; await App.restoreAutoBackup(b.slot); check('sicherung');
+    STATE.versions.push({ nr: 9999, createdAt: new Date().toISOString(), bearbeiter: 'SYNTH', kommentar: 'SYNTH', snapshot: JSON.stringify(mk()), checksum: null }); await restoreVersion(9999); check('version');
+    return out;
+  });
+  for (const [k, v] of Object.entries(r)) assert(v.hits === 0 && !v.krit && !v.mstatus, 'Präparierte Werte gelangten ungeprüft in STATE/DOM: ' + k, v);
+  assert(await d.eval(pg.onAttrs) === 0, 'on*-Attribute im DOM');
+});
+T('T-28', 'Passwortwechsel erneuert den Datenschlüssel: alter Schlüsseldatensatz + altes Passwort öffnen neue Daten nicht (CR-P2-1)', BOTH, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-VOR-T28');
+  const oldRec = await d.eval(() => localStorage.getItem('bcm_vault_v1'));
+  await d.eval((a, b) => { App.openChangePassword(); document.getElementById('vault-old-pw').value = a; document.getElementById('vault-pw').value = b; document.getElementById('vault-pw2').value = b; App.confirmChangePassword(); return true; }, PW, PW2);
+  await waitFor(d, () => !document.getElementById('vault-change-submit'), 30000, 'Passwortwechsel');
+  await d.eval(async () => { STATE.processes[0].steckbrief.name = 'SYNTH-NACH-T28'; autosave(); await flushAutosaveNow(); await SecureStore.flush(); return true; });
+  const r = await d.eval(async (rec, pw) => { const old = JSON.parse(rec); const cur = JSON.parse(localStorage.getItem('bcm_vault_v1')); const dek = await importDek(await unwrapDekRaw(old, pw));
+    let readable = false; try { await openEnvelope(dek, old.id, 'workbook', localStorage.getItem('bcm_enc_workbook')); readable = true; } catch (e) {} return { readable, sameId: old.id === cur.id }; }, oldRec, PW);
+  assert(!r.readable && !r.sameId, 'Alter Schlüssel öffnet nach dem Passwortwechsel gespeicherte Daten', r);
+  await reload(d); await unlock(d, PW2);
+  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-NACH-T28', 'Daten nach Schlüsselwechsel nicht lesbar');
+  assert(await d.eval(() => listAutoBackups().length >= 1), 'Sicherungen nach Schlüsselwechsel verloren');
+});
+T('T-29', 'Gelöschter Arbeitsstand wird gemeldet; gelöschte Schlüsseldaten führen nicht zur Neueinrichtung (CR-P2-3)', BOTH, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T29');
+  await lockAndWait(d);
+  await d.eval(() => { localStorage.removeItem('bcm_enc_workbook'); return true; });
+  await reload(d); await unlock(d); await sleep(300);
+  assert(await d.eval(() => !!document.querySelector('.modal') && document.querySelector('.modal').innerText.includes('Arbeitsstand fehlt')), 'Fehlender Arbeitsstand nicht gemeldet');
+  await d.eval(() => { closeModal(); return true; }); await lockAndWait(d);
+  await d.eval(() => { localStorage.removeItem('bcm_vault_v1'); return true; });
+  await reload(d);
+  assert(await d.eval(pg.title) === 'Schlüsseldaten fehlen', 'Fehlende Schlüsseldaten nicht erkannt', await d.eval(pg.title));
+});
+T('T-30', 'Ältere Version schreibt während der Migration: neuerer Stand geht nicht verloren (CR-P2-2)', BOTH, async d => {
+  await fresh(d);
+  await d.eval(p => { Object.entries(p).forEach(([k, v]) => localStorage.setItem(k, v)); return true; }, legacyPayload('SYNTH-V1-T30'));
+  await reload(d);
+  await d.eval(pg.setPw, PW, PW);
+  await d.eval(v2 => { App.vaultMigrate({ beforeRemove: () => localStorage.setItem('bcm_workbook_v1', v2) }); return true; }, legacyPayload('SYNTH-V2-T30').bcm_workbook_v1);
+  await waitFor(d, pg.unlocked, 30000, 'Migration'); await sleep(500);
+  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-V1-T30', 'Arbeitsstand falsch');
+  assert(await d.eval(() => listRecoverySnapshots().some(r => String(SecureStore.get(r.key)).includes('SYNTH-V2-T30'))), 'Während der Migration geschriebener Stand ging verloren');
+  assert(plaintextHits(await d.eval(pg.dump)).length === 0, 'Klartext bleibt liegen', plaintextHits(await d.eval(pg.dump)));
+});
+T('T-31', 'Sperren bei fehlgeschlagener Speicherung: nicht gesperrt, Warnung, nach Behebung gespeichert (ENG-P2-4/CR-P3-2)', BOTH, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T31');
+  await d.eval(() => { window.__origSet = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (String(k) === 'bcm_enc_workbook') { const e = new Error('QuotaExceededError (simuliert)'); e.name = 'QuotaExceededError'; throw e; } return window.__origSet.call(this, k, v); }; STATE.processes[0].steckbrief.name = 'SYNTH-UNGESPEICHERT-T31'; autosave(); lockVault('manual'); return true; });
+  await sleep(2000);
+  assert(await d.eval(pg.unlocked), 'App wurde trotz nicht gespeicherter Änderungen gesperrt');
+  assert(await d.eval(() => !!document.querySelector('[data-notice="lock-blocked"]')), 'Keine Warnung beim verweigerten Sperren', await d.eval(() => { const m = document.querySelector('.modal'); return (m ? m.innerText.slice(0, 160) : 'kein Dialog') + ' | ' + SAVE_STATUS.browser; }));
+  await d.eval(() => { Storage.prototype.setItem = window.__origSet; App.retrySaveAndLock(); return true; });
+  await waitFor(d, () => !SecureStore.isUnlocked(), 10000, 'Sperre nach Behebung');
+  await unlock(d);
+  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-UNGESPEICHERT-T31', 'Änderung nach Behebung nicht gespeichert');
+});
+T('T-32', 'Sperren schließt Workshop-Modus und Befehlspalette; nichts bleibt sichtbar (ENG-P1-2/RT-P2)', BOTH, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T32');
+  await d.eval(() => { App.openWorkshopMode(STATE.processes[0].id); openCommandPalette(); return true; }); await sleep(300);
+  assert(await d.eval(() => !!document.getElementById('overlay-root') && !!document.getElementById('cmd-palette')), 'Testaufbau: Overlay/Palette nicht geöffnet');
+  await lockAndWait(d);
+  assert(await d.eval(() => !document.getElementById('overlay-root') && !document.getElementById('cmd-palette') && !document.body.innerText.includes('SYNTH-T32') && OVERLAY_KEY_HANDLER === null), 'Inhalte nach Sperre sichtbar');
+});
+T('T-33', 'Doppelklick/parallele Aufrufe beim Import ergeben keinen leeren Stand (ENG-P2-7)', BOTH, async d => {
+  await fresh(d); await setup(d);
+  const n = await d.eval(async o => { const v = validateImportData(o); PENDING_IMPORT = v.normalizedData; await Promise.all([App.applyReplaceImport(), App.applyReplaceImport()]); closeModal(); await flushAutosaveNow(); await SecureStore.flush(); return JSON.parse(SecureStore.get('workbook')).processes.length; }, DEMO);
+  assert(n === DEMO.processes.length, 'Import nach Doppelklick unvollständig', n);
+});
+T('T-34', 'Gefälschte Sperr- und Bereinigungssignale einer fremden Datei werden ignoriert (CR-P4/RT-P3)', CHR, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T34');
+  const o = await d.newTab(); await o.goto(FOREIGN); await sleep(300);
+  await o.eval(() => { localStorage.setItem('bcm_lock_signal', String(Date.now())); localStorage.removeItem('bcm_lock_signal'); localStorage.setItem('bcm_purge_signal', String(Date.now())); localStorage.removeItem('bcm_purge_signal'); return true; });
+  await sleep(1500);
+  assert(await d.eval(pg.unlocked) && await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-T34', 'Gefälschtes Signal wirkte');
+});
+T('T-35', '„Passwort vergessen → alles löschen“ entfernt auch die gespeicherte Dateiverknüpfung (CR-P2-4/ENG-P1-3)', BOTH, async d => {
+  await fresh(d); await setup(d);
+  const r = await d.eval(async () => { await idbSetHandle({ synthetisch: true }); const before = !!(await idbGetHandle()); App.vaultResetAll(); await new Promise(res => setTimeout(res, 600)); return { before, after: await idbGetHandle(), keys: Object.keys(localStorage).filter(k => k.startsWith('bcm_') && !k.startsWith('bcm_terms')) }; });
+  assert(r.before && r.after === null, 'Dateiverknüpfung blieb erhalten', r);
+  assert(r.keys.length === 0, 'Daten blieben erhalten', r.keys);
+});
+T('T-36', 'Fortlaufend schreibende ältere Version: inhaltsgleiche Fassungen einmal, insgesamt begrenzt (CR-P3-1/ENG-P2-6)', CHR, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T36');
+  const o = await d.newTab(); await o.goto(FOREIGN); await sleep(300);
+  const wb = legacyPayload('SYNTH-ALT-T36').bcm_workbook_v1;
+  for (let i = 0; i < 4; i++) { await o.eval(w => { localStorage.setItem('bcm_workbook_v1', w); return true; }, wb); await sleep(500); }
+  const n1 = await d.eval(() => SecureStore.keys('recovery_').filter(k => /altversion/.test(k)).length);
+  assert(n1 === 1, 'Inhaltsgleiche Fassungen mehrfach abgelegt', n1);
+  for (let i = 0; i < 14; i++) { await o.eval(w => { localStorage.setItem('bcm_workbook_v1', w); return true; }, wb.replace('SYNTH-ALT-T36', 'SYNTH-ALT-T36-' + i)); await sleep(400); }
+  const n2 = await d.eval(() => SecureStore.keys('recovery_').filter(k => /altversion/.test(k)).length);
+  assert(n2 <= 10, 'Übernahmen nicht begrenzt', n2);
+  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-T36', 'Arbeitsstand verändert');
+});
+
+T('T-37', 'CSP: injiziertes <style>-Element wird nicht angewendet, eigenes Stylesheet und style-Attribute schon (RT-P2)', BOTH, async d => {
+  await fresh(d); await setup(d);
+  const r = await d.eval(() => {
+    const host = document.createElement('div'); host.id = 'synth-csp-probe'; host.innerHTML = '<style>#synth-csp-probe span{color: rgb(1, 2, 3) !important}</style><span>SYNTH</span><i style="color: rgb(4, 5, 6)">SYNTH</i>';
+    document.body.appendChild(host);
+    const span = getComputedStyle(host.querySelector('span')).color, i = getComputedStyle(host.querySelector('i')).color;
+    const own = getComputedStyle(document.body).fontFamily;
+    host.remove(); return { span, i, own };
+  });
+  if (d.errors) for (let i = d.errors.length - 1; i >= 0; i--) if (/Content Security Policy/i.test(d.errors[i])) d.errors.splice(i, 1); // erwartete Meldung des Blockierens
+  assert(r.span !== 'rgb(1, 2, 3)', 'Injiziertes <style> wurde angewendet', r);
+  assert(r.i === 'rgb(4, 5, 6)', 'style-Attribute werden blockiert (Darstellung beschädigt)', r);
+  assert(r.own && r.own.length > 0, 'Eigenes Stylesheet nicht wirksam', r);
+});
+if (ONLY) { const unknown = ONLY.filter(id => !S.some(s => s.id === id)); if (unknown.length) { console.error('Unbekannte Test-IDs: ' + unknown.join(',')); process.exit(2); } }
 const results = [];
 for (const browser of BROWSERS) {
   for (const sc of S) {
@@ -422,4 +563,6 @@ if (REPORT) {
   const md = ['| ID | Browser | Ergebnis | Prüfung | Detail |', '|---|---|---|---|---|'].concat(results.map(r => `| ${r.id} | ${r.browser} | ${r.status} | ${r.title} | ${(r.detail || '').replace(/\|/g, '/').replace(/\n/g, ' ')} |`)).join('\n');
   fs.writeFileSync(REPORT, md + '\n');
 }
-process.exit(sum('FAIL') > 0 || (STRICT && sum('SKIP') > 0) ? 1 : 0);
+// Ein Lauf ohne ausgeführten Test ist nie ein Erfolg (Review P3-4).
+if (sum('PASS') + sum('FAIL') === 0) console.error('Kein Test ausgeführt — Lauf gilt als fehlgeschlagen.');
+process.exit(sum('FAIL') > 0 || sum('PASS') + sum('FAIL') === 0 || (STRICT && sum('SKIP') > 0) ? 1 : 0);

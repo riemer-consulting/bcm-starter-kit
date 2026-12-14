@@ -9,15 +9,18 @@ name: Pruefung
 
 on:
   push:
+    branches: [main, 'release/**', 'claude/**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
+# Der Checkout ist anonym (öffentliches Repository) — der Token braucht keinerlei Rechte.
+permissions: {}
 
 concurrency:
-  group: pruefung-${{ github.ref }}
-  cancel-in-progress: true
+  group: pruefung-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  # Nur überholte PR-Läufe abbrechen; Läufe auf main/Tags laufen immer zu Ende.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Stand v2.4.2 (Audit-Endstand) für den Koexistenz-/Migrationstest T-25
@@ -31,9 +34,10 @@ jobs:
     steps:
       - name: Quelltext holen (ohne Fremd-Action, ohne Token)
         run: |
+          set -euo pipefail
           git init -q .
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do git fetch -q --depth=1 origin "${GITHUB_SHA}" && break; sleep $((i*5)); done
           git checkout -q FETCH_HEAD
       - name: Node-Version pruefen
         run: node -e "const m=+process.versions.node.split('.')[0]; if(m<20){console.error('Node >= 20 erforderlich');process.exit(1)}; console.log(process.version)"
@@ -49,18 +53,21 @@ jobs:
     steps:
       - name: Quelltext holen (ohne Fremd-Action, ohne Token)
         run: |
+          set -euo pipefail
           git init -q .
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do git fetch -q --depth=1 origin "${GITHUB_SHA}" && break; sleep $((i*5)); done
           git checkout -q FETCH_HEAD
       - name: Altversion v2.4.2 fuer Migrationstest bereitstellen
         run: |
-          git fetch -q --depth=1 origin "${LEGACY_SHA}"
+          set -euo pipefail
+          for i in 1 2 3; do git fetch -q --depth=1 origin "${LEGACY_SHA}" && break; sleep $((i*5)); done
           git show FETCH_HEAD:bcm-starter-kit.html > "${RUNNER_TEMP}/legacy-v2.4.2.html"
           sha256sum "${RUNNER_TEMP}/legacy-v2.4.2.html"
       - name: Gepinnte Testwerkzeuge installieren (Lockfile, ohne Install-Skripte)
         working-directory: test
         run: |
+          set -euo pipefail
           npm ci --ignore-scripts --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
       - name: Start-Regression
@@ -75,14 +82,16 @@ jobs:
     steps:
       - name: Quelltext holen (ohne Fremd-Action, ohne Token)
         run: |
+          set -euo pipefail
           git init -q .
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do git fetch -q --depth=1 origin "${GITHUB_SHA}" && break; sleep $((i*5)); done
           git checkout -q FETCH_HEAD
       - name: WebKitGTK-WebDriver und virtuelles Display installieren
         run: |
+          set -euo pipefail
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends webkit2gtk-driver xvfb xauth
-          WebKitWebDriver --version || true
+          dpkg-query -W -f='${Package} ${Version}\n' webkit2gtk-driver libwebkit2gtk-4.1-0
       - name: E2E-Suite (WebKitGTK)
         run: xvfb-run -a node test/e2e/suite.mjs --browser webkitgtk --strict

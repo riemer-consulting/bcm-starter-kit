@@ -12,8 +12,9 @@
  * (Strg+Alt+T) kann diesen konkreten Fehler NICHT erkennen, weil sie erst
  * NACH einem erfolgreichen Boot überhaupt laufen kann. Dieses Skript prüft
  * deshalb stattdessen den echten Seitenaufbau selbst, in einem frischen,
- * isolierten Browserprofil (kein Zugriff auf reale Nutzerdaten), für drei
- * Storage-Zustände: leer, migrationspflichtiger Altbestand, aktueller Stand.
+ * isolierten Browserprofil (kein Zugriff auf reale Nutzerdaten), für sechs
+ * Storage-Zustände; seit dem Review des RC zusätzlich jeweils den Neustart aus
+ * dem verschlüsselten Bestand. Konsolenfehler lassen den Test fehlschlagen.
  *
  * v2.5.0: Die Anwendung startet gesperrt. Das Skript prüft deshalb zusätzlich,
  * dass der richtige Tresor-Bildschirm erscheint (Einrichtung bzw. Migration
@@ -98,7 +99,7 @@ const scenarios = [
   { name: 'migrationspflichtiger Altbestand, realistisch (Schema 1, echtes Demo-Workbook)', seed: OLD_SCHEMA_PAYLOAD_REALISTIC },
   { name: 'zu neues/unbekanntes Schema (P3-Recovery-Pfad)', seed: FUTURE_SCHEMA_PAYLOAD },
   { name: 'beschädigtes JSON (P3-Recovery-Pfad, parse-error)', seed: CORRUPT_PAYLOAD },
-  { name: 'aktueller Stand (kein Migrationspfad, gültiges Schema '+CURRENT_SCHEMA_VERSION+')', seed: CURRENT_SCHEMA_PAYLOAD },
+  { name: 'unverschlüsselter Bestand mit aktuellem Schema '+CURRENT_SCHEMA_VERSION+' (keine Schema-Migration, aber Tresor-Migration)', seed: CURRENT_SCHEMA_PAYLOAD },
 ];
 
 async function runScenario(browser, scenario){
@@ -142,13 +143,28 @@ async function runScenario(browser, scenario){
       recoveryDialog: !!document.querySelector('.modal') && /Wiederherstellung/.test(document.querySelector('.modal').innerText)
     }));
   }
+  // Review-Nachtest: Neustart aus dem nun VERSCHLÜSSELTEN Bestand (gesperrt -> entsperren -> gleicher Stand).
+  let restart = null;
+  if(afterUnlock && afterUnlock.unlocked){
+    await page.evaluate(async ()=>{ try{ closeModal(); }catch(e){} await flushAutosaveNow(); await SecureStore.flush(); });
+    await page.reload(); await page.waitForTimeout(700);
+    const title = await page.evaluate(()=>{ const t = document.getElementById('vault-title'); return t ? t.textContent : null; });
+    if(title==='Gesperrt'){
+      await page.evaluate(pw=>{ document.getElementById('vault-unlock-pw').value = pw; App.vaultUnlock(); }, 'Startup-Regression-Passwort-2026');
+      await page.waitForFunction(()=>SecureStore.isUnlocked(), null, {timeout: 30000}).catch(()=>{});
+      await page.waitForTimeout(400);
+    }
+    restart = await page.evaluate(t=>({ title: t, unlocked: SecureStore.isUnlocked(), processes: STATE.processes.length }), title);
+  }
   await context.close();
 
   const expectRecovery = scenario.seed===FUTURE_SCHEMA_PAYLOAD || scenario.seed===CORRUPT_PAYLOAD;
   const expectProcesses = scenario.seed===OLD_SCHEMA_PAYLOAD_REALISTIC ? demoWorkbook.processes.length : 0;
-  const ok = appChildCount > 0 && hasToastRoot && pageErrors.length === 0 && vaultTitle===expectedTitle && afterUnlock && afterUnlock.unlocked &&
-    afterUnlock.recoveryDialog===expectRecovery && afterUnlock.processes===expectProcesses && (expectRecovery || afterUnlock.schema===CURRENT_SCHEMA_VERSION);
-  return { scenario: scenario.name, ok, appChildCount, hasToastRoot, vaultTitle, afterUnlock, pageErrors, consoleErrors };
+  // Review-Befund: auch Konsolenfehler lassen den Test fehlschlagen.
+  const ok = appChildCount > 0 && hasToastRoot && pageErrors.length === 0 && consoleErrors.length === 0 && vaultTitle===expectedTitle && afterUnlock && afterUnlock.unlocked &&
+    afterUnlock.recoveryDialog===expectRecovery && afterUnlock.processes===expectProcesses && (expectRecovery || afterUnlock.schema===CURRENT_SCHEMA_VERSION) &&
+    restart && restart.title==='Gesperrt' && restart.unlocked && restart.processes===afterUnlock.processes;
+  return { scenario: scenario.name, ok, appChildCount, hasToastRoot, vaultTitle, afterUnlock, restart, pageErrors, consoleErrors };
 }
 
 const browser = await chromium.launch();
@@ -157,7 +173,7 @@ for(const scenario of scenarios){
   const result = await runScenario(browser, scenario);
   allOk = allOk && result.ok;
   console.log((result.ok ? 'PASS' : 'FAIL') + ' — ' + result.scenario);
-  console.log('  #app Kindelemente:', result.appChildCount, '| #toast vorhanden:', result.hasToastRoot, '| Startbildschirm:', result.vaultTitle, '| nach Entsperren:', JSON.stringify(result.afterUnlock));
+  console.log('  #app Kindelemente:', result.appChildCount, '| #toast vorhanden:', result.hasToastRoot, '| Startbildschirm:', result.vaultTitle, '| nach Entsperren:', JSON.stringify(result.afterUnlock), '| Neustart verschlüsselt:', JSON.stringify(result.restart));
   if(result.pageErrors.length){
     console.log('  Uncaught page errors:');
     result.pageErrors.forEach(e=>console.log('    -', e));

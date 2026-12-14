@@ -2,8 +2,14 @@
 /**
  * Reproduzierbarer Release-Build für das BCM Starter Kit (v2.5.0, AP4).
  *
- *   node tools/release/build-release.mjs [--label rc1] [--out dist] [--sign <ssh-privatschlüssel>]
+ *   node tools/release/build-release.mjs [--label rc1] [--out <leerer ordner>] [--sign <ssh-privatschlüssel>] [--allow-dirty]
  *   node tools/release/build-release.mjs --verify        (CI: zweimal bauen, vergleichen, prüfen; nichts veröffentlichen)
+ *
+ * Review-Nachbesserung (DevSecOps P1-1/P2-1/P2-2): Inhalte werden AUSSCHLIESSLICH
+ * aus dem Commit gelesen (git ls-files + git show HEAD:<pfad>), nie aus dem
+ * Dateisystem. Damit landen weder unversionierte noch ignorierte Dateien im
+ * Paket, und die Zeilenenden entsprechen dem Repository (Windows-autocrlf
+ * ändert den Build nicht). Ohne Git/Commit wird abgebrochen.
  *
  * Ergebnis in dist/bcm-starter-kit-v<version>[-<label>]/:
  *   bcm-starter-kit-v<…>.zip      Auslieferungspaket (nur Dateien der Positivliste, feste Zeitstempel, unkomprimiert → bitgenau reproduzierbar)
@@ -27,36 +33,35 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const sha256 = b => createHash('sha256').update(b).digest('hex');
-const git = (...a) => { const r = spawnSync('git', a, { cwd: ROOT, encoding: 'utf8' }); return r.status === 0 ? r.stdout.trim() : null; };
+const git = (...a) => { const r = spawnSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }); return r.status === 0 ? r.stdout.trim() : null; };
+const gitBlob = p => { const r = spawnSync('git', ['show', 'HEAD:' + p], { cwd: ROOT, maxBuffer: 256 * 1024 * 1024 }); if (r.status !== 0) throw new Error('Datei nicht im Commit: ' + p); return r.stdout; };
 
 /** Positivliste: nur diese Dateien/Ordner werden ausgeliefert. */
 const INCLUDE = [
   'bcm-starter-kit.html', 'README.md', 'LICENSE', 'NOTICE', 'SECURITY.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md',
   'examples/demo-workbook.json',
   'docs/BCM-Starter-Kit_Benutzerhandbuch.pdf', 'docs/handbook', 'docs/data-storage-and-privacy.md', 'docs/quickstart.md',
-  'docs/user-guide.md', 'docs/faq.md', 'docs/architecture.md', 'docs/technical', 'docs/release-process.md', 'docs/migration-v2.5.md',
+  'docs/user-guide.md', 'docs/faq.md', 'docs/architecture.md', 'docs/technical', 'docs/release-process.md', 'docs/migration-v2.5.md', 'SUPPORT.md',
   'assets/logo-main.png', 'assets/app-icon.png', 'assets/screenshots'
 ];
 /** Dürfen nie im Paket landen. */
-const FORBIDDEN_PATH = /(^|\/)(audit|test|tools|\.github|node_modules|tabletop-regie|roadmap|dist|\.git)(\/|$)|\.(env|pem|key|p12|pfx|log|sqlite|db)$/i;
+const FORBIDDEN_PATH = /(^|\/)(audit|test|tools|\.github|node_modules|tabletop-regie|roadmap|dist|\.git)(\/|$)|\.(env|pem|key|p12|pfx|log|sqlite|db|bak|swp|tmp|orig)$|(^|\/)\.[^/]+$|~$|(^|\/)(Thumbs\.db|desktop\.ini)$/i;
 const FORBIDDEN_CONTENT = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'privater Schlüssel'],
   [/\bgh[pousr]_[A-Za-z0-9]{30,}/, 'GitHub-Token'], [/\bAKIA[0-9A-Z]{16}\b/, 'AWS-Schlüssel'], [/\bsk-[A-Za-z0-9]{32,}/, 'API-Schlüssel'],
   [/xox[abposr]-[A-Za-z0-9-]{10,}/, 'Slack-Token'], [/SYNTH-[A-Z0-9-]+/, 'Testdaten-Marker'], [/bcm_enc_[a-z0-9_]+"\s*:\s*"\{/, 'verschlüsselter Browserspeicher'],
-  [/@(?!example\.(com|org)\b|firma\.de\b|deine-domain\.de\b|kunde\.de\b)[a-z0-9-]+\.(de|com|org|net|eu|io)\b/i, 'E-Mail-Adresse außerhalb der Platzhalter-Domänen']
+  [/[A-Za-z0-9._%+-]+@(?!(?:[a-z0-9-]+\.)*(?:example\.(?:com|org|net)|firma\.de|deine-domain\.de|kunde\.de)\b)(?:[a-z0-9-]+\.)+[a-z]{2,}\b/i, 'E-Mail-Adresse außerhalb der Platzhalter-Domänen']
 ];
 
 function listFiles() {
-  const out = [];
-  const walk = rel => {
-    const abs = path.join(ROOT, rel);
-    if (!fs.existsSync(abs)) return;
-    const st = fs.statSync(abs);
-    if (st.isDirectory()) fs.readdirSync(abs).sort().forEach(n => walk(rel + '/' + n));
-    else out.push(rel);
-  };
-  INCLUDE.forEach(walk);
-  return [...new Set(out)].sort();
+  const out = spawnSync('git', ['ls-files', '-z', '--'].concat(INCLUDE), { cwd: ROOT, encoding: 'utf8' });
+  if (out.status !== 0) throw new Error('git ls-files fehlgeschlagen — Release-Build nur aus einem Git-Checkout möglich');
+  const files = out.stdout.split('\0').filter(Boolean).sort();
+  // Symlinks im Commit ablehnen (Modus 120000)
+  const modes = spawnSync('git', ['ls-files', '-s', '-z', '--'].concat(files), { cwd: ROOT, encoding: 'utf8' }).stdout.split('\0').filter(Boolean);
+  const links = modes.filter(l => l.startsWith('120000')).map(l => l.split('\t')[1]);
+  if (links.length) throw new Error('Symbolische Links im Paket nicht zulässig: ' + links.join(', '));
+  return files;
 }
 // ---- minimaler, deterministischer ZIP-Schreiber (Methode STORE) ----
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -95,8 +100,25 @@ function scanContent(entries) {
   }
   return problems;
 }
-export function build({ label = '', outDir } = {}) {
-  const html = fs.readFileSync(path.join(ROOT, 'bcm-starter-kit.html'), 'utf8');
+const MARKER = '.bcm-release-output';
+function prepareOut(dir) {
+  const forbidden = [ROOT, path.dirname(ROOT), os.homedir(), path.parse(dir).root].map(p => path.resolve(p));
+  if (forbidden.includes(path.resolve(dir))) throw new Error('Ausgabeordner nicht zulässig: ' + dir);
+  if (fs.existsSync(dir)) {
+    const entries = fs.readdirSync(dir);
+    if (entries.length && !entries.includes(MARKER)) throw new Error('Ausgabeordner ist nicht leer und stammt nicht von diesem Werkzeug: ' + dir);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, MARKER), 'Erzeugt von tools/release/build-release.mjs\n');
+}
+export function build({ label = '', outDir, allowDirty = false } = {}) {
+  if (label && !/^[0-9A-Za-z.-]{1,20}$/.test(label)) throw new Error('Ungültiges Label (erlaubt: Buchstaben, Ziffern, Punkt, Bindestrich): ' + label);
+  const commit = git('rev-parse', 'HEAD');
+  if (!commit) throw new Error('Kein Git-Commit gefunden — Release-Build nur aus einem Git-Checkout möglich');
+  const dirtyFiles = (git('status', '--porcelain', '--untracked-files=no') || '').split('\n').filter(Boolean);
+  if (dirtyFiles.length && !allowDirty) throw new Error('Arbeitsbaum hat uncommittete Änderungen (Inhalte kämen trotzdem aus dem Commit; zur Klarheit abgebrochen). Erst committen oder --allow-dirty.');
+  const html = gitBlob('bcm-starter-kit.html').toString('utf8');
   const version = (html.match(/const APP_VERSION = '([^']+)'/) || [])[1];
   if (!version) throw new Error('APP_VERSION nicht gefunden');
   const csp = analyse(html);
@@ -104,20 +126,19 @@ export function build({ label = '', outDir } = {}) {
   const tag = 'v' + version + (label ? '-' + label : '');
   const base = 'bcm-starter-kit-' + tag;
   const dir = outDir || path.join(ROOT, 'dist', base);
-  fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  prepareOut(dir);
   const files = listFiles();
-  const entries = files.map(f => ({ name: f, data: fs.readFileSync(path.join(ROOT, f)) }));
+  const entries = files.map(f => ({ name: f, data: gitBlob(f) }));
   const problems = scanContent(entries);
   if (problems.length) throw new Error('Inhaltsprüfung fehlgeschlagen:\n  ' + problems.join('\n  '));
   const zipBuf = zip(entries, base + '/');
   fs.writeFileSync(path.join(dir, base + '.zip'), zipBuf);
   fs.writeFileSync(path.join(dir, 'bcm-starter-kit.html'), html);
-  const commit = git('rev-parse', 'HEAD');
-  const dirty = (git('status', '--porcelain') || '').split('\n').filter(l => l && !/^\?\? dist\//.test(l)).length > 0;
+  const dirty = dirtyFiles.length > 0;
   const manifest = {
     product: 'BCM Starter Kit', version, label: label || null, tag,
-    source: { repository: 'riemer-consulting/bcm-starter-kit', commit, workingTreeClean: !dirty },
-    builtWith: { node: process.version, tool: 'tools/release/build-release.mjs', reproducible: true, zipMethod: 'store', zipTimestamp: '2026-01-01T00:00:00' },
+    source: { repository: 'riemer-consulting/bcm-starter-kit', commit, contentFrom: 'git HEAD (git ls-files + git show)', trackedChangesInWorkingTree: dirty },
+    builtWith: { node: process.version, git: git('--version'), tool: 'tools/release/build-release.mjs', zipMethod: 'store', zipTimestamp: '2026-01-01T00:00:00' },
     csp: { scriptHash: csp.hash, policy: csp.current },
     runtimeDependencies: [],
     files: entries.map(e => ({ path: e.name, size: e.data.length, sha256: sha256(e.data) }))
@@ -126,22 +147,24 @@ export function build({ label = '', outDir } = {}) {
   const sbom = {
     bomFormat: 'CycloneDX', specVersion: '1.5', version: 1,
     serialNumber: 'urn:uuid:' + (() => { const h = sha256('bcm-starter-kit-' + tag + '-' + (commit || '')); return [h.slice(0, 8), h.slice(8, 12), '5' + h.slice(13, 16), '8' + h.slice(17, 20), h.slice(20, 32)].join('-'); })(),
-    metadata: { component: { type: 'application', name: 'bcm-starter-kit', version, licenses: [{ license: { id: 'Apache-2.0' } }],
+    metadata: { component: { 'bom-ref': `pkg:github/riemer-consulting/bcm-starter-kit@${tag}`, type: 'application', name: 'bcm-starter-kit', version, licenses: [{ license: { id: 'Apache-2.0' } }],
       hashes: [{ alg: 'SHA-256', content: sha256(Buffer.from(html, 'utf8')) }], purl: `pkg:github/riemer-consulting/bcm-starter-kit@${tag}` },
       properties: [{ name: 'runtime-dependencies', value: 'keine (eine HTML-Datei, keine externen Skripte, Schriften oder Bibliotheken)' }] },
-    components: [], dependencies: [{ ref: 'bcm-starter-kit', dependsOn: [] }]
+    components: [], dependencies: [{ ref: `pkg:github/riemer-consulting/bcm-starter-kit@${tag}`, dependsOn: [] }]
   };
   fs.writeFileSync(path.join(dir, 'sbom.cdx.json'), JSON.stringify(sbom, null, 2) + '\n');
   const sumFiles = [base + '.zip', 'bcm-starter-kit.html', 'release-manifest.json', 'sbom.cdx.json'];
   const sums = sumFiles.map(f => sha256(fs.readFileSync(path.join(dir, f))) + '  ' + f).join('\n') + '\n';
   fs.writeFileSync(path.join(dir, 'SHA256SUMS'), sums);
-  return { dir, base, tag, zipSha: sha256(zipBuf), files: files.length, dirty, problems };
+  return { dir, base, tag, commit, zipSha: sha256(zipBuf), files: files.length, dirty, problems };
 }
 export function verifyDir(dir) {
   const errs = [];
   const lines = fs.readFileSync(path.join(dir, 'SHA256SUMS'), 'utf8').trim().split('\n');
   for (const l of lines) { const [h, f] = l.split(/\s+/); if (sha256(fs.readFileSync(path.join(dir, f))) !== h) errs.push('Prüfsumme falsch: ' + f); }
   const zipName = fs.readdirSync(dir).find(f => f.endsWith('.zip'));
+  const unexpected = fs.readdirSync(dir).filter(f => ![zipName, 'bcm-starter-kit.html', 'release-manifest.json', 'sbom.cdx.json', 'SHA256SUMS', 'SHA256SUMS.sig', MARKER].includes(f));
+  if (unexpected.length) return ['Unerwartete Dateien im Ausgabeordner: ' + unexpected.join(', ')];
   const entries = readZipNames(fs.readFileSync(path.join(dir, zipName)));
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'release-manifest.json'), 'utf8'));
   const prefix = zipName.replace(/\.zip$/, '') + '/';
@@ -157,18 +180,21 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   try {
     if (args.includes('--verify')) {
-      const t1 = fs.mkdtempSync(path.join(os.tmpdir(), 'bcm-rel-a-')), t2 = fs.mkdtempSync(path.join(os.tmpdir(), 'bcm-rel-b-'));
-      const a = build({ label: opt('--label', ''), outDir: t1 }), b = build({ label: opt('--label', ''), outDir: t2 });
-      const errs = verifyDir(t1);
-      if (a.zipSha !== b.zipSha) errs.push('Nicht reproduzierbar: zwei Builds liefern unterschiedliche ZIPs');
-      console.log(`Release-Prüfung ${a.tag}: ${a.files} Dateien, ZIP sha256 ${a.zipSha}`);
-      if (errs.length) { console.error('FEHLER:\n  ' + errs.join('\n  ')); process.exit(1); }
+      if (args.includes('--sign')) throw new Error('--sign ist mit --verify nicht kombinierbar');
+      const base = fs.mkdtempSync(path.join(os.tmpdir(), 'bcm-rel-'));
+      try {
+        const a = build({ label: opt('--label', ''), outDir: path.join(base, 'a'), allowDirty: true }), b = build({ label: opt('--label', ''), outDir: path.join(base, 'b'), allowDirty: true });
+        const errs = verifyDir(path.join(base, 'a'));
+        if (a.zipSha !== b.zipSha) errs.push('Nicht reproduzierbar: zwei Builds liefern unterschiedliche ZIPs');
+        console.log(`Release-Prüfung ${a.tag}: ${a.files} Dateien, ZIP sha256 ${a.zipSha} (Inhalt aus Commit ${a.commit.slice(0, 12)})`);
+        if (errs.length) { console.error('FEHLER:\n  ' + errs.join('\n  ')); process.exit(1); }
+      } finally { fs.rmSync(base, { recursive: true, force: true }); }
       console.log('OK: reproduzierbar, Prüfsummen gültig, Manifest vollständig, keine verbotenen Inhalte.');
     } else {
-      const r = build({ label: opt('--label', ''), outDir: opt('--out', '') ? path.resolve(opt('--out', '')) : undefined });
+      const r = build({ label: opt('--label', ''), outDir: opt('--out', '') ? path.resolve(opt('--out', '')) : undefined, allowDirty: args.includes('--allow-dirty') });
       const errs = verifyDir(r.dir);
       if (errs.length) { console.error('FEHLER:\n  ' + errs.join('\n  ')); process.exit(1); }
-      if (r.dirty) console.warn('WARNUNG: Arbeitsbaum nicht sauber — Manifest kennzeichnet dies (workingTreeClean=false).');
+      if (r.dirty) console.warn('WARNUNG: uncommittete Änderungen im Arbeitsbaum (--allow-dirty). Paketinhalt stammt trotzdem ausschließlich aus Commit ' + r.commit + '.');
       const key = opt('--sign', '');
       if (key) {
         const s = spawnSync('ssh-keygen', ['-Y', 'sign', '-f', key, '-n', 'file', path.join(r.dir, 'SHA256SUMS')], { encoding: 'utf8' });
