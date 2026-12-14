@@ -28,15 +28,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- v2.4.2 (Security-Audit SEC-CSP-01): Content-Security-Policy als zweite
-     Verteidigungslinie neben dem Escaping. Die Anwendung braucht keinerlei
-     Netzwerkzugriff per Skript (connect-src 'none'), keine fremden Skripte,
-     Frames, Plugins oder Formular-Ziele. 'unsafe-inline' bleibt nötig, weil
-     App-Code, Styles und die Inline-Handler im Dokument selbst stehen.
-     img-src erlaubt https:/http: nur für das manuell eingetragene Kundenlogo
-     per URL (Einstellungen); Importdateien bringen keine externe Logo-URL
-     mehr mit (siehe normalizeMetaForImport). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https: http:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- v2.5.0 (AP1): Strikte Content-Security-Policy. Skripte nur über den
+     SHA-256-Hash des EINEN App-Skripts (kein 'unsafe-inline', kein
+     'unsafe-eval'); es gibt keine Inline-Event-Handler mehr. Kein
+     Netzwerkzugriff per Skript, keine Frames/Plugins/Formularziele/Fonts.
+     Bilder nur als data: (eingebettetes Logo, Icons) oder https: (manuell
+     eingetragene Logo-URL). style-src benötigt weiterhin 'unsafe-inline'
+     (style-Attribute), siehe audit/22_CSP_VALIDATION.md.
+     Der Wert wird ausschließlich von tools/build/csp.mjs erzeugt — nach
+     jeder Skriptänderung: node tools/build/csp.mjs --write -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KyMkTkd2lZrfz8pbkBrmjHVcs3GJa7YmWbdwbM13v3Y='; style-src 'unsafe-inline'; img-src data: https:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BCM Starter Kit — Open Source Edition</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
@@ -364,6 +365,15 @@ button.rowcard:hover{border-color:var(--line-strong);}
 </style>
 </head>
 <body>
+<!-- v2.5.0: sichtbarer Hinweis, falls das Programm nicht starten kann
+     (JavaScript deaktiviert oder Skript durch die Sicherheitsrichtlinie
+     blockiert, z. B. weil die Datei verändert wurde). Das Skript entfernt
+     diesen Block als erste Anweisung. -->
+<div id="boot-fail" role="alert" style="max-width:640px;margin:60px auto;padding:20px 24px;font-family:system-ui,sans-serif;border:1px solid #c9a227;background:#fff9ee;border-radius:8px;color:#222;">
+<b>Das BCM Starter Kit konnte nicht gestartet werden.</b>
+<p>Mögliche Ursachen: JavaScript ist im Browser deaktiviert, oder die Datei wurde verändert (zum Beispiel durch ein Programm, das Zeilenenden umwandelt) und die eingebaute Sicherheitsrichtlinie verhindert deshalb die Ausführung.</p>
+<p>Bitte laden Sie die Datei erneut aus der offiziellen Quelle und prüfen Sie die SHA-256-Prüfsumme (siehe SHA256SUMS im Release-Paket).</p>
+</div>
 <div id="app"></div>
 <!-- v2.2.0 (Barrierefreiheit): Statusmeldungen laufen ausschließlich über
      toast(). Als role="status" (implizit aria-live="polite") werden sie
@@ -373,6 +383,7 @@ button.rowcard:hover{border-color:var(--line-strong);}
 <div id="toast" role="status" aria-live="polite" aria-atomic="false"></div>
 <div id="print-root"></div>
 <script>
+(function(){ const bootFail = document.getElementById('boot-fail'); if(bootFail) bootFail.remove(); })();
 /* =========================================================================
    BCM STARTER KIT — APPLICATION LOGIK
    Reine Vanilla-JS Single-Page-Application. Keine externen Abhängigkeiten,
@@ -408,9 +419,11 @@ button.rowcard:hover{border-color:var(--line-strong);}
    Rendering: reine HTML-String-Erzeugung, render() ersetzt #app komplett bei
    jeder zustandsändernden Aktion (kein Virtual DOM, kein Diffing). Routing
    über STATE.ui.route/processId/processTab. Sicherheit: escapeHtml()/
-   safeJsString()/safeUrl() an jeder Stelle, an der nutzerdefinierte oder
-   importierte Werte in HTML-Strings eingebettet werden (siehe Abschnitt
-   "P6: Sichere DOM-Ausgabe" für Details und bekannte Grenzen).
+   safeUrl() an jeder Stelle, an der nutzerdefinierte oder importierte Werte
+   in HTML-Strings eingebettet werden. Seit v2.5.0 gibt es KEINE
+   Inline-Handler mehr: Bedienelemente tragen JSON-Datenattribute
+   (act()/actSeq()), ausgewertet von einer zentralen Ereignisbehandlung mit
+   Positivliste (siehe "ZENTRALE EREIGNISBEHANDLUNG").
 
    Schema-Migration: SCHEMA_MIGRATIONS registriert je Version N eine
    Funktion N->N+1; migrateWorkbook() verkettet diese bis
@@ -1941,9 +1954,9 @@ function tabConflictBanner(){
       ? 'Sie haben hier ebenfalls ungespeicherte Änderungen. Beide Stände lassen sich nicht automatisch zusammenführen — bitte entscheiden Sie:'
       : 'Dieser Tab zeigt noch den älteren Stand. Bitte entscheiden Sie, mit welchem Stand Sie weiterarbeiten:')+
     '<div style="margin-top:8px;">'+
-    '<button class="btn btn-sm btn-primary" onclick="App.adoptForeignTabState()">Stand des anderen Tabs laden</button> '+
-    '<button class="btn btn-sm" onclick="App.keepOwnTabState()">Diesen Stand behalten und überschreiben</button> '+
-    '<button class="btn btn-sm btn-ghost" onclick="App.exportJson()">Zur Sicherheit erst exportieren</button>'+
+    '<button class="btn btn-sm btn-primary" '+act('click','App.adoptForeignTabState')+'>Stand des anderen Tabs laden</button> '+
+    '<button class="btn btn-sm" '+act('click','App.keepOwnTabState')+'>Diesen Stand behalten und überschreiben</button> '+
+    '<button class="btn btn-sm btn-ghost" '+act('click','App.exportJson')+'>Zur Sicherheit erst exportieren</button>'+
     '</div>'+
     '<div class="small muted" style="margin-top:6px;">Empfehlung: exportieren Sie den hier angezeigten Stand, bevor Sie eine der beiden Optionen wählen — dann ist keine der beiden Fassungen verloren. '+
     'Dauerhaft vermeiden lässt sich das, indem das Workbook nur in einem Tab geöffnet bleibt.</div>'+
@@ -2743,7 +2756,8 @@ const ENUM_VERSION_SOURCE = ['manual','import','restore','migration','cleanup','
  *  Sicherheitsentscheidung: `versions` wurde bis v2.1.0 ungeprüft übernommen
  *  (nur die Anzahl war begrenzt). Die Versionsnummer `nr` wird in der
  *  Versionsansicht in einen INLINE-JS-KONTEXT eingesetzt
- *  (`onclick="App.viewVersionDetail(<nr>)"`). Ein nicht-numerischer Wert
+ *  (bis v2.4.x `onclick="App.viewVersionDetail(<nr>)"`, seit v2.5.0 ein
+ *  JSON-Datenattribut). Ein nicht-numerischer Wert
  *  konnte dort beliebigen Code einschleusen. `nr` wird daher hart auf eine
  *  Ganzzahl gezwungen; Einträge mit doppelter Nummer werden verworfen, weil
  *  `STATE.versions.find(v => v.nr === nr)` sonst stillschweigend den
@@ -3514,27 +3528,116 @@ function escapeHtml(str){
   if(str===undefined||str===null) return '';
   return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-/** Escaped einen Wert für die sichere Einbettung in einen einfach gequoteten Inline-onclick-String.
- *
- *  v2.4.2 (Security-Audit SEC-XSS-01): Ein Inline-Handler wird ZWEIMAL
- *  geparst — erst vom HTML-Parser (der Zeichenreferenzen wie &#39; oder
- *  &apos; im Attributwert zu ' dekodiert), dann von der JS-Engine. Bis
- *  v2.4.1 blieb "&" unverändert; ein Name wie  X&#39;);code;//  wurde dadurch
- *  erst NACH dem Escaping zu einem echten Apostroph und brach aus dem
- *  JS-String aus (nachgewiesen über Qualitätsbefunde C7/Q10 → "+ Maßnahme").
- *  Deshalb werden alle für HTML UND JS bedeutsamen Zeichen als JS-Hex-Escape
- *  (\xNN) ausgegeben: Diese enthalten kein "&", "<", ">", '"' oder "'",
- *  überstehen den HTML-Parser unverändert und ergeben in JS exakt das
- *  Originalzeichen. Ergebnis ist in Attribut- und Skriptkontext gleich sicher.
- *  @param {*} value @returns {string} */
-function safeJsString(value){
-  let s = String(value===undefined||value===null ? '' : value);
-  s = s.replace(/\\/g, '\\\\');
-  s = s.replace(/\r\n|\r|\n/g, '\\n');
-  s = s.replace(/[\x00-\x1F\x7F]/g, '');
-  s = s.replace(/[&<>"'`=]/g, c=>'\\x'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'));
-  s = s.replace(/[\u2028\u2029]/g, c=>'\\u'+c.charCodeAt(0).toString(16));
-  return s;
+/* =====================================================================
+   v2.5.0 (AP1) — ZENTRALE EREIGNISBEHANDLUNG OHNE INLINE-JAVASCRIPT
+   Bis v2.4.x wurden Bedienelemente mit Inline-Handlern erzeugt
+   (onclick="App.fn('…')"). Dabei wurden Nutzdaten in ausführbaren
+   JavaScript-Quelltext eingebettet; die Sicherheit hing allein am Escaping
+   (siehe SEC-XSS-01) und die CSP brauchte 'unsafe-inline'.
+   Seit v2.5.0 tragen Elemente nur noch DATEN:
+       data-on-click='[["App.fn","arg1",2]]'
+   (JSON, über escapeHtml() attributsicher). Eine einzige, einmalig
+   registrierte Ereignisbehandlung (bindActionDelegation) liest das
+   Attribut, prüft den Funktionsnamen gegen eine Positivliste
+   (resolveAction: eigene App-Methoden + feste Liste globaler Funktionen)
+   und ruft ihn mit den Argumenten auf. Es wird zu keinem Zeitpunkt Code
+   aus Zeichenketten erzeugt oder ausgewertet; Werte aus Workbook-Dateien
+   bleiben Daten. Dadurch ist eine CSP ohne 'unsafe-inline' möglich.
+   ===================================================================== */
+/** Platzhalter-Argumente, die beim Auslösen durch Werte des Elements ersetzt werden. */
+const ARG_VALUE = Object.freeze({$:'value'});
+const ARG_CHECKED = Object.freeze({$:'checked'});
+const ARG_EL = Object.freeze({$:'el'});
+/** Unterstützte Ereignisse (Attributname data-on-<name>). @type {string[]} */
+const ACT_EVENTS = ['click','change','input','blur','error'];
+/** Wandelt einen Wert wie früher safeJsString() in einen String (null/undefined -> ''). @param {*} v @returns {string} */
+function actStr(v){ return (v===undefined||v===null) ? '' : String(v); }
+/** Erzeugt das Datenattribut für EINEN Aufruf. @param {string} evt Ereignis aus ACT_EVENTS @param {string} fn Funktionsname (z. B. 'App.deleteProcess' oder 'go') @returns {string} Attribut mit führendem Leerzeichen */
+function act(evt, fn){
+  return actSeq(evt, [[fn].concat(Array.prototype.slice.call(arguments, 2))]);
+}
+/** Erzeugt das Datenattribut für eine Folge von Aufrufen (früher "a();b()"). @param {string} evt @param {Array[]} calls [[fn, ...args], …] @returns {string} */
+function actSeq(evt, calls){
+  if(ACT_EVENTS.indexOf(evt)<0) throw new Error('act(): unbekanntes Ereignis '+evt);
+  calls.forEach(c=>{
+    if(!Array.isArray(c) || !resolveAction(c[0])) throw new Error('act(): Aktion nicht freigegeben: '+(c && c[0]));
+  });
+  return ' data-on-'+evt+'="'+escapeHtml(JSON.stringify(calls))+'"';
+}
+/** Ausblenden eines Elements (Ersatz für den früheren Inline-Fehlerhandler am Logo). @param {HTMLElement} el @returns {void} */
+function hideElement(el){ if(el && el.style) el.style.display = 'none'; }
+let ACTION_GLOBALS_CACHE = null;
+/** Positivliste globaler (nicht-App-)Funktionen, die über Datenattribute aufrufbar sind. @returns {Object<string,Function>} */
+function actionGlobals(){
+  if(!ACTION_GLOBALS_CACHE){
+    ACTION_GLOBALS_CACHE = Object.freeze({
+      go: go, closeModal: closeModal, render: render, hideElement: hideElement,
+      resUpdate: resUpdate, resUpdateNested: resUpdateNested, massUpdate: massUpdate, resilienzComment: resilienzComment
+    });
+  }
+  return ACTION_GLOBALS_CACHE;
+}
+/** Löst einen Funktionsnamen gegen die Positivliste auf. Erlaubt sind nur eigene Methoden des App-Objekts und actionGlobals(). @param {*} name @returns {{fn:Function, self:(object|null)}|null} */
+function resolveAction(name){
+  if(typeof name!=='string') return null;
+  const m = /^App\.([A-Za-z_][A-Za-z0-9_]*)$/.exec(name);
+  if(m){
+    if(typeof App==='undefined' || !Object.prototype.hasOwnProperty.call(App, m[1])) return null;
+    return typeof App[m[1]]==='function' ? {fn: App[m[1]], self: App} : null;
+  }
+  const g = actionGlobals();
+  return Object.prototype.hasOwnProperty.call(g, name) ? {fn: g[name], self: null} : null;
+}
+/** Führt die im Datenattribut eines Elements hinterlegten Aufrufe aus. @param {string} evt @param {Element} el @returns {void} */
+function dispatchAction(evt, el){
+  const raw = el.getAttribute('data-on-'+evt);
+  if(!raw) return;
+  let calls;
+  try{ calls = JSON.parse(raw); }catch(e){ console.error('Ungültige Aktionsdaten an', el); return; }
+  if(!Array.isArray(calls)) return;
+  for(const c of calls){
+    if(!Array.isArray(c)) continue;
+    const target = resolveAction(c[0]);
+    if(!target){ console.error('Aktion nicht freigegeben:', c[0]); continue; }
+    const args = c.slice(1).map(a=>{
+      if(a && typeof a==='object' && !Array.isArray(a) && typeof a.$==='string'){
+        if(a.$==='value') return el.value;
+        if(a.$==='checked') return !!el.checked;
+        if(a.$==='el') return el;
+        return undefined;
+      }
+      return a;
+    });
+    target.fn.apply(target.self, args);
+  }
+}
+let ACTION_DELEGATION_BOUND = false;
+/** Registriert die zentrale Ereignisbehandlung genau EINMAL (Schutz vor Mehrfachregistrierung). @returns {void} */
+function bindActionDelegation(){
+  if(ACTION_DELEGATION_BOUND) return;
+  ACTION_DELEGATION_BOUND = true;
+  // click/change/input blubbern wie bisherige Inline-Handler an Vorfahren weiter.
+  ['click','change','input'].forEach(evt=>{
+    document.addEventListener(evt, function(ev){
+      let node = ev.target;
+      while(node && node.nodeType===1){
+        if(node.hasAttribute('data-on-'+evt)){
+          // Ersatz für "return false" an Links mit href="#".
+          if(evt==='click' && node.tagName==='A') ev.preventDefault();
+          dispatchAction(evt, node);
+          if(ev.cancelBubble) break;
+        }
+        node = node.parentElement;
+      }
+    });
+  });
+  // blur (über focusout) und error (Bild-Ladefehler) blubbern nicht: nur das Element selbst.
+  document.addEventListener('focusout', function(ev){
+    if(ev.target && ev.target.nodeType===1 && ev.target.hasAttribute('data-on-blur')) dispatchAction('blur', ev.target);
+  });
+  document.addEventListener('error', function(ev){
+    if(ev.target && ev.target.nodeType===1 && ev.target.hasAttribute('data-on-error')) dispatchAction('error', ev.target);
+  }, true);
 }
 /** escapeHtml() plus Umwandlung von Zeilenumbrüchen in <br> — für mehrzeilige Freitextausgabe. @param {string} str @returns {string} */
 function nl2br(str){ return escapeHtml(str).replace(/\n/g,'<br>'); }
@@ -3581,6 +3684,8 @@ function safeUrl(value){
   // javascript:, vbscript:, data:text/html, relative "javascript:..."-Tricks, alles andere: ablehnen
   return '';
 }
+/** v2.5.0: Eine Logo-URL wird nur über https geladen (CSP img-src erlaubt kein http:). @param {*} url @returns {boolean} */
+function isLoadableLogoUrl(url){ return typeof url==='string' && /^https:\/\//i.test(url.trim()) && safeUrl(url)!==''; }
 /** Formatiert einen ISO-Zeitstempel als lokales Datum + Uhrzeit (de-DE). @param {string} iso @returns {string} */
 function fmtDate(iso){
   if(!iso) return '–';
@@ -4751,10 +4856,10 @@ function releaseReportHtml(report, pendingStatusChange){
     if(report.warnings.length>0){
       html += '<div class="field"><label>Begründung für die Akzeptanz der obigen Warnungen<span class="req">*</span></label><textarea id="release-justification" placeholder="Warum wird trotz dieser Warnungen freigegeben?"></textarea></div>';
     }
-    html += '<div class="modal-actions"><button class="btn" onclick="App.cancelStatusChange()">Abbrechen</button>'+
-      '<button class="btn btn-primary" onclick="App.confirmStatusChange()">'+(pendingStatusChange==='Freigegeben'?'Freigeben (erzeugt neue Version)':'Bestätigen')+'</button></div>';
+    html += '<div class="modal-actions"><button class="btn" '+act('click','App.cancelStatusChange')+'>Abbrechen</button>'+
+      '<button class="btn btn-primary" '+act('click','App.confirmStatusChange')+'>'+(pendingStatusChange==='Freigegeben'?'Freigeben (erzeugt neue Version)':'Bestätigen')+'</button></div>';
   } else {
-    html += '<div class="modal-actions"><button class="btn btn-primary" onclick="App.cancelStatusChange()">Schließen</button></div>';
+    html += '<div class="modal-actions"><button class="btn btn-primary" '+act('click','App.cancelStatusChange')+'>Schließen</button></div>';
   }
   return html;
 }
@@ -5555,8 +5660,8 @@ function reconnectBanner(){
   if(!pendingReconnectHandle) return '';
   return '<div class="privacy-note" style="margin:14px 28px 0;border-color:#D5E3EF;">'+
     '📎 Vorherige Datei-Verknüpfung gefunden: <b>'+escapeHtml(pendingReconnectName)+'</b>. Der Browser hat die Berechtigung seit dem letzten Schließen zurückgesetzt (normales Sicherheitsverhalten).'+
-    '<div style="margin-top:8px;"><button class="btn btn-sm btn-primary" onclick="App.confirmReconnect()">Verbindung wiederherstellen</button> '+
-    '<button class="btn btn-sm btn-ghost" onclick="App.dismissReconnect()">Ignorieren</button></div>'+
+    '<div style="margin-top:8px;"><button class="btn btn-sm btn-primary" '+act('click','App.confirmReconnect')+'>Verbindung wiederherstellen</button> '+
+    '<button class="btn btn-sm btn-ghost" '+act('click','App.dismissReconnect')+'>Ignorieren</button></div>'+
     '</div>';
 }
 
@@ -5585,7 +5690,7 @@ function renderSidebar(){
   const stats = dashboardStats();
   let logoHtml = '';
   if(m.logoData) logoHtml = '<img class="brand-logo" src="'+escapeHtml(safeUrl(m.logoData))+'" alt="Logo">';
-  else if(m.logoUrl) logoHtml = '<img class="brand-logo" src="'+escapeHtml(safeUrl(m.logoUrl))+'" alt="Logo" onerror="this.style.display=\'none\'">';
+  else if(isLoadableLogoUrl(m.logoUrl)) logoHtml = '<img class="brand-logo" src="'+escapeHtml(safeUrl(m.logoUrl))+'" alt="Logo" referrerpolicy="no-referrer"'+act('error','hideElement',ARG_EL)+'>';
 
   let html = '<div id="sidebar">';
   html += '<div class="brand">'+logoHtml+
@@ -5611,7 +5716,7 @@ function renderSidebar(){
     const prog = processProgress(p).overall;
     const crit = isProcessKritisch(p);
     const active = STATE.ui.route==='process' && STATE.ui.processId===p.id;
-    html += '<button type="button" class="process-nav-item'+(active?' active':'')+'"'+(active?' aria-current="page"':'')+' onclick="go(\'process\',\''+safeJsString(p.id)+'\',\''+(active?STATE.ui.processTab:'steckbrief')+'\')">';
+    html += '<button type="button" class="process-nav-item'+(active?' active':'')+'"'+(active?' aria-current="page"':'')+' '+act('click','go','process',actStr(p.id),actStr((active?STATE.ui.processTab:'steckbrief')))+'>';
     // Der Punkt kodiert die Kritikalität allein über Farbe — für Screenreader
     // und bei Farbfehlsichtigkeit wird sie deshalb zusätzlich ausgeschrieben.
     html += '<div class="process-nav-title">'+(crit?'<span class="dot dot-bad" aria-hidden="true"></span>':'<span class="dot dot-neutral" aria-hidden="true"></span>')+' '+escapeHtml(p.steckbrief.name||'Unbenannter Prozess')+
@@ -5621,11 +5726,11 @@ function renderSidebar(){
     html += '</button>';
   });
   if(procCollapsed){
-    html += '<button type="button" class="navitem small muted" onclick="App._sidebarProcsExpanded=true;render()">… '+(STATE.processes.length-SIDEBAR_PROC_LIMIT)+' weitere anzeigen</button>';
+    html += '<button type="button" class="navitem small muted" '+act('click','App.setSidebarProcsExpanded',true)+'>… '+(STATE.processes.length-SIDEBAR_PROC_LIMIT)+' weitere anzeigen</button>';
   } else if(STATE.processes.length>SIDEBAR_PROC_LIMIT){
-    html += '<button type="button" class="navitem small muted" onclick="App._sidebarProcsExpanded=false;render()">Weniger anzeigen</button>';
+    html += '<button type="button" class="navitem small muted" '+act('click','App.setSidebarProcsExpanded',false)+'>Weniger anzeigen</button>';
   }
-  html += '<button type="button" class="navitem" style="margin-top:6px;color:var(--accent);" onclick="App.addProcess()"><span class="ic" aria-hidden="true">+</span> Neue Prozessakte</button>';
+  html += '<button type="button" class="navitem" style="margin-top:6px;color:var(--accent);" '+act('click','App.addProcess')+'><span class="ic" aria-hidden="true">+</span> Neue Prozessakte</button>';
   html += '</div>';
 
   html += '<div class="navgroup"><div class="navgroup-label">Übergreifend</div>';
@@ -5640,16 +5745,16 @@ function renderSidebar(){
   html += '</div>';
 
   html += '<div class="navgroup"><div class="navgroup-label">Präsentation & Workshop</div>';
-  html += '<button type="button" class="navitem" onclick="App.openGfMode()" title="Kompakte Entscheidungsvorlage für die Geschäftsführung"><span class="ic" aria-hidden="true">GF</span> Managementbericht</button>';
-  html += '<button type="button" class="navitem" onclick="App.openWorkshopMode()" title="Geführte Fragenfolge für die gemeinsame Prozessanalyse im Workshop"><span class="ic" aria-hidden="true">▶</span> Workshop-Modus</button>';
-  html += '<button type="button" class="navitem" onclick="App.openPrioView()" title="Beamertaugliche Übersicht aller Prozesse nach BIA-Score sortiert"><span class="ic" aria-hidden="true">▼</span> Priorisierung</button>';
+  html += '<button type="button" class="navitem" '+act('click','App.openGfMode')+' title="Kompakte Entscheidungsvorlage für die Geschäftsführung"><span class="ic" aria-hidden="true">GF</span> Managementbericht</button>';
+  html += '<button type="button" class="navitem" '+act('click','App.openWorkshopMode')+' title="Geführte Fragenfolge für die gemeinsame Prozessanalyse im Workshop"><span class="ic" aria-hidden="true">▶</span> Workshop-Modus</button>';
+  html += '<button type="button" class="navitem" '+act('click','App.openPrioView')+' title="Beamertaugliche Übersicht aller Prozesse nach BIA-Score sortiert"><span class="ic" aria-hidden="true">▼</span> Priorisierung</button>';
   html += '</div>';
   html += '</nav>';
 
   html += '<div class="sidebar-foot" style="font-size:10.5px;">'+
     '<div style="opacity:.7;">'+escapeHtml(PROJECT_ATTRIBUTION_LINE)+'</div>'+
-    '<div style="margin-top:4px;"><a href="#" onclick="App.showFullTerms();return false;" style="color:var(--ink-faint);text-decoration:underline;">Lizenz</a> · '+
-    '<a href="#" onclick="App.showAboutDialog();return false;" style="color:var(--ink-faint);text-decoration:underline;">Über</a></div></div>';
+    '<div style="margin-top:4px;"><a href="#" '+act('click','App.showFullTerms')+' style="color:var(--ink-faint);text-decoration:underline;">Lizenz</a> · '+
+    '<a href="#" '+act('click','App.showAboutDialog')+' style="color:var(--ink-faint);text-decoration:underline;">Über</a></div></div>';
   html += '</div>';
   return html;
 }
@@ -5663,7 +5768,7 @@ function navItem(route, ic, label, count){
      keine. aria-current benennt genau das, was zutrifft: der aktive Eintrag.
      Das Icon ist rein dekorativ und wird per aria-hidden ausgeblendet, damit
      Zeichen wie "▶" oder "+" nicht vorgelesen werden. */
-  return '<button type="button" class="navitem'+(active?' active':'')+'"'+(active?' aria-current="page"':'')+' onclick="go(\''+route+'\')">'+
+  return '<button type="button" class="navitem'+(active?' active':'')+'"'+(active?' aria-current="page"':'')+' '+act('click','go',actStr(route))+'>'+
     '<span class="ic" aria-hidden="true">'+ic+'</span>'+label+
     (count?('<span class="count">'+count+'</span>'):'')+'</button>';
 }
@@ -5698,14 +5803,14 @@ function renderTopbar(){
 
   html += '<div class="flexrow">';
   if(FS_ACCESS_SUPPORTED){
-    html += '<button class="btn btn-sm" onclick="App.openFromFile()">Datei öffnen</button>';
-    html += '<button class="btn btn-sm" onclick="App.saveToFile()">Speichern</button>';
-    html += '<button class="btn btn-sm" onclick="App.saveAsNewFile()">Speichern unter…</button>';
+    html += '<button class="btn btn-sm" '+act('click','App.openFromFile')+'>Datei öffnen</button>';
+    html += '<button class="btn btn-sm" '+act('click','App.saveToFile')+'>Speichern</button>';
+    html += '<button class="btn btn-sm" '+act('click','App.saveAsNewFile')+'>Speichern unter…</button>';
   }
-  html += '<button class="btn btn-sm" onclick="App.openImport()">Import JSON</button>';
-  html += '<button class="btn btn-sm" onclick="App.exportJson()" title="Alle Daten als JSON-Datei exportieren">Daten exportieren</button>';
-  html += '<button class="btn btn-sm" onclick="App.openPdfModal()">PDF erzeugen</button>';
-  html += '<button class="btn btn-primary btn-sm" onclick="App.openSaveVersion()">Version sichern</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.openImport')+'>Import JSON</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.exportJson')+' title="Alle Daten als JSON-Datei exportieren">Daten exportieren</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.openPdfModal')+'>PDF erzeugen</button>';
+  html += '<button class="btn btn-primary btn-sm" '+act('click','App.openSaveVersion')+'>Version sichern</button>';
   html += '</div></div>';
   return html;
 }
@@ -5721,17 +5826,17 @@ function renderSearchResults(){
   let results = [];
   STATE.processes.forEach(p=>{
     if((p.steckbrief.name||'').toLowerCase().includes(term)){
-      results.push({label:'Prozess: '+p.steckbrief.name, action:"go('process','"+safeJsString(p.id)+"','steckbrief')"});
+      results.push({label:'Prozess: '+p.steckbrief.name, action:act('click','go','process',actStr(p.id),'steckbrief')});
     }
   });
   STATE.resources.forEach(r=>{
     if((r.name||'').toLowerCase().includes(term)){
-      results.push({label:'Ressource: '+r.name+' ('+r.kategorie+')', action:"go('cluster')"});
+      results.push({label:'Ressource: '+r.name+' ('+r.kategorie+')', action:act('click','go','cluster')});
     }
   });
   STATE.massnahmen.forEach(m=>{
     if((m.titel||'').toLowerCase().includes(term)){
-      results.push({label:'Maßnahme: '+m.titel, action:"go('massnahmen')"});
+      results.push({label:'Maßnahme: '+m.titel, action:act('click','go','massnahmen')});
     }
   });
   if(results.length===0){
@@ -5744,12 +5849,9 @@ function renderSearchResults(){
   /* v2.2.0 (Barrierefreiheit): Treffer sind <button> statt <div onclick>. Sie
      waren per Tastatur nicht erreichbar — man konnte suchen, aber das Ergebnis
      nicht öffnen.
-     r.action wird bewusst NICHT durch escapeHtml() geschickt: der Wert ist
-     fertiger Inline-Code, dessen variabler Teil (die Prozess-ID) bereits oben
-     durch safeJsString() gelaufen ist — seit v2.4.2 enthält dessen Ausgabe
-     weder " noch & < > ' (alles als \xNN kodiert) und ist damit für ein
-     doppelt gequotetes Attribut sicher. Ein zweites Escaping ist unnötig. */
-  box.innerHTML = shown.map(r=>'<button type="button" class="dropdown-result" onclick="'+r.action+'">'+escapeHtml(r.label)+'</button>').join('');
+     r.action ist seit v2.5.0 ein fertiges, bereits über escapeHtml()
+     kodiertes Datenattribut aus act() — kein ausführbarer Code. */
+  box.innerHTML = shown.map(r=>'<button type="button" class="dropdown-result"'+r.action+'>'+escapeHtml(r.label)+'</button>').join('');
   announce(results.length===1 ? '1 Treffer.' : results.length+' Treffer'+(results.length>shown.length?', die ersten '+shown.length+' werden angezeigt':'')+'.');
 }
 
@@ -5891,8 +5993,8 @@ const App = {
     const openBg = document.getElementById('modal-bg');
     HELP_RETURN_HTML = openBg ? snapshotModalFormHtml(openBg.firstChild) : null;
     const backBtn = HELP_RETURN_HTML
-      ? '<button class="btn btn-primary" onclick="App.closeHelp()">Zurück</button>'
-      : '<button class="btn btn-primary" onclick="App.closeHelp()">Schließen</button>';
+      ? '<button class="btn btn-primary" '+act('click','App.closeHelp')+'>Zurück</button>'
+      : '<button class="btn btn-primary" '+act('click','App.closeHelp')+'>Schließen</button>';
     openModal('<h3>'+escapeHtml(t.title)+'</h3><div class="help-body">'+t.body+'</div>'+
       '<div class="modal-actions">'+backBtn+'</div>');
   },
@@ -5993,7 +6095,7 @@ const App = {
       html += '<p class="small muted">Alle Tests bestanden.</p>';
     }
     html += '<p class="small muted" style="margin-top:10px;">Diese Ergebnisse enthalten ausschließlich synthetische Testwerte — keine Daten aus dem aktiven Workbook.</p>';
-    html += '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Schließen</button></div>';
+    html += '<div class="modal-actions"><button class="btn btn-primary" '+act('click','closeModal')+'>Schließen</button></div>';
     openModal(html);
   },
 
@@ -6036,8 +6138,8 @@ const App = {
       '<div class="field"><label>Prozessname <span class="req">*</span></label>'+
       '<input type="text" id="np-name" placeholder="z. B. Auftragsbearbeitung"></div>'+
       '<div class="modal-actions">'+
-      '<button class="btn" onclick="closeModal()">Abbrechen</button>'+
-      '<button class="btn btn-primary" onclick="App.confirmAddProcess()">Anlegen</button>'+
+      '<button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+      '<button class="btn btn-primary" '+act('click','App.confirmAddProcess')+'>Anlegen</button>'+
       '</div>'
     );
     setTimeout(()=>document.getElementById('np-name')?.focus(),50);
@@ -6318,10 +6420,10 @@ const App = {
     openModal(
       '<h3>Wiederherstellung</h3>'+
       '<p class="small muted">'+escapeHtml(reasonText)+' Die Rohdaten wurden NICHT gelöscht und bleiben erhalten, bis Sie sie ausdrücklich entfernen.</p>'+
-      choiceCard('Rohdaten herunterladen', 'Sichert die unveränderten Rohdaten als Datei, unabhängig vom Wiederherstellungsversuch.', 'App.downloadRecoveryRaw(\''+safeJsString(key)+'\')')+
-      choiceCard('Wiederherstellungsversuch starten', 'Übernimmt nur vollständig gültige Teilstrukturen. Unvollständige Rekonstruktionen werden klar gekennzeichnet.', 'App.attemptRecoveryAction(\''+safeJsString(key)+'\')')+
-      choiceCard('Leeres Workbook öffnen', 'Startet leer. Die Recovery-Daten bleiben unter „Wiederherstellung und Sicherungen" in den Einstellungen erhalten.', 'App.openEmptyFromRecovery()')+
-      choiceCard('Recovery-Daten löschen', 'Entfernt die Rohdaten endgültig, ohne sie zu übernehmen.', 'App.deleteRecoverySnapshot(\''+safeJsString(key)+'\', true)', {danger:true})+
+      choiceCard('Rohdaten herunterladen', 'Sichert die unveränderten Rohdaten als Datei, unabhängig vom Wiederherstellungsversuch.', act('click','App.downloadRecoveryRaw',actStr(key)))+
+      choiceCard('Wiederherstellungsversuch starten', 'Übernimmt nur vollständig gültige Teilstrukturen. Unvollständige Rekonstruktionen werden klar gekennzeichnet.', act('click','App.attemptRecoveryAction',actStr(key)))+
+      choiceCard('Leeres Workbook öffnen', 'Startet leer. Die Recovery-Daten bleiben unter „Wiederherstellung und Sicherungen" in den Einstellungen erhalten.', act('click','App.openEmptyFromRecovery'))+
+      choiceCard('Recovery-Daten löschen', 'Entfernt die Rohdaten endgültig, ohne sie zu übernehmen.', act('click','App.deleteRecoverySnapshot',actStr(key),true), {danger:true})+
       '<div class="modal-actions"></div>'
     );
   },
@@ -6421,8 +6523,8 @@ const App = {
   /** Zeigt den vollständigen Text der Nutzungsbedingungen. @param {boolean} [fromGate] Bei true zeigt der Schließen-Button zugleich "Verstanden – Software nutzen" (Akzeptanz). @returns {void} */
   showFullTerms(fromGate){
     const btn = fromGate
-      ? '<button class="btn btn-primary" onclick="App.acceptTermsAndCloseModal()">Verstanden – Software nutzen</button>'
-      : '<button class="btn btn-primary" onclick="closeModal()">Schließen</button>';
+      ? '<button class="btn btn-primary" '+act('click','App.acceptTermsAndCloseModal')+'>Verstanden – Software nutzen</button>'
+      : '<button class="btn btn-primary" '+act('click','closeModal')+'>Schließen</button>';
     openModal(
       '<h3>Lizenz — ' + escapeHtml(PROJECT_LICENSE_NAME) + '</h3>'+
       '<div class="terms-full">'+termsFullHtml()+'</div>'+
@@ -6452,7 +6554,7 @@ const App = {
     html += '<a href="https://riemer-consulting.de" target="_blank" rel="noopener" style="color:var(--accent);">Website</a>';
     html += '<a href="https://paypal.me/riemerconsulting" target="_blank" rel="noopener" style="color:var(--accent);">PayPal</a>';
     html += '</div></div>';
-    html += '<div class="modal-actions"><button class="btn" onclick="App.showFullTerms()">Vollständige Lizenz lesen</button><button class="btn btn-primary" onclick="closeModal()">Schließen</button></div>';
+    html += '<div class="modal-actions"><button class="btn" '+act('click','App.showFullTerms')+'>Vollständige Lizenz lesen</button><button class="btn btn-primary" '+act('click','closeModal')+'>Schließen</button></div>';
     openModal(html);
   },
 
@@ -6508,14 +6610,14 @@ const App = {
         PBKDF2_ITERATIONS.toLocaleString('de-DE')+' Schlüsselableitungs-Runden, Web Crypto API). Das Passwort wird nirgends gespeichert und ist nicht wiederherstellbar: '+
         '<strong>ohne Passwort ist die Datei endgültig verloren.</strong> Bitte vorab an einem sicheren Ort hinterlegen.</p>'+
       '<div class="field"><label for="enc-export-pw">Passwort <span class="req">*</span></label>'+
-        '<input type="password" id="enc-export-pw" autocomplete="new-password" placeholder="Mindestens '+PASSWORD_MIN_LENGTH+' Zeichen" oninput="App.updateExportPasswordFeedback()"></div>'+
+        '<input type="password" id="enc-export-pw" autocomplete="new-password" placeholder="Mindestens '+PASSWORD_MIN_LENGTH+' Zeichen" '+act('input','App.updateExportPasswordFeedback')+'></div>'+
       '<div class="field"><label for="enc-export-pw2">Passwort wiederholen <span class="req">*</span></label>'+
-        '<input type="password" id="enc-export-pw2" autocomplete="new-password" oninput="App.updateExportPasswordFeedback()"></div>'+
+        '<input type="password" id="enc-export-pw2" autocomplete="new-password" '+act('input','App.updateExportPasswordFeedback')+'></div>'+
       // aria-live: Sehende lesen die Rückmeldung direkt, Screenreader-Nutzende
       // bekommen sie beim Tippen vorgelesen, ohne den Fokus zu verlieren.
       '<div id="enc-export-pw-feedback" class="small muted" aria-live="polite" style="margin:-4px 0 12px;">Empfehlung: eine lange Passphrase aus mehreren Wörtern.</div>'+
-      '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-      '<button class="btn btn-primary" id="enc-export-submit" onclick="App.confirmExportEncrypted()">Verschlüsselt exportieren</button></div>'
+      '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+      '<button class="btn btn-primary" id="enc-export-submit" '+act('click','App.confirmExportEncrypted')+'>Verschlüsselt exportieren</button></div>'
     );
     // Fokus setzt openModal() bereits auf das erste Feld (das Passwortfeld).
   },
@@ -6571,8 +6673,8 @@ const App = {
         '<input type="file" id="enc-import-file" accept="application/json"></div>'+
       '<div class="field"><label for="enc-import-pw">Passwort <span class="req">*</span></label>'+
         '<input type="password" id="enc-import-pw" autocomplete="current-password"></div>'+
-      '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-      '<button class="btn btn-primary" id="enc-import-submit" onclick="App.confirmImportEncrypted()">Entschlüsseln &amp; weiter</button></div>'
+      '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+      '<button class="btn btn-primary" id="enc-import-submit" '+act('click','App.confirmImportEncrypted')+'>Entschlüsseln &amp; weiter</button></div>'
     );
   },
   /** Entschlüsselt die ausgewählte Datei mit dem eingegebenen Passwort und stößt die normale Importvalidierung an. @returns {Promise<void>} */
@@ -6621,8 +6723,8 @@ const App = {
       '<h3>JSON-Datei importieren</h3>'+
       '<p class="small muted">Wählen Sie eine zuvor exportierte Workbook-Datei aus. Im nächsten Schritt legen Sie fest, wie mit einem bereits vorhandenen Datenstand verfahren werden soll.</p>'+
       '<input type="file" id="import-file" accept="application/json">'+
-      '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-      '<button class="btn btn-primary" onclick="App.readImportFile()">Weiter</button></div>'
+      '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+      '<button class="btn btn-primary" '+act('click','App.readImportFile')+'>Weiter</button></div>'
     );
   },
   /** Liest, validiert und migriert die ausgewählte Importdatei; wählt automatisch die Ersetzen-Strategie, wenn noch kein eigener Datenstand existiert. @returns {Promise<void>} */
@@ -6678,7 +6780,7 @@ const App = {
       });
       html += '</tbody></table>';
       html += '<p class="small muted" style="margin-top:10px;">Bitte die betroffenen Einträge manuell öffnen und den richtigen Prozess erneut verknüpfen.</p>';
-      html += '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Verstanden</button></div>';
+      html += '<div class="modal-actions"><button class="btn btn-primary" '+act('click','closeModal')+'>Verstanden</button></div>';
       openModal(html);
     }, 600);
   },
@@ -6693,10 +6795,10 @@ const App = {
     openModal(
       '<h3>Wie soll importiert werden?</h3>'+
       '<p class="small muted">Die Datei enthält '+d.processes.length+' Prozess(e), '+(d.resources||[]).length+' Ressource(n) und '+(d.massnahmen||[]).length+' Maßnahme(n). Ihr aktueller Stand enthält bereits Daten.</p>'+
-      choiceCard('Vollständig ersetzen', 'Der aktuelle Stand wird komplett durch die Importdatei ersetzt. Bisherige, noch nicht exportierte Eingaben gehen verloren.', 'App.selectImportMode(\'ersetzen\')', {danger:true})+
-      choiceCard('Zusammenführen', 'Übereinstimmende Prozesse/Ressourcen/Maßnahmen (gleiche ID, z. B. aus einer früheren gemeinsamen Datei) werden ergänzt, ohne vorhandene Inhalte zu überschreiben. Neue Einträge aus dem Import werden hinzugefügt.', 'App.selectImportMode(\'zusammenfuehren\')')+
-      choiceCard('Manuell auswählen', 'Sie wählen einzeln aus, welche Prozesse, Ressourcen und Maßnahmen aus der Datei zusätzlich übernommen werden. Nichts Bestehendes wird überschrieben.', 'App.selectImportMode(\'manuell\')')+
-      '<div class="modal-actions"><button class="btn" onclick="App.cancelPendingImport()">Abbrechen</button></div>'
+      choiceCard('Vollständig ersetzen', 'Der aktuelle Stand wird komplett durch die Importdatei ersetzt. Bisherige, noch nicht exportierte Eingaben gehen verloren.', act('click','App.selectImportMode','ersetzen'), {danger:true})+
+      choiceCard('Zusammenführen', 'Übereinstimmende Prozesse/Ressourcen/Maßnahmen (gleiche ID, z. B. aus einer früheren gemeinsamen Datei) werden ergänzt, ohne vorhandene Inhalte zu überschreiben. Neue Einträge aus dem Import werden hinzugefügt.', act('click','App.selectImportMode','zusammenfuehren'))+
+      choiceCard('Manuell auswählen', 'Sie wählen einzeln aus, welche Prozesse, Ressourcen und Maßnahmen aus der Datei zusätzlich übernommen werden. Nichts Bestehendes wird überschrieben.', act('click','App.selectImportMode','manuell'))+
+      '<div class="modal-actions"><button class="btn" '+act('click','App.cancelPendingImport')+'>Abbrechen</button></div>'
     );
   },
   /** Verwirft einen zwischengespeicherten Import (PENDING_IMPORT), ohne etwas zu übernehmen. @returns {void} */
@@ -6727,9 +6829,9 @@ const App = {
     openModal(
       '<h3>Zusammenführen — Listenfelder</h3>'+
       '<p class="small muted">Bei Prozessen und Ressourcen, die in beiden Ständen vorkommen: Wie soll mit Listenfeldern (Mindestfähigkeit-Einträge, verknüpfte Ressourcen je Prozess) verfahren werden, wenn dort bereits Inhalte vorhanden sind? Leere Textfelder werden in jedem Fall aus dem Import aufgefüllt; Bewertungen und Ampeln (BIA, Resilienz-Status) werden nie automatisch verändert.</p>'+
-      choiceCard('Ergänzen', 'Einträge aus dem Import werden zu den bestehenden Listen hinzugefügt (keine Duplikate).', 'App.confirmMerge(\'ergaenzen\')')+
-      choiceCard('Überschreiben', 'Bestehende Listen werden durch die Listen aus der Importdatei ersetzt.', 'App.confirmMerge(\'ueberschreiben\')', {danger:true})+
-      '<div class="modal-actions"><button class="btn" onclick="App.cancelPendingImport()">Abbrechen</button></div>'
+      choiceCard('Ergänzen', 'Einträge aus dem Import werden zu den bestehenden Listen hinzugefügt (keine Duplikate).', act('click','App.confirmMerge','ergaenzen'))+
+      choiceCard('Überschreiben', 'Bestehende Listen werden durch die Listen aus der Importdatei ersetzt.', act('click','App.confirmMerge','ueberschreiben'), {danger:true})+
+      '<div class="modal-actions"><button class="btn" '+act('click','App.cancelPendingImport')+'>Abbrechen</button></div>'
     );
   },
   /** Führt die Import-Strategie "Zusammenführen" mit dem gewählten Listen-Modus aus. @param {string} listMode 'ergaenzen'|'ueberschreiben' @returns {void} */
@@ -6758,7 +6860,7 @@ const App = {
       d.massnahmen.forEach(m=>{ html += '<label style="display:block;margin-bottom:6px;"><input type="checkbox" class="mi-massnahme" value="'+escapeHtml(m.id)+'" checked> '+escapeHtml(m.titel||'(ohne Titel)')+'</label>'; });
     }
     html += '</div>';
-    html += '<div class="modal-actions"><button class="btn" onclick="App.cancelPendingImport()">Abbrechen</button><button class="btn btn-primary" onclick="App.confirmManualImport()">Ausgewählte importieren</button></div>';
+    html += '<div class="modal-actions"><button class="btn" '+act('click','App.cancelPendingImport')+'>Abbrechen</button><button class="btn btn-primary" '+act('click','App.confirmManualImport')+'>Ausgewählte importieren</button></div>';
     openModal(html);
   },
   /** Übernimmt nur die im manuellen Import-Dialog ausgewählten Prozesse/Ressourcen/Maßnahmen. @returns {void} */
@@ -6782,8 +6884,8 @@ const App = {
       '<div class="field"><label>Änderungsnotiz</label>'+
       '<textarea id="sv-note" placeholder="z. B. Workshop-Ergebnisse dokumentiert"></textarea></div>'+
       '<p class="small muted">Aktuelle Version: v'+escapeHtml(STATE.meta.version)+'. Bisherige Versionen bleiben unverändert erhalten.</p>'+
-      '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-      '<button class="btn btn-primary" onclick="App.confirmSaveVersion()">Als v'+(STATE.versions.length+1)+' speichern</button></div>'
+      '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+      '<button class="btn btn-primary" '+act('click','App.confirmSaveVersion')+'>Als v'+(STATE.versions.length+1)+' speichern</button></div>'
     );
     setTimeout(()=>document.getElementById('sv-name')?.focus(),50);
   },
@@ -6825,9 +6927,9 @@ const App = {
     openModal(
       '<h3>Für Weitergabe bereinigen</h3>'+
       '<p class="small muted"><b>Die HTML-Datei selbst enthält keine Eingaben</b> — Ihre Daten liegen im lokalen Speicher (\u201eLocalStorage\u201c) dieses Browsers'+(currentFileName?' bzw. in der verknüpften Datei „'+escapeHtml(currentFileName)+'"':'')+'. Wer die HTML-Datei von Ihnen erhält, bekommt Ihre Eingaben also grundsätzlich nicht automatisch mit. Falls Sie diesen Rechner auch anderweitig nutzen oder zusätzlich sichergehen möchten, können Sie den lokalen Stand hier sichern und/oder vollständig bereinigen (löst dabei auch die Datei-Verknüpfung). Beachten Sie: exportierte JSON- und PDF-Dateien sind eigenständige Dateien und müssen separat geschützt werden — nutzen Sie dafür bei Bedarf den verschlüsselten JSON-Export in den Branding-Einstellungen.</p>'+
-      choiceCard('Erst als JSON sichern, dann bereinigen', 'Lädt den aktuellen Stand als JSON-Datei herunter und leert anschließend den lokalen Speicher vollständig.', 'App.handoffExportThenClean()')+
-      choiceCard('Nur bereinigen', 'Leert den lokalen Speicher sofort vollständig, ohne vorherige Sicherung. Nicht rückgängig zu machen.', 'App.handoffCleanOnly()', {danger:true})+
-      '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button></div>'
+      choiceCard('Erst als JSON sichern, dann bereinigen', 'Lädt den aktuellen Stand als JSON-Datei herunter und leert anschließend den lokalen Speicher vollständig.', act('click','App.handoffExportThenClean'))+
+      choiceCard('Nur bereinigen', 'Leert den lokalen Speicher sofort vollständig, ohne vorherige Sicherung. Nicht rückgängig zu machen.', act('click','App.handoffCleanOnly'), {danger:true})+
+      '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button></div>'
     );
   },
   /** Exportiert den aktuellen Stand als JSON und bereinigt danach den lokalen Datenstand für die Weitergabe der Datei. @returns {void} */
@@ -6888,7 +6990,7 @@ const App = {
     }
     openModal('<h3>'+escapeHtml(title)+'</h3>'+
       (items.length===0 ? '<p class="small muted">Keine Einträge.</p>' : '<ul style="padding-left:18px;line-height:1.8;">'+items.map(i=>'<li class="small">'+escapeHtml(i)+'</li>').join('')+'</ul>')+
-      '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Schließen</button></div>');
+      '<div class="modal-actions"><button class="btn btn-primary" '+act('click','closeModal')+'>Schließen</button></div>');
   },
   /** Schließt ein aktives Vollbild-Overlay (GF-Ansicht oder Workshop-Modus). @returns {void} */
   closeOverlay(){
@@ -6922,14 +7024,14 @@ const App = {
 /** v2.4.0 (AP5): Deep-Link-Button für ein Governance-Objekt (Review/Prozess/Maßnahme/Qualitätsbefund/Version). Führt immer in eine bestehende Ansicht, nie in eine neue Detailansicht. @param {{type:string,id:*,prozessId:?string,tab?:string}} obj @returns {string} HTML */
 function governanceDrilldownHtml(obj){
   if(!obj) return '';
-  if(obj.type==='review') return '<button class="btn btn-sm" onclick="go(\'reviews\')">Review Center öffnen</button>';
-  if(obj.type==='process') return '<button class="btn btn-sm" onclick="go(\'process\',\''+safeJsString(obj.id)+'\',\'steckbrief\')">Prozessakte öffnen</button>';
-  if(obj.type==='massnahme') return '<button class="btn btn-sm" onclick="go(\'massnahmen\')">Maßnahmenkatalog öffnen</button>';
+  if(obj.type==='review') return '<button class="btn btn-sm" '+act('click','go','reviews')+'>Review Center öffnen</button>';
+  if(obj.type==='process') return '<button class="btn btn-sm" '+act('click','go','process',actStr(obj.id),'steckbrief')+'>Prozessakte öffnen</button>';
+  if(obj.type==='massnahme') return '<button class="btn btn-sm" '+act('click','go','massnahmen')+'>Maßnahmenkatalog öffnen</button>';
   if(obj.type==='quality'){
-    if(obj.prozessId) return '<button class="btn btn-sm" onclick="go(\'process\',\''+safeJsString(obj.prozessId)+'\',\''+(obj.tab||'steckbrief')+'\')">Prozessakte öffnen</button>';
-    return '<button class="btn btn-sm" onclick="go(\'quality\')">Qualitätsprüfung öffnen</button>';
+    if(obj.prozessId) return '<button class="btn btn-sm" '+act('click','go','process',actStr(obj.prozessId),actStr((obj.tab||'steckbrief')))+'>Prozessakte öffnen</button>';
+    return '<button class="btn btn-sm" '+act('click','go','quality')+'>Qualitätsprüfung öffnen</button>';
   }
-  if(obj.type==='version') return '<button class="btn btn-sm" onclick="go(\'timeline\')">Timeline öffnen</button>';
+  if(obj.type==='version') return '<button class="btn btn-sm" '+act('click','go','timeline')+'>Timeline öffnen</button>';
   return '';
 }
 /** v2.4.0 (AP5): rendert eine einzelne priorisierte Governance-Aufgabe. @param {object} entry @returns {string} HTML */
@@ -6943,7 +7045,7 @@ function governancePriorityRowHtml(entry){
 /** v2.4.0 (AP5): kompakte Review-Governance-Karte — reine Darstellung von reviewCenterData() (AP1), keine zweite Reviewberechnung. @param {object} rc @returns {string} HTML */
 function governanceReviewSectionHtml(rc){
   let html = '<div class="card"><div class="card-head"><div class="card-title">Review-Governance</div>'+
-    '<button class="btn btn-sm" onclick="go(\'reviews\')">Review Center öffnen</button></div>';
+    '<button class="btn btn-sm" '+act('click','go','reviews')+'>Review Center öffnen</button></div>';
   if(rc.overdue.length===0 && rc.upcoming.length===0 && rc.missingPlanning.length===0){
     html += '<div class="small muted">Keine überfälligen oder bald fälligen Reviews, keine kritischen Prozesse ohne Reviewplanung.</div>';
   } else {
@@ -6964,7 +7066,7 @@ function governanceReviewSectionHtml(rc){
 /** v2.4.0 (AP5): kompakte Maßnahmen-Governance-Karte — reine Darstellung von massnahmeGovernanceData() (AP3), keine zweite Maßnahmenlogik. @param {object} mg @returns {string} HTML */
 function governanceMassnahmenSectionHtml(mg){
   let html = '<div class="card"><div class="card-head"><div class="card-title">Maßnahmen-Governance</div>'+
-    '<button class="btn btn-sm" onclick="go(\'massnahmen\')">Maßnahmenkatalog öffnen</button></div>';
+    '<button class="btn btn-sm" '+act('click','go','massnahmen')+'>Maßnahmenkatalog öffnen</button></div>';
   const total = mg.overdue.length+mg.blocked.length+mg.openHighPriority.length+mg.needsEffectivenessProof.length+mg.dueFollowup.length;
   if(total===0){
     html += '<div class="small muted">Keine überfälligen, blockierten oder wirksamkeitsungeprüften Maßnahmen, keine fälligen Wiedervorlagen.</div>';
@@ -6982,7 +7084,7 @@ function governanceMassnahmenSectionHtml(mg){
 /** v2.4.0 (AP5): "Änderungen seit letzter Freigabe" — reine Darstellung von changesSinceLastRelease() (AP4-Ableitung), kommuniziert transparent, wenn noch keine Freigabe existiert. @param {object} info @returns {string} HTML */
 function governanceReleaseSectionHtml(info){
   let html = '<div class="card"><div class="card-head"><div class="card-title">Änderungen seit letzter Freigabe</div>'+
-    '<button class="btn btn-sm" onclick="go(\'timeline\')">Timeline öffnen</button></div>';
+    '<button class="btn btn-sm" '+act('click','go','timeline')+'>Timeline öffnen</button></div>';
   if(!info.hasRelease){
     html += emptyState('Noch keine Freigabe', 'Es wurde noch keine Freigabe erzeugt — es gibt daher noch keinen Bezugspunkt für Änderungen seit der letzten Freigabe.');
   } else if(info.events.length===0){
@@ -7000,7 +7102,7 @@ function governanceReleaseSectionHtml(info){
 /** v2.4.0 (AP5): "Offene Managemententscheidungen" — reine Darstellung von openManagementDecisions() (nutzt ausschließlich massnahme.entscheidungsbedarf). @param {object[]} decisions @returns {string} HTML */
 function governanceDecisionsSectionHtml(decisions){
   let html = '<div class="card"><div class="card-head"><div class="card-title">Offene Managemententscheidungen</div>'+
-    '<button class="btn btn-sm" onclick="go(\'massnahmen\')">Maßnahmenkatalog öffnen</button></div>';
+    '<button class="btn btn-sm" '+act('click','go','massnahmen')+'>Maßnahmenkatalog öffnen</button></div>';
   if(decisions.length===0){
     html += '<div class="small muted">Keine offenen Entscheidungsbedarfe dokumentiert.</div>';
   } else {
@@ -7015,7 +7117,7 @@ function governanceDecisionsSectionHtml(decisions){
 /** v2.4.0 (AP5): "Datenqualität & Konsistenz" — reine Darstellung von governanceQualityHighlights() (nutzt ausschließlich die bestehende qualityAndConsistencyCheck()). Keine Aussage über die fachliche Richtigkeit der zugrundeliegenden BCM-Entscheidung. @param {object} q @returns {string} HTML */
 function governanceQualitySectionHtml(q){
   let html = '<div class="card"><div class="card-head"><div class="card-title">Datenqualität &amp; Konsistenz</div>'+
-    '<button class="btn btn-sm" onclick="go(\'quality\')">Qualitätsprüfung öffnen</button></div>';
+    '<button class="btn btn-sm" '+act('click','go','quality')+'>Qualitätsprüfung öffnen</button></div>';
   const total = q.warnungen.length+q.consistency.length;
   if(total===0){
     html += '<div class="small muted">Keine wesentlichen Qualitäts- oder Konsistenzbefunde.</div>';
@@ -7055,16 +7157,16 @@ function governanceDashboardHtml(){
 
   const k = gd.kpis;
   html += '<div class="grid grid-4" style="margin:16px 0 0;">';
-  html += statTile(k.reviewsOverdue, 'Reviews überfällig', k.reviewsOverdue>0?'bad':'ok', "go('reviews')");
-  html += statTile(k.reviewsUpcoming, 'Reviews bald fällig', k.reviewsUpcoming>0?'warn':'ok', "go('reviews')");
-  html += statTile(k.massnahmenOverdue, 'Maßnahmen überfällig', k.massnahmenOverdue>0?'bad':'ok', "go('massnahmen')");
-  html += statTile(k.massnahmenBlocked, 'Maßnahmen blockiert', k.massnahmenBlocked>0?'warn':'ok', "go('massnahmen')");
+  html += statTile(k.reviewsOverdue, 'Reviews überfällig', k.reviewsOverdue>0?'bad':'ok', act('click','go','reviews'));
+  html += statTile(k.reviewsUpcoming, 'Reviews bald fällig', k.reviewsUpcoming>0?'warn':'ok', act('click','go','reviews'));
+  html += statTile(k.massnahmenOverdue, 'Maßnahmen überfällig', k.massnahmenOverdue>0?'bad':'ok', act('click','go','massnahmen'));
+  html += statTile(k.massnahmenBlocked, 'Maßnahmen blockiert', k.massnahmenBlocked>0?'warn':'ok', act('click','go','massnahmen'));
   html += '</div>';
   html += '<div class="grid grid-4" style="margin:8px 0 22px;">';
-  html += statTile(k.wirksamkeitOffen, 'Wirksamkeitsprüfungen offen', k.wirksamkeitOffen>0?'warn':'ok', "go('massnahmen')");
-  html += statTile(k.kritischeProzesseOhnePlanung, 'Kritische Prozesse ohne Reviewplanung', k.kritischeProzesseOhnePlanung>0?'bad':'ok', "go('reviews')");
-  html += statTile(k.offeneEntscheidungen, 'Offene Managemententscheidungen', k.offeneEntscheidungen>0?'warn':'ok', "go('massnahmen')");
-  html += statTile(k.aenderungenSeitFreigabe===null?'–':k.aenderungenSeitFreigabe, 'Änderungen seit letzter Freigabe', undefined, "go('timeline')");
+  html += statTile(k.wirksamkeitOffen, 'Wirksamkeitsprüfungen offen', k.wirksamkeitOffen>0?'warn':'ok', act('click','go','massnahmen'));
+  html += statTile(k.kritischeProzesseOhnePlanung, 'Kritische Prozesse ohne Reviewplanung', k.kritischeProzesseOhnePlanung>0?'bad':'ok', act('click','go','reviews'));
+  html += statTile(k.offeneEntscheidungen, 'Offene Managemententscheidungen', k.offeneEntscheidungen>0?'warn':'ok', act('click','go','massnahmen'));
+  html += statTile(k.aenderungenSeitFreigabe===null?'–':k.aenderungenSeitFreigabe, 'Änderungen seit letzter Freigabe', undefined, act('click','go','timeline'));
   html += '</div>';
 
   html += '<div class="grid grid-2" style="margin-bottom:16px;">';
@@ -7091,9 +7193,9 @@ function viewDashboard(){
     html += '<div class="card" style="border-left:4px solid var(--accent);"><div class="card-head"><div class="card-title">Willkommen im BCM Starter Kit</div></div>';
     html += '<p style="margin:0 0 12px;">Dieses Werkzeug unterstützt Sie bei der Dokumentation Ihres Business-Continuity-Managements — Schritt für Schritt.</p>';
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-    html += '<button class="btn btn-primary" onclick="App.addProcess()">Prozessakte anlegen</button>';
-    html += '<button class="btn" onclick="App.loadSampleData()">Beispieldaten ergänzen</button>';
-    html += '<button class="btn" onclick="App.openWorkshopMode()">Workshop starten</button>';
+    html += '<button class="btn btn-primary" '+act('click','App.addProcess')+'>Prozessakte anlegen</button>';
+    html += '<button class="btn" '+act('click','App.loadSampleData')+'>Beispieldaten ergänzen</button>';
+    html += '<button class="btn" '+act('click','App.openWorkshopMode')+'>Workshop starten</button>';
     html += '</div>';
     html += '<ol class="small muted" style="margin:14px 0 0;padding-left:18px;line-height:1.9;">';
     html += '<li>Geschäftsprozesse anlegen und Steckbriefe pflegen</li>';
@@ -7116,26 +7218,26 @@ function viewDashboard(){
 
   // v2.3.1: KPI-Tiles klickbar für Drill-Down
   html += '<div class="grid grid-4" style="margin-bottom:22px;">';
-  html += statTile(stats.anzahlProzesse, 'Dokumentierte Prozesse', undefined, hasProcesses?"go('dashboard')":undefined);
-  html += statTile(stats.kritisch, 'Kritische Prozesse', stats.kritisch>0?'bad':'ok', stats.kritisch>0?"go('dashboard')":undefined);
-  html += statTile(stats.offeneMassnahmen, 'Offene Maßnahmen', stats.offeneMassnahmen>0?'warn':'ok', "go('massnahmen')");
-  html += statTile(stats.hoheRisiken, 'Hohe Risiken (rote Checks)', stats.hoheRisiken>0?'bad':'ok', stats.hoheRisiken>0?"go('quality')":undefined);
+  html += statTile(stats.anzahlProzesse, 'Dokumentierte Prozesse', undefined, hasProcesses?act('click','go','dashboard'):undefined);
+  html += statTile(stats.kritisch, 'Kritische Prozesse', stats.kritisch>0?'bad':'ok', stats.kritisch>0?act('click','go','dashboard'):undefined);
+  html += statTile(stats.offeneMassnahmen, 'Offene Maßnahmen', stats.offeneMassnahmen>0?'warn':'ok', act('click','go','massnahmen'));
+  html += statTile(stats.hoheRisiken, 'Hohe Risiken (rote Checks)', stats.hoheRisiken>0?'bad':'ok', stats.hoheRisiken>0?act('click','go','quality'):undefined);
   html += '</div>';
   if(stats.offeneParkplatz>0){
     html += '<div class="grid grid-4" style="margin-bottom:12px;">';
-    html += statTile(stats.offeneParkplatz, 'Offene Parkplatz-Punkte', 'warn', "go('parkplatz')");
+    html += statTile(stats.offeneParkplatz, 'Offene Parkplatz-Punkte', 'warn', act('click','go','parkplatz'));
     html += '</div>';
   }
 
   // v2.3.1: Quick Actions neu sortiert und um Workshop erweitert
   html += '<div class="card"><div class="card-head"><div class="card-title">Schnellzugriffe</div></div>';
   html += '<div class="grid grid-3">';
-  html += quickAction('Neue Prozessakte anlegen', 'Steckbrief, Business Impact und Notbetrieb erfassen.', "App.addProcess()");
-  html += quickAction('Workshop starten', 'Geführte Fragenfolge für die gemeinsame Prozessanalyse.', "App.openWorkshopMode()");
-  html += quickAction('PDF erzeugen', 'Vollständiges Workbook oder Kurzbericht ausgeben.', "App.openPdfModal()");
-  html += quickAction('Maßnahmenübersicht', 'Alle offenen und erledigten Maßnahmen.', "go('massnahmen')");
-  html += quickAction('Parkplatz', 'Offene Punkte, Rückfragen und aufgeschobene Diskussionen.', "go('parkplatz')");
-  html += quickAction('Qualitätsprüfung', 'Vollständigkeit und Konsistenz der Dokumentation prüfen.', "go('quality')");
+  html += quickAction('Neue Prozessakte anlegen', 'Steckbrief, Business Impact und Notbetrieb erfassen.', act('click','App.addProcess'));
+  html += quickAction('Workshop starten', 'Geführte Fragenfolge für die gemeinsame Prozessanalyse.', act('click','App.openWorkshopMode'));
+  html += quickAction('PDF erzeugen', 'Vollständiges Workbook oder Kurzbericht ausgeben.', act('click','App.openPdfModal'));
+  html += quickAction('Maßnahmenübersicht', 'Alle offenen und erledigten Maßnahmen.', act('click','go','massnahmen'));
+  html += quickAction('Parkplatz', 'Offene Punkte, Rückfragen und aufgeschobene Diskussionen.', act('click','go','parkplatz'));
+  html += quickAction('Qualitätsprüfung', 'Vollständigkeit und Konsistenz der Dokumentation prüfen.', act('click','go','quality'));
   html += '</div></div>';
 
   html += '<div class="card"><div class="card-head"><div class="card-title">Prozessübersicht</div>'+
@@ -7144,8 +7246,8 @@ function viewDashboard(){
     html += '<div style="text-align:center;padding:32px 20px;">'+
       '<p class="muted">Starten Sie mit der ersten Prozessakte.</p>'+
       '<div style="display:flex;gap:8px;justify-content:center;">'+
-      '<button class="btn btn-primary" onclick="App.addProcess()">Prozessakte anlegen</button>'+
-      '<button class="btn" onclick="App.loadSampleData()">Beispieldaten laden</button>'+
+      '<button class="btn btn-primary" '+act('click','App.addProcess')+'>Prozessakte anlegen</button>'+
+      '<button class="btn" '+act('click','App.loadSampleData')+'>Beispieldaten laden</button>'+
       '</div></div>';
   } else {
     html += '<table class="dtable"><thead><tr><th>Prozess</th><th>Fachbereich</th><th>Kritikalität</th><th>BIA-Score</th><th>Ampel</th><th>Fortschritt</th><th>Resilienz</th><th></th></tr></thead><tbody>';
@@ -7162,7 +7264,7 @@ function viewDashboard(){
       html += '<td>'+ampelBadge(pa.level)+'</td>';
       html += '<td>'+prog+'%</td>';
       html += '<td><span class="dot dot-bad" title="rot"></span> '+rs.rot+' &nbsp;<span class="dot dot-warn" title="gelb"></span> '+rs.gelb+' &nbsp;<span class="dot dot-ok" title="grün"></span> '+rs.gruen+'</td>';
-      html += '<td><button class="btn btn-sm" onclick="go(\'process\',\''+safeJsString(p.id)+'\',\'steckbrief\')">Öffnen</button></td>';
+      html += '<td><button class="btn btn-sm" '+act('click','go','process',actStr(p.id),'steckbrief')+'>Öffnen</button></td>';
       html += '</tr>';
     });
     html += '</tbody></table>';
@@ -7171,23 +7273,23 @@ function viewDashboard(){
   return html;
 }
 
-/** Rendert eine einzelne KPI-Kachel im Dashboard. Optional klickbar. @param {string|number} num @param {string} label @param {string} [tone] 'bad'|'warn'|'ok' für die Farbe. @param {string} [onclick] Optional: onclick-Handler für Drill-Down. @returns {string} HTML */
+/** Rendert eine einzelne KPI-Kachel im Dashboard. Optional klickbar. @param {string|number} num @param {string} label @param {string} [tone] 'bad'|'warn'|'ok' für die Farbe. @param {string} [onclick] Optional: Aktionsattribut aus act() für Drill-Down (v2.5.0, kein JS-Code). @returns {string} HTML */
 function statTile(num, label, tone, onclick){
   const color = tone==='bad' ? 'var(--bad)' : tone==='warn' ? 'var(--warn)' : tone==='ok' ? 'var(--ok)' : 'var(--ink)';
-  if(onclick) return '<button type="button" class="stat-tile stat-tile-link" onclick="'+onclick+'" title="Klicken für Details"><div class="stat-num" style="color:'+color+'">'+num+'</div><div class="stat-label">'+label+'</div></button>';
+  if(onclick) return '<button type="button" class="stat-tile stat-tile-link"'+onclick+' title="Klicken für Details"><div class="stat-num" style="color:'+color+'">'+num+'</div><div class="stat-label">'+label+'</div></button>';
   return '<div class="stat-tile"><div class="stat-num" style="color:'+color+'">'+num+'</div><div class="stat-label">'+label+'</div></div>';
 }
-/** Rendert eine Schnellzugriffs-Kachel im Dashboard. @param {string} title @param {string} desc @param {string} action onclick-JS als String. @returns {string} HTML */
+/** Rendert eine Schnellzugriffs-Kachel im Dashboard. @param {string} title @param {string} desc @param {string} action Aktionsattribut aus act() (v2.5.0, kein JS-Code). @returns {string} HTML */
 function quickAction(title, desc, action){
   // v2.2.0 (Barrierefreiheit): <button> statt <div onclick> — siehe choiceCard().
-  return '<button type="button" class="rowcard" style="background:var(--surface);" onclick="'+action+'">'+
+  return '<button type="button" class="rowcard" style="background:var(--surface);"'+action+'>'+
     '<div style="font-weight:700;font-size:13px;margin-bottom:4px;">'+title+'</div>'+
     '<div class="small muted">'+desc+'</div></button>';
 }
-/** v2.2.0: Auswahlkarte („eine von mehreren Möglichkeiten") als echtes Bedienelement. Löst 16 gleichartige, per Tastatur nicht erreichbare div-onclick-Blöcke ab. @param {string} title Klartext-Titel. @param {string} desc Klartext-Beschreibung. @param {string} onclickJs onclick-JS als String (projektinterner Code). @param {{danger?:boolean}} [opts] danger=true kennzeichnet eine nicht umkehrbare Aktion. @returns {string} HTML */
+/** v2.2.0: Auswahlkarte („eine von mehreren Möglichkeiten") als echtes Bedienelement. Löst 16 gleichartige, per Tastatur nicht erreichbare div-onclick-Blöcke ab. @param {string} title Klartext-Titel. @param {string} desc Klartext-Beschreibung. @param {string} onclickJs Aktionsattribut aus act() (v2.5.0, kein JS-Code). @param {{danger?:boolean}} [opts] danger=true kennzeichnet eine nicht umkehrbare Aktion. @returns {string} HTML */
 function choiceCard(title, desc, onclickJs, opts){
   opts = opts || {};
-  return '<button type="button" class="rowcard'+(opts.danger?' is-danger':'')+'" onclick="'+onclickJs+'">'+
+  return '<button type="button" class="rowcard'+(opts.danger?' is-danger':'')+'"'+onclickJs+'>'+
     '<b>'+escapeHtml(title)+'</b><div class="small muted">'+escapeHtml(desc)+'</div></button>';
 }
 /** Rendert einen einheitlichen Leerzustand-Hinweis. @param {string} title @param {string} sub Beschreibungstext. @returns {string} HTML */
@@ -7231,14 +7333,14 @@ function viewProcessDetail(id){
   const prog = processProgress(p);
 
   // v2.3.1: Breadcrumb für Navigation
-  let html = '<div class="small muted" style="margin-bottom:6px;"><a href="#" onclick="go(\'dashboard\');return false" style="color:var(--ink-faint);">Dashboard</a> › Prozessakte</div>';
+  let html = '<div class="small muted" style="margin-bottom:6px;"><a href="#" '+act('click','go','dashboard')+' style="color:var(--ink-faint);">Dashboard</a> › Prozessakte</div>';
   html += '<div class="spread" style="margin-bottom:14px;">';
   html += '<div><div class="kicker">'+escapeHtml(p.steckbrief.fachbereich||'Kein Fachbereich')+'</div>'+
     '<h1 style="font-size:24px;">'+escapeHtml(p.steckbrief.name||'Unbenannter Prozess')+'</h1></div>';
   html += '<div class="flexrow">'+kritikalitaetBadge(p.steckbrief.kritikalitaet)+
-    '<button class="btn btn-sm" onclick="App.openWorkshopMode(\''+safeJsString(p.id)+'\')" title="Workshop für diesen Prozess starten">Workshop</button>'+
-    '<button class="btn btn-sm" onclick="App.duplicateProcess(\''+safeJsString(p.id)+'\')" title="Prozess inkl. aller Inhalte als neue Akte kopieren">Duplizieren</button>'+
-    '<button class="btn btn-sm btn-danger" onclick="App.deleteProcess(\''+safeJsString(p.id)+'\')" title="Prozessakte unwiderruflich löschen">Löschen</button></div>';
+    '<button class="btn btn-sm" '+act('click','App.openWorkshopMode',actStr(p.id))+' title="Workshop für diesen Prozess starten">Workshop</button>'+
+    '<button class="btn btn-sm" '+act('click','App.duplicateProcess',actStr(p.id))+' title="Prozess inkl. aller Inhalte als neue Akte kopieren">Duplizieren</button>'+
+    '<button class="btn btn-sm btn-danger" '+act('click','App.deleteProcess',actStr(p.id))+' title="Prozessakte unwiderruflich löschen">Löschen</button></div>';
   html += '</div>';
 
   // Der Balken zeigt denselben Wert, der rechts daneben als Zahl steht — für
@@ -7254,7 +7356,7 @@ function viewProcessDetail(id){
   PROCESS_TABS.forEach(t=>{
     const sectionProg = Math.round((prog.sections[t.key]||0)*100);
     const on = tab===t.key;
-    html += '<button type="button" class="tabbtn'+(on?' active':'')+'"'+(on?' aria-current="true"':'')+' onclick="App.setProcessTab(\''+t.key+'\')">'+t.label+
+    html += '<button type="button" class="tabbtn'+(on?' active':'')+'"'+(on?' aria-current="true"':'')+' '+act('click','App.setProcessTab',actStr(t.key))+'>'+t.label+
       (sectionProg<100 ? ' <span class="small" style="opacity:.55;">'+sectionProg+'%<span class="sr-only"> vollständig</span></span>'
                        : ' <span aria-hidden="true">✓</span><span class="sr-only">(vollständig)</span>') +
       '</button>';
@@ -7287,16 +7389,16 @@ function fieldInput(path, value, label, opts){
   const requiredAttr = required ? ' aria-required="true"' : '';
   let inner;
   if(opts.type==='textarea'){
-    inner = '<textarea id="'+id+'"'+aria+requiredAttr+' oninput="App.setField(\''+path+'\', this.value)" placeholder="'+escapeHtml(opts.placeholder||'')+'">'+escapeHtml(value)+'</textarea>';
+    inner = '<textarea id="'+id+'"'+aria+requiredAttr+' '+act('input','App.setField',actStr(path),ARG_VALUE)+' placeholder="'+escapeHtml(opts.placeholder||'')+'">'+escapeHtml(value)+'</textarea>';
   } else if(opts.type==='select'){
-    inner = '<select id="'+id+'"'+aria+requiredAttr+' onchange="App.setField(\''+path+'\', this.value)'+(opts.rerender?'; render();':'')+'">'+
+    inner = '<select id="'+id+'"'+aria+requiredAttr+(opts.rerender ? actSeq('change',[['App.setField',actStr(path),ARG_VALUE],['render']]) : act('change','App.setField',actStr(path),ARG_VALUE))+'>'+
       opts.options.map(o=>{
         const ov = typeof o==='object'?o.value:o; const ol = typeof o==='object'?o.label:o;
         return '<option value="'+escapeHtml(ov)+'"'+(value===ov?' selected':'')+'>'+escapeHtml(ol)+'</option>';
       }).join('')+'</select>';
   } else {
-    const blurRerender = opts.onblurRerender ? ' onblur="render()"' : '';
-    inner = '<input type="'+(opts.type||'text')+'" id="'+id+'"'+aria+requiredAttr+' value="'+escapeHtml(value)+'" placeholder="'+escapeHtml(opts.placeholder||'')+'" oninput="App.setField(\''+path+'\', this.value)"'+blurRerender+'>';
+    const blurRerender = opts.onblurRerender ? ' '+act('blur','render')+'' : '';
+    inner = '<input type="'+(opts.type||'text')+'" id="'+id+'"'+aria+requiredAttr+' value="'+escapeHtml(value)+'" placeholder="'+escapeHtml(opts.placeholder||'')+'" '+act('input','App.setField',actStr(path),ARG_VALUE)+blurRerender+'>';
   }
   return '<div class="field'+(empty?' empty':'')+'"><label for="'+id+'">'+label+(required?'<span class="req">*</span>':'')+'</label>'+inner+
     (opts.hint?'<div class="hint" id="'+hintId+'">'+opts.hint+'</div>':'')+'</div>';
@@ -7315,14 +7417,14 @@ function dependenciesCardHtml(process){
       const target = getProcess(dep.processId);
       html += '<div class="rowcard"><div class="rowcard-head">';
       html += '<b class="small">'+(target ? escapeHtml(target.steckbrief.name||'(ohne Namen)') : '⚠ Prozess nicht mehr vorhanden ('+escapeHtml(dep.processId)+')')+'</b>';
-      html += '<button class="row-del" onclick="App.removeDependency(\''+safeJsString(process.id)+'\',\''+safeJsString(dep.id)+'\')">Entfernen</button>';
+      html += '<button class="row-del" '+act('click','App.removeDependency',actStr(process.id),actStr(dep.id))+'>Entfernen</button>';
       html += '</div>';
       html += '<div class="grid grid-3">';
-      html += '<div class="field"><label>Richtung</label><select onchange="App.updateDependency(\''+safeJsString(process.id)+'\',\''+safeJsString(dep.id)+'\',\'type\',this.value)">'+
+      html += '<div class="field"><label>Richtung</label><select '+act('change','App.updateDependency',actStr(process.id),actStr(dep.id),'type',ARG_VALUE)+'>'+
         [['vorgelagert','Vorgelagert (kommt vor diesem Prozess)'],['nachgelagert','Nachgelagert (kommt nach diesem Prozess)']].map(([v,l])=>'<option value="'+v+'" '+(dep.type===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>';
-      html += '<div class="field"><label>Kritikalität der Beziehung</label><select onchange="App.updateDependency(\''+safeJsString(process.id)+'\',\''+safeJsString(dep.id)+'\',\'criticality\',this.value)">'+
+      html += '<div class="field"><label>Kritikalität der Beziehung</label><select '+act('change','App.updateDependency',actStr(process.id),actStr(dep.id),'criticality',ARG_VALUE)+'>'+
         levelOptionsHtml(dep.criticality, LEVEL_ORDER_NIEDRIG_FIRST)+'</select></div>';
-      html += '<div class="field"><label>Beschreibung</label><input type="text" value="'+escapeHtml(dep.description)+'" onchange="App.updateDependency(\''+safeJsString(process.id)+'\',\''+safeJsString(dep.id)+'\',\'description\',this.value)"></div>';
+      html += '<div class="field"><label>Beschreibung</label><input type="text" value="'+escapeHtml(dep.description)+'" '+act('change','App.updateDependency',actStr(process.id),actStr(dep.id),'description',ARG_VALUE)+'></div>';
       html += '</div></div>';
     });
 
@@ -7338,7 +7440,7 @@ function dependenciesCardHtml(process){
       others.map(o=>'<option value="'+escapeHtml(o.id)+'">'+escapeHtml(o.steckbrief.name||'(ohne Namen)')+'</option>').join('')+'</select></div>';
     html += '<div class="field" style="margin-bottom:0;"><label for="'+depTypeId+'">Richtung</label><select id="'+depTypeId+'">'+
       '<option value="vorgelagert">Vorgelagert</option><option value="nachgelagert">Nachgelagert</option></select></div>';
-    html += '<div style="display:flex;align-items:flex-end;"><button class="btn btn-sm btn-primary" onclick="App.addDependency(\''+safeJsString(process.id)+'\')" title="Prozessabhängigkeit hinzufügen">Hinzufügen</button></div>';
+    html += '<div style="display:flex;align-items:flex-end;"><button class="btn btn-sm btn-primary" '+act('click','App.addDependency',actStr(process.id))+' title="Prozessabhängigkeit hinzufügen">Hinzufügen</button></div>';
     html += '</div></div>';
   }
 
@@ -7547,7 +7649,7 @@ function helpBtn(key, labelSuffix){
   const t = HELP_TOPICS[key];
   if(!t) return '';
   const label = 'Hilfe: '+t.title+(labelSuffix?' — '+labelSuffix:'');
-  return '<button type="button" class="help-btn" aria-label="'+escapeHtml(label)+'" title="Hilfe" onclick="App.openHelp(\''+key+'\')">?</button>';
+  return '<button type="button" class="help-btn" aria-label="'+escapeHtml(label)+'" title="Hilfe" '+act('click','App.openHelp',actStr(key))+'>?</button>';
 }
 
 /** Rendert den Steckbrief-Tab einer Prozessakte (Grunddaten, Kritikalität, Zeitwerte, Abhängigkeiten). @param {object} p @returns {string} HTML */
@@ -7606,13 +7708,13 @@ function structuredTimeFieldHtml(fieldPath, valueObj, label){
   const plainLabel = String(label).replace(/<[^>]*>/g,'');
   let html = '<div class="field'+(isEmpty?' empty':'')+'" role="group" aria-label="'+escapeHtml(plainLabel)+'"><label for="'+baseId+'_wert">'+label+'</label>';
   html += '<div class="flexrow">';
-  html += '<input type="text" id="'+baseId+'_wert" style="flex:1;" value="'+escapeHtml(v.wert)+'" placeholder="z. B. 4" aria-label="'+escapeHtml(plainLabel+' – Zahl')+'" oninput="App.setField(\''+fieldPath+'.wert\', this.value)" onblur="render()">';
-  html += '<select id="'+baseId+'_einheit" style="flex:1;" aria-label="'+escapeHtml(plainLabel+' – Einheit')+'" onchange="App.setFieldAndRerender(\''+fieldPath+'.einheit\', this.value)">'+
+  html += '<input type="text" id="'+baseId+'_wert" style="flex:1;" value="'+escapeHtml(v.wert)+'" placeholder="z. B. 4" aria-label="'+escapeHtml(plainLabel+' – Zahl')+'" '+act('input','App.setField',actStr(fieldPath)+'.wert',ARG_VALUE)+' '+act('blur','render')+'>';
+  html += '<select id="'+baseId+'_einheit" style="flex:1;" aria-label="'+escapeHtml(plainLabel+' – Einheit')+'" '+act('change','App.setFieldAndRerender',actStr(fieldPath)+'.einheit',ARG_VALUE)+'>'+
     timeUnitOptionsHtml(v.einheit)+'</select>';
   html += '</div>';
   if(v.legacyText){
     html += '<div class="small" style="margin-top:6px;color:var(--warn);">⚠ Alter Freitextwert aus einer früheren Version: „'+escapeHtml(v.legacyText)+'“ — bitte oben strukturiert erfassen. '+
-      '<button class="btn btn-sm" style="margin-left:6px;" onclick="App.clearLegacyText(\''+fieldPath+'\')">Hinweis ausblenden</button></div>';
+      '<button class="btn btn-sm" style="margin-left:6px;" '+act('click','App.clearLegacyText',actStr(fieldPath))+'>Hinweis ausblenden</button></div>';
   }
   html += '</div>';
   return html;
@@ -7641,7 +7743,7 @@ function criticalityDeviationBox(process){
   html += '<div class="small" style="font-weight:700;margin-bottom:6px;">⚠ Kritikalität weicht von der BIA-Empfehlung ab</div>';
   html += '<div class="small" style="margin-bottom:8px;">Manuelle Kritikalität: <b>'+kritikalitaetLabel(dev.manual)+'</b> &nbsp;·&nbsp; BIA-basierte Empfehlung: <b>'+kritikalitaetLabel(dev.suggested)+'</b></div>';
   html += '<div class="field" style="margin-bottom:0;"><label>Begründung der Abweichung'+(releaseRelevant?' <span class="req">*</span>':'')+'</label>'+
-    '<textarea oninput="App.setField(\'processes.'+idx+'.steckbrief.kritikalitaetAbweichungBegruendung\', this.value)" placeholder="Warum wird trotz abweichender BIA-Bewertung an dieser Einstufung festgehalten?">'+escapeHtml(process.steckbrief.kritikalitaetAbweichungBegruendung)+'</textarea></div>';
+    '<textarea '+act('input','App.setField','processes.'+actStr(idx)+'.steckbrief.kritikalitaetAbweichungBegruendung',ARG_VALUE)+' placeholder="Warum wird trotz abweichender BIA-Bewertung an dieser Einstufung festgehalten?">'+escapeHtml(process.steckbrief.kritikalitaetAbweichungBegruendung)+'</textarea></div>';
   if(releaseRelevant && !dev.hasJustification){
     html += '<div class="small" style="margin-top:6px;color:var(--bad);">Bei Bearbeitungsstand „'+escapeHtml(STATE.meta.bearbeitungsstand)+'\u201c wird für unbegründete Abweichungen eine Begründung erwartet.</div>';
   }
@@ -7700,7 +7802,7 @@ function tabBia(p){
     html += '<div class="seg" role="group" aria-label="'+escapeHtml(c.label+': Bewertung 1 (gering) bis 5 (existenzbedrohend)')+'" style="max-width:280px;margin-bottom:12px;">';
     [1,2,3,4,5].forEach(n=>{
       const on = Number(d.bewertung)===n;
-      html += '<button type="button" class="'+(on?'active':'')+'" aria-pressed="'+(on?'true':'false')+'" onclick="App.setFieldAndRerender(\'processes.'+idx+'.bia.'+c.key+'.bewertung\', '+n+')">'+n+'</button>';
+      html += '<button type="button" class="'+(on?'active':'')+'" aria-pressed="'+(on?'true':'false')+'" '+act('click','App.setFieldAndRerender','processes.'+actStr(idx)+'.bia.'+actStr(c.key)+'.bewertung',(n))+'>'+n+'</button>';
     });
     html += '</div>';
     html += fieldInput(base+'beschreibung', d.beschreibung, 'Beschreibung der Auswirkung', {type:'textarea'});
@@ -7746,17 +7848,17 @@ function minimumCapabilityCardHtml(p, idx){
   html += '<div class="field"><span class="field-label">Modus</span><div class="seg" role="group" aria-label="Modus der Mindestfähigkeit" style="max-width:440px;">';
   [['percentage','Prozent'],['quantity','Menge'],['description','Nur Beschreibung']].forEach(([v,l])=>{
     const on = mc.mode===v;
-    html += '<button type="button" class="'+(on?'active':'')+'" aria-pressed="'+(on?'true':'false')+'" onclick="App.setFieldAndRerender(\''+base+'mode\', \''+v+'\')">'+l+'</button>';
+    html += '<button type="button" class="'+(on?'active':'')+'" aria-pressed="'+(on?'true':'false')+'" '+act('click','App.setFieldAndRerender',actStr(base)+'mode',actStr(v))+'>'+l+'</button>';
   });
   html += '</div></div>';
 
   if(mc.mode==='percentage'){
-    html += '<div class="field" style="max-width:220px;"><label>Prozentsatz</label><input type="text" placeholder="z. B. 30" value="'+escapeHtml(mc.percentage===null?'':mc.percentage)+'" onchange="App.setFieldAndRerender(\''+base+'percentage\', this.value)"></div>';
+    html += '<div class="field" style="max-width:220px;"><label>Prozentsatz</label><input type="text" placeholder="z. B. 30" value="'+escapeHtml(mc.percentage===null?'':mc.percentage)+'" '+act('change','App.setFieldAndRerender',actStr(base)+'percentage',ARG_VALUE)+'></div>';
   } else if(mc.mode==='quantity'){
     html += '<div class="grid grid-3">';
-    html += '<div class="field"><label>Menge</label><input type="text" placeholder="z. B. 100" value="'+escapeHtml(mc.quantity===null?'':mc.quantity)+'" onchange="App.setFieldAndRerender(\''+base+'quantity\', this.value)"></div>';
-    html += '<div class="field"><label>Einheit</label><input type="text" placeholder="z. B. Bestellungen, Standorte" value="'+escapeHtml(mc.unit)+'" onchange="App.setField(\''+base+'unit\', this.value)"></div>';
-    html += '<div class="field"><label>Zeitraum</label><input type="text" placeholder="z. B. pro Tag, pro Stunde" value="'+escapeHtml(mc.period)+'" onchange="App.setField(\''+base+'period\', this.value)"></div>';
+    html += '<div class="field"><label>Menge</label><input type="text" placeholder="z. B. 100" value="'+escapeHtml(mc.quantity===null?'':mc.quantity)+'" '+act('change','App.setFieldAndRerender',actStr(base)+'quantity',ARG_VALUE)+'></div>';
+    html += '<div class="field"><label>Einheit</label><input type="text" placeholder="z. B. Bestellungen, Standorte" value="'+escapeHtml(mc.unit)+'" '+act('change','App.setField',actStr(base)+'unit',ARG_VALUE)+'></div>';
+    html += '<div class="field"><label>Zeitraum</label><input type="text" placeholder="z. B. pro Tag, pro Stunde" value="'+escapeHtml(mc.period)+'" '+act('change','App.setField',actStr(base)+'period',ARG_VALUE)+'></div>';
     html += '</div>';
   }
   html += fieldInput(base+'description', mc.description, mc.mode==='description' ? 'Beschreibung' : 'Ergänzende Beschreibung', {type:'textarea'});
@@ -7783,10 +7885,10 @@ function canvasCol(p, idx, col, label, cls){
     // vorgelesen. aria-label nennt konkret, WAS entfernt wird — bei mehreren
     // Einträgen wäre ein bloßes "Entfernen" nicht unterscheidbar.
     html += '<div class="canvas-item"><span>'+escapeHtml(item.text)+'</span>'+
-      '<button class="row-del" aria-label="'+escapeHtml('Eintrag entfernen: '+(item.text||'ohne Text'))+'" onclick="App.removeCanvasItem(\''+safeJsString(p.id)+'\',\''+col+'\',\''+safeJsString(item.id)+'\')">'+
+      '<button class="row-del" aria-label="'+escapeHtml('Eintrag entfernen: '+(item.text||'ohne Text'))+'" '+act('click','App.removeCanvasItem',actStr(p.id),actStr(col),actStr(item.id))+'>'+
       '<span aria-hidden="true">✕</span></button></div>';
   });
-  html += '<button class="btn btn-sm" style="width:100%;justify-content:center;background:rgba(255,255,255,.6);" onclick="App.addCanvasItem(\''+safeJsString(p.id)+'\',\''+col+'\')">+ Eintrag</button>';
+  html += '<button class="btn btn-sm" style="width:100%;justify-content:center;background:rgba(255,255,255,.6);" '+act('click','App.addCanvasItem',actStr(p.id),actStr(col))+'>+ Eintrag</button>';
   html += '</div>';
   return html;
 }
@@ -7795,7 +7897,7 @@ function canvasCol(p, idx, col, label, cls){
 function tabRessourcen(p){
   const linked = STATE.resources.filter(r=>r.prozesse.includes(p.id));
   let html = '<div class="card"><div class="card-head"><div class="card-title">Kritische Ressourcen dieses Prozesses'+helpBtn('ressourcen')+'</div>'+
-    '<button class="btn btn-sm btn-primary" onclick="App.addResource(\''+safeJsString(p.id)+'\')" title="Neue kritische Ressource anlegen">+ Ressource</button></div>';
+    '<button class="btn btn-sm btn-primary" '+act('click','App.addResource',actStr(p.id))+' title="Neue kritische Ressource anlegen">+ Ressource</button></div>';
   html += '<div class="card-help">Ressourcen werden in einem gemeinsamen Pool verwaltet, damit Mehrfachnutzung über Prozesse hinweg im Abhängigkeitscluster sichtbar wird.</div>';
   if(linked.length===0){ html += emptyState('Keine Ressourcen verknüpft', 'Fügen Sie Personen, Systeme, Lieferanten oder andere kritische Ressourcen hinzu.'); }
   linked.forEach(r=>{ html += resourceRow(r); });
@@ -7806,22 +7908,22 @@ function tabRessourcen(p){
 /** Rendert eine einzelne Ressourcenzeile mit allen Feldern inkl. P12-Erweiterungen und Duplikat-Hinweis. @param {object} r @returns {string} HTML */
 function resourceRow(r){
   let html = '<div class="rowcard"><div class="rowcard-head">';
-  html += '<input type="text" value="'+escapeHtml(r.name)+'" placeholder="Name der Ressource" style="font-weight:700;border:none;background:transparent;padding:2px 0;font-size:13.5px;" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'name\',this.value)">';
-  html += '<button class="row-del" onclick="App.deleteResource(\''+safeJsString(r.id)+'\')">Entfernen</button>';
+  html += '<input type="text" value="'+escapeHtml(r.name)+'" placeholder="Name der Ressource" style="font-weight:700;border:none;background:transparent;padding:2px 0;font-size:13.5px;" '+act('change','resUpdate',actStr(r.id),'name',ARG_VALUE)+'>';
+  html += '<button class="row-del" '+act('click','App.deleteResource',actStr(r.id))+'>Entfernen</button>';
   html += '</div>';
   html += '<div class="grid grid-3">';
-  html += '<div class="field"><label>Kategorie</label><select onchange="resUpdate(\''+safeJsString(r.id)+'\',\'kategorie\',this.value)">'+
+  html += '<div class="field"><label>Kategorie</label><select '+act('change','resUpdate',actStr(r.id),'kategorie',ARG_VALUE)+'>'+
     RESOURCE_CATEGORIES.map(c=>'<option '+(r.kategorie===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Kritikalität</label><select onchange="resUpdate(\''+safeJsString(r.id)+'\',\'kritikalitaet\',this.value)">'+
+  html += '<div class="field"><label>Kritikalität</label><select '+act('change','resUpdate',actStr(r.id),'kritikalitaet',ARG_VALUE)+'>'+
     levelOptionsHtml(r.kritikalitaet, LEVEL_ORDER_HOCH_FIRST)+'</select></div>';
-  html += '<div class="field"><label>Alternative vorhanden</label><select onchange="resUpdate(\''+safeJsString(r.id)+'\',\'alternative\',this.value)">'+
+  html += '<div class="field"><label>Alternative vorhanden</label><select '+act('change','resUpdate',actStr(r.id),'alternative',ARG_VALUE)+'>'+
     ['ja','teilweise','nein'].map(c=>'<option value="'+c+'" '+(r.alternative===c?'selected':'')+'>'+c[0].toUpperCase()+c.slice(1)+'</option>').join('')+'</select></div>';
   html += '</div>';
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Beschreibung der Alternative</label><input type="text" value="'+escapeHtml(r.altBeschreibung)+'" placeholder="z. B. Ausweichstandort, Backup-System" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'altBeschreibung\',this.value)"></div>';
-  html += '<div class="field"><label>Schwachstelle</label><input type="text" value="'+escapeHtml(r.schwachstelle)+'" placeholder="z. B. Single Point of Failure" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'schwachstelle\',this.value)"></div>';
+  html += '<div class="field"><label>Beschreibung der Alternative</label><input type="text" value="'+escapeHtml(r.altBeschreibung)+'" placeholder="z. B. Ausweichstandort, Backup-System" '+act('change','resUpdate',actStr(r.id),'altBeschreibung',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Schwachstelle</label><input type="text" value="'+escapeHtml(r.schwachstelle)+'" placeholder="z. B. Single Point of Failure" '+act('change','resUpdate',actStr(r.id),'schwachstelle',ARG_VALUE)+'></div>';
   html += '</div>';
-  html += '<div class="field"><label>Maßnahme erforderlich</label><select onchange="resUpdate(\''+safeJsString(r.id)+'\',\'massnahmeNoetig\',this.value)">'+
+  html += '<div class="field"><label>Maßnahme erforderlich</label><select '+act('change','resUpdate',actStr(r.id),'massnahmeNoetig',ARG_VALUE)+'>'+
     ['ja','nein'].map(c=>'<option value="'+c+'" '+(r.massnahmeNoetig===c?'selected':'')+'>'+c[0].toUpperCase()+c.slice(1)+'</option>').join('')+'</select></div>';
   html += '<div class="small muted">Verwendet in '+r.prozesse.length+' Prozess(en): '+r.prozesse.map(processName).map(escapeHtml).join(', ')+'</div>';
   html += '</div>';
@@ -7830,9 +7932,9 @@ function resourceRow(r){
   const rr = r.recoveryRequirement || {wert:'', einheit:'Stunden'};
   html += '<div class="hr" style="margin:12px 0;"></div>';
   html += '<div class="grid grid-3">';
-  html += '<div class="field"><label>Verantwortlich'+resourceRecommendedMark(r,'owner')+'</label><input type="text" value="'+escapeHtml(r.owner)+'" placeholder="Name oder Abteilung" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'owner\',this.value)"></div>';
-  html += '<div class="field"><label>Anbieter / Vertragsbezug'+resourceRecommendedMark(r,'provider')+'</label><input type="text" value="'+escapeHtml(r.provider)+'" placeholder="z. B. intern, Telekom" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'provider\',this.value)"></div>';
-  html += '<div class="field"><label>Verfügbarkeitsanforderung'+resourceRecommendedMark(r,'availabilityRequirement')+'</label><input type="text" placeholder="z. B. 99,9 %" value="'+escapeHtml(r.availabilityRequirement)+'" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'availabilityRequirement\',this.value)"></div>';
+  html += '<div class="field"><label>Verantwortlich'+resourceRecommendedMark(r,'owner')+'</label><input type="text" value="'+escapeHtml(r.owner)+'" placeholder="Name oder Abteilung" '+act('change','resUpdate',actStr(r.id),'owner',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Anbieter / Vertragsbezug'+resourceRecommendedMark(r,'provider')+'</label><input type="text" value="'+escapeHtml(r.provider)+'" placeholder="z. B. intern, Telekom" '+act('change','resUpdate',actStr(r.id),'provider',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Verfügbarkeitsanforderung'+resourceRecommendedMark(r,'availabilityRequirement')+'</label><input type="text" placeholder="z. B. 99,9 %" value="'+escapeHtml(r.availabilityRequirement)+'" '+act('change','resUpdate',actStr(r.id),'availabilityRequirement',ARG_VALUE)+'></div>';
   html += '</div>';
   html += '<div class="grid grid-3">';
   /* v2.2.0 (Barrierefreiheit): Zwei Bedienelemente unter einer Beschriftung —
@@ -7843,16 +7945,16 @@ function resourceRow(r){
   const rrId = 'res_'+safeAttribute(r.id).replace(/[^a-z0-9]/gi,'_')+'_recovery';
   const rrScope = 'Recovery-Anforderung'+(r.name ? ' für '+r.name : '');
   html += '<div class="field" role="group" aria-label="'+escapeHtml(rrScope)+'"><label for="'+rrId+'">Recovery-Anforderung'+resourceRecommendedMark(r,'recoveryRequirement')+'</label><div class="flexrow">'+
-    '<input type="text" id="'+rrId+'" style="flex:1;" value="'+escapeHtml(rr.wert)+'" placeholder="z. B. 4" aria-label="'+escapeHtml(rrScope+' – Zahl')+'" onchange="resUpdateNested(\''+safeJsString(r.id)+'\',\'recoveryRequirement\',\'wert\',this.value)">'+
-    '<select style="flex:1;" aria-label="'+escapeHtml(rrScope+' – Einheit')+'" onchange="resUpdateNested(\''+safeJsString(r.id)+'\',\'recoveryRequirement\',\'einheit\',this.value)">'+
+    '<input type="text" id="'+rrId+'" style="flex:1;" value="'+escapeHtml(rr.wert)+'" placeholder="z. B. 4" aria-label="'+escapeHtml(rrScope+' – Zahl')+'" '+act('change','resUpdateNested',actStr(r.id),'recoveryRequirement','wert',ARG_VALUE)+'>'+
+    '<select style="flex:1;" aria-label="'+escapeHtml(rrScope+' – Einheit')+'" '+act('change','resUpdateNested',actStr(r.id),'recoveryRequirement','einheit',ARG_VALUE)+'>'+
     timeUnitOptionsHtml(rr.einheit)+'</select></div></div>';
-  html += '<div class="field"><label>Ausweichlösung getestet am</label><input type="date" value="'+escapeHtml(r.fallbackTestedAt)+'" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'fallbackTestedAt\',this.value)"></div>';
-  html += '<div class="field"><label>Testergebnis</label><input type="text" value="'+escapeHtml(r.fallbackTestResult)+'" placeholder="z. B. Erfolgreich, Verbesserungsbedarf" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'fallbackTestResult\',this.value)"></div>';
+  html += '<div class="field"><label>Ausweichlösung getestet am</label><input type="date" value="'+escapeHtml(r.fallbackTestedAt)+'" '+act('change','resUpdate',actStr(r.id),'fallbackTestedAt',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Testergebnis</label><input type="text" value="'+escapeHtml(r.fallbackTestResult)+'" placeholder="z. B. Erfolgreich, Verbesserungsbedarf" '+act('change','resUpdate',actStr(r.id),'fallbackTestResult',ARG_VALUE)+'></div>';
   html += '</div>';
   html += '<div class="grid grid-3">';
-  html += '<div class="field"><label>Datenklassifizierung</label><input type="text" placeholder="z. B. intern, vertraulich" value="'+escapeHtml(r.dataClassification)+'" onchange="resUpdate(\''+safeJsString(r.id)+'\',\'dataClassification\',this.value)"></div>';
-  html += '<div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" '+(r.singlePointOfFailure?'checked':'')+' onchange="resUpdate(\''+safeJsString(r.id)+'\',\'singlePointOfFailure\',this.checked)" style="width:auto;"> Single Point of Failure</label></div>';
-  html += '<div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" '+(r.personalData?'checked':'')+' onchange="resUpdate(\''+safeJsString(r.id)+'\',\'personalData\',this.checked)" style="width:auto;"> Enthält personenbezogene Daten</label></div>';
+  html += '<div class="field"><label>Datenklassifizierung</label><input type="text" placeholder="z. B. intern, vertraulich" value="'+escapeHtml(r.dataClassification)+'" '+act('change','resUpdate',actStr(r.id),'dataClassification',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" '+(r.singlePointOfFailure?'checked':'')+' '+act('change','resUpdate',actStr(r.id),'singlePointOfFailure',ARG_CHECKED)+' style="width:auto;"> Single Point of Failure</label></div>';
+  html += '<div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" '+(r.personalData?'checked':'')+' '+act('change','resUpdate',actStr(r.id),'personalData',ARG_CHECKED)+' style="width:auto;"> Enthält personenbezogene Daten</label></div>';
   html += '</div>';
 
   const missing = resourceMissingRecommendedFields(r);
@@ -7874,7 +7976,7 @@ function resourceDuplicateHint(r){
   if(dupes.length===0) return '';
   const names = dupes.map(d=>escapeHtml(d.name||'(ohne Namen)')).join(', ');
   return '<div class="small" style="margin-top:8px;color:var(--warn);">⚠ Möglicherweise doppelt mit: '+names+
-    ' — <a href="#" onclick="go(\'cluster\');return false;" style="color:var(--warn);text-decoration:underline;">im Abhängigkeitscluster zusammenführen</a></div>';
+    ' — <a href="#" '+act('click','go','cluster')+' style="color:var(--warn);text-decoration:underline;">im Abhängigkeitscluster zusammenführen</a></div>';
 }
 /** Aktualisiert ein einzelnes Feld einer Ressource und speichert. @param {string} id @param {string} key @param {*} val @returns {void} */
 function resUpdate(id, key, val){
@@ -7921,7 +8023,7 @@ function tabNotbetrieb(p){
   html += fieldInput(base+'rueckkehr', n.rueckkehr, 'Rückkehr in den Normalbetrieb', {type:'textarea'});
   html += fieldInput(base+'luecken', n.luecken, 'Offene Lücken', {type:'textarea'});
   html += '</div></div>';
-  html += '<div class="card"><div class="field"><label>Notbetrieb zuletzt getestet am</label><input type="date" value="'+escapeHtml(n.getestetAm)+'" onchange="App.setFieldAndRerender(\''+base+'getestetAm\', this.value)"></div>'+
+  html += '<div class="card"><div class="field"><label>Notbetrieb zuletzt getestet am</label><input type="date" value="'+escapeHtml(n.getestetAm)+'" '+act('change','App.setFieldAndRerender',actStr(base)+'getestetAm',ARG_VALUE)+'></div>'+
     (!n.getestetAm ? '<div class="small" style="color:var(--warn);margin-top:4px;">⚠ Noch kein Testdatum hinterlegt — erscheint in der Managementsicht als Datenqualitätshinweis.</div>' : '')+
     '</div>';
   return html;
@@ -7959,7 +8061,7 @@ function tabResilienz(p){
   let html = '<div class="card"><div class="spread"><div class="card-title">Resilienz-Check'+helpBtn('resilienz')+'</div>'+
     '<div class="flexrow"><span class="badge b-bad">'+rs.rot+' rot</span><span class="badge b-warn">'+rs.gelb+' gelb</span><span class="badge b-ok">'+rs.gruen+' grün</span></div></div>';
   html += '<div class="card-help">Bewerten Sie jeden Punkt mit einer Ampel. Aus roten Punkten lassen sich automatisch Maßnahmen ableiten, optional auch aus gelben.</div>';
-  html += '<button class="btn btn-sm" onclick="App.generateMassnahmenFromResilienz(\''+safeJsString(p.id)+'\')" title="Erstellt Maßnahmen-Vorschläge für rote und gelbe Resilienz-Checks">Maßnahmen aus Checks erzeugen</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.generateMassnahmenFromResilienz',actStr(p.id))+' title="Erstellt Maßnahmen-Vorschläge für rote und gelbe Resilienz-Checks">Maßnahmen aus Checks erzeugen</button>';
   html += '</div>';
 
   p.resilienz.forEach(item=>{
@@ -7968,11 +8070,11 @@ function tabResilienz(p){
     html += '<div class="seg" role="group" aria-label="'+escapeHtml('Status: '+item.label)+'" style="max-width:220px;">';
     [['gruen','Grün'],['gelb','Gelb'],['rot','Rot']].forEach(([v,l])=>{
       const on = item.status===v;
-      html += '<button type="button" class="'+(on?'active':'')+'" aria-pressed="'+(on?'true':'false')+'" onclick="App.setResilienzStatus(\''+safeJsString(p.id)+'\',\''+safeJsString(item.id)+'\',\''+v+'\')">'+l+'</button>';
+      html += '<button type="button" class="'+(on?'active':'')+'" aria-pressed="'+(on?'true':'false')+'" '+act('click','App.setResilienzStatus',actStr(p.id),actStr(item.id),actStr(v))+'>'+l+'</button>';
     });
     html += '</div></div>';
     if(item.empfehlung){ html += '<div class="small muted" style="margin-top:6px;">💡 '+escapeHtml(item.empfehlung)+'</div>'; }
-    html += '<div class="field" style="margin-top:10px;margin-bottom:0;"><input type="text" placeholder="Kommentar / Begründung" value="'+escapeHtml(item.kommentar)+'" onchange="resilienzComment(\''+safeJsString(p.id)+'\',\''+safeJsString(item.id)+'\',this.value)"></div>';
+    html += '<div class="field" style="margin-top:10px;margin-bottom:0;"><input type="text" placeholder="Kommentar / Begründung" value="'+escapeHtml(item.kommentar)+'" '+act('change','resilienzComment',actStr(p.id),actStr(item.id),ARG_VALUE)+'></div>';
     html += '</div>';
   });
   return html;
@@ -7989,7 +8091,7 @@ function tabMassnahmenTab(p){
   let html = tabReviewHistoryCard(p);
   const list = STATE.massnahmen.filter(m=>m.prozessId===p.id);
   html += '<div class="card"><div class="card-head"><div class="card-title">Maßnahmen für diesen Prozess</div>'+
-    '<button class="btn btn-sm btn-primary" onclick="App.addMassnahme(\''+safeJsString(p.id)+'\')" title="Neue Maßnahme für diesen Prozess anlegen">+ Maßnahme</button></div>';
+    '<button class="btn btn-sm btn-primary" '+act('click','App.addMassnahme',actStr(p.id))+' title="Neue Maßnahme für diesen Prozess anlegen">+ Maßnahme</button></div>';
   if(list.length===0){ html += emptyState('Keine Maßnahmen erfasst', 'Maßnahmen können hier oder automatisch aus roten Resilienz-Checks erzeugt werden.'); }
   list.forEach(m=>{ html += massnahmeRow(m); });
   html += '</div>';
@@ -8000,9 +8102,9 @@ function tabReviewHistoryCard(p){
   const list = reviewsForProcess(p.id);
   let html = '<div class="card"><div class="card-head"><div class="card-title">Reviews für diesen Prozess</div>'+
     '<div class="flexrow">'+
-    '<button class="btn btn-sm" onclick="go(\'reviews\')">Review Center öffnen</button>'+
-    '<button class="btn btn-sm" onclick="App.timelineFilter.prozessId=\''+safeJsString(p.id)+'\';go(\'timeline\')" title="BCM Timeline, gefiltert auf diesen Prozess">Timeline anzeigen</button>'+
-    '<button class="btn btn-sm btn-primary" onclick="App.openReviewForm(\'\',\''+safeJsString(p.id)+'\')">+ Review planen</button>'+
+    '<button class="btn btn-sm" '+act('click','go','reviews')+'>Review Center öffnen</button>'+
+    '<button class="btn btn-sm" '+act('click','App.openTimelineForProcess',actStr(p.id))+' title="BCM Timeline, gefiltert auf diesen Prozess">Timeline anzeigen</button>'+
+    '<button class="btn btn-sm btn-primary" '+act('click','App.openReviewForm','',actStr(p.id))+'>+ Review planen</button>'+
     '</div></div>';
   html += reviewConfigEditorHtml(p);
   if(list.length===0){
@@ -8028,11 +8130,11 @@ function reviewConfigEditorHtml(p){
     const entry = cfg[a];
     const intervalType = entry ? entry.intervalType : '';
     html += '<div class="field"><label>'+escapeHtml(REVIEW_ART_LABELS[a])+'</label>'+
-      '<select onchange="App.setReviewConfig(\''+safeJsString(p.id)+'\',\''+a+'\',this.value)">'+
+      '<select '+act('change','App.setReviewConfig',actStr(p.id),actStr(a),ARG_VALUE)+'>'+
       '<option value="">– keine Policy –</option>'+
       REVIEW_INTERVALS.map(iv=>'<option value="'+iv+'" '+(intervalType===iv?'selected':'')+'>'+escapeHtml(REVIEW_INTERVAL_LABELS[iv])+'</option>').join('')+
       '</select>'+
-      (intervalType==='individuell' ? '<input type="number" min="1" placeholder="Monate" value="'+escapeHtml(entry&&entry.intervalMonths||'')+'" style="margin-top:4px;" onchange="App.setReviewConfigMonths(\''+safeJsString(p.id)+'\',\''+a+'\',this.value)">' : '')+
+      (intervalType==='individuell' ? '<input type="number" min="1" placeholder="Monate" value="'+escapeHtml(entry&&entry.intervalMonths||'')+'" style="margin-top:4px;" '+act('change','App.setReviewConfigMonths',actStr(p.id),actStr(a),ARG_VALUE)+'>' : '')+
       '</div>';
   });
   html += '</div>';
@@ -8059,8 +8161,8 @@ App.setReviewConfigMonths = function(processId, reviewart, monthsValue){
 /** Rendert eine einzelne Maßnahmenzeile mit allen Feldern inkl. P14-Erweiterungen, Matrix-Einordnung und Überfälligkeits-/Nachweis-Badges. @param {object} m @returns {string} HTML */
 function massnahmeRow(m){
   let html = '<div class="rowcard"><div class="rowcard-head">';
-  html += '<input type="text" value="'+escapeHtml(m.titel)+'" placeholder="Maßnahme" style="font-weight:700;border:none;background:transparent;font-size:13.5px;flex:1;" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'titel\',this.value)">';
-  html += '<button class="row-del" onclick="App.deleteMassnahme(\''+safeJsString(m.id)+'\')">Entfernen</button>';
+  html += '<input type="text" value="'+escapeHtml(m.titel)+'" placeholder="Maßnahme" style="font-weight:700;border:none;background:transparent;font-size:13.5px;flex:1;" '+act('change','massUpdate',actStr(m.id),'titel',ARG_VALUE)+'>';
+  html += '<button class="row-del" '+act('click','App.deleteMassnahme',actStr(m.id))+'>Entfernen</button>';
   html += '</div>';
   const badges = [];
   if(massnahmeIsOverdue(m)) badges.push('<span class="badge b-bad">Überfällig</span>');
@@ -8074,54 +8176,54 @@ function massnahmeRow(m){
     (m.sourceLabel?' — '+escapeHtml(m.sourceLabel):'')+
     (m.erstelltAm?' · angelegt '+fmtDateOnly(m.erstelltAm):'')+'</div>';
   html += '<div class="grid grid-4">';
-  html += '<div class="field"><label>Prozess</label><select onchange="massUpdate(\''+safeJsString(m.id)+'\',\'prozessId\',this.value)"><option value="">– kein Bezug –</option>'+
+  html += '<div class="field"><label>Prozess</label><select '+act('change','massUpdate',actStr(m.id),'prozessId',ARG_VALUE)+'><option value="">– kein Bezug –</option>'+
     STATE.processes.map(p=>'<option value="'+escapeHtml(p.id)+'" '+(m.prozessId===p.id?'selected':'')+'>'+escapeHtml(p.steckbrief.name||'(ohne Namen)')+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Kategorie</label><select onchange="massUpdate(\''+safeJsString(m.id)+'\',\'kategorie\',this.value)">'+
+  html += '<div class="field"><label>Kategorie</label><select '+act('change','massUpdate',actStr(m.id),'kategorie',ARG_VALUE)+'>'+
     MASSNAHMEN_KATEGORIEN.map(c=>'<option '+(m.kategorie===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Priorität</label><select onchange="massUpdate(\''+safeJsString(m.id)+'\',\'prioritaet\',this.value)">'+
+  html += '<div class="field"><label>Priorität</label><select '+act('change','massUpdate',actStr(m.id),'prioritaet',ARG_VALUE)+'>'+
     levelOptionsHtml(m.prioritaet, LEVEL_ORDER_HOCH_FIRST)+'</select></div>';
-  html += '<div class="field"><label>Status'+helpBtn('massnahmenstatus')+'</label><select onchange="massUpdate(\''+safeJsString(m.id)+'\',\'status\',this.value)">'+
+  html += '<div class="field"><label>Status'+helpBtn('massnahmenstatus')+'</label><select '+act('change','massUpdate',actStr(m.id),'status',ARG_VALUE)+'>'+
     massnahmenStatusOptionsHtml(m.status)+'</select></div>';
   html += '</div>';
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Verantwortlich</label><input type="text" value="'+escapeHtml(m.verantwortlich)+'" placeholder="Name oder Rolle" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'verantwortlich\',this.value)"></div>';
-  html += '<div class="field"><label>Termin</label><input type="date" value="'+escapeHtml(m.termin)+'" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'termin\',this.value)"></div>';
+  html += '<div class="field"><label>Verantwortlich</label><input type="text" value="'+escapeHtml(m.verantwortlich)+'" placeholder="Name oder Rolle" '+act('change','massUpdate',actStr(m.id),'verantwortlich',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Termin</label><input type="date" value="'+escapeHtml(m.termin)+'" '+act('change','massUpdate',actStr(m.id),'termin',ARG_VALUE)+'></div>';
   html += '</div>';
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Erwarteter Nutzen</label><input type="text" value="'+escapeHtml(m.nutzen)+'" placeholder="z. B. Ausfallrisiko um 50 % reduziert" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'nutzen\',this.value)"></div>';
-  html += '<div class="field"><label>Bemerkung</label><input type="text" value="'+escapeHtml(m.bemerkung)+'" placeholder="Zusätzliche Hinweise" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'bemerkung\',this.value)"></div>';
+  html += '<div class="field"><label>Erwarteter Nutzen</label><input type="text" value="'+escapeHtml(m.nutzen)+'" placeholder="z. B. Ausfallrisiko um 50 % reduziert" '+act('change','massUpdate',actStr(m.id),'nutzen',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Bemerkung</label><input type="text" value="'+escapeHtml(m.bemerkung)+'" placeholder="Zusätzliche Hinweise" '+act('change','massUpdate',actStr(m.id),'bemerkung',ARG_VALUE)+'></div>';
   html += '</div>';
 
   // v1.6.0 (P14): Aufwand, Risikoherkunft, Entscheidung, Wirksamkeit
   html += '<div class="hr" style="margin:12px 0;"></div>';
   html += '<div class="small muted" style="margin-bottom:8px;font-weight:700;">Aufwand & Nutzen/Aufwand-Matrix: '+escapeHtml(MASSNAHME_MATRIX_LABELS[massnahmeMatrixQuadrant(m)])+'</div>';
   html += '<div class="grid grid-3">';
-  html += '<div class="field"><label>Aufwand</label><select onchange="massUpdate(\''+safeJsString(m.id)+'\',\'aufwand\',this.value)">'+
+  html += '<div class="field"><label>Aufwand</label><select '+act('change','massUpdate',actStr(m.id),'aufwand',ARG_VALUE)+'>'+
     levelOptionsHtml(m.aufwand, LEVEL_ORDER_NIEDRIG_FIRST)+'</select></div>';
-  html += '<div class="field"><label>Kostenschätzung</label><input type="text" value="'+escapeHtml(m.kostenSchaetzung)+'" placeholder="z. B. 5.000 €, intern" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'kostenSchaetzung\',this.value)"></div>';
-  html += '<div class="field"><label>Entscheidungsbedarf</label><input type="text" placeholder="z. B. Budgetfreigabe erforderlich" value="'+escapeHtml(m.entscheidungsbedarf)+'" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'entscheidungsbedarf\',this.value)"></div>';
+  html += '<div class="field"><label>Kostenschätzung</label><input type="text" value="'+escapeHtml(m.kostenSchaetzung)+'" placeholder="z. B. 5.000 €, intern" '+act('change','massUpdate',actStr(m.id),'kostenSchaetzung',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Entscheidungsbedarf</label><input type="text" placeholder="z. B. Budgetfreigabe erforderlich" value="'+escapeHtml(m.entscheidungsbedarf)+'" '+act('change','massUpdate',actStr(m.id),'entscheidungsbedarf',ARG_VALUE)+'></div>';
   html += '</div>';
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Risiko ohne Maßnahme</label><input type="text" value="'+escapeHtml(m.risikoOhneMassnahme)+'" placeholder="z. B. Umsatzverlust 10.000 €/Tag" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'risikoOhneMassnahme\',this.value)"></div>';
-  html += '<div class="field"><label>Risiko nach Maßnahme</label><input type="text" value="'+escapeHtml(m.risikoNachMassnahme)+'" placeholder="z. B. reduziert auf 1.000 €/Tag" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'risikoNachMassnahme\',this.value)"></div>';
+  html += '<div class="field"><label>Risiko ohne Maßnahme</label><input type="text" value="'+escapeHtml(m.risikoOhneMassnahme)+'" placeholder="z. B. Umsatzverlust 10.000 €/Tag" '+act('change','massUpdate',actStr(m.id),'risikoOhneMassnahme',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Risiko nach Maßnahme</label><input type="text" value="'+escapeHtml(m.risikoNachMassnahme)+'" placeholder="z. B. reduziert auf 1.000 €/Tag" '+act('change','massUpdate',actStr(m.id),'risikoNachMassnahme',ARG_VALUE)+'></div>';
   html += '</div>';
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Genehmiger</label><input type="text" value="'+escapeHtml(m.genehmiger)+'" placeholder="Name oder Rolle" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'genehmiger\',this.value)"></div>';
-  html += '<div class="field"><label>Genehmigt am</label><input type="date" value="'+escapeHtml(m.genehmigtAm)+'" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'genehmigtAm\',this.value)"></div>';
+  html += '<div class="field"><label>Genehmiger</label><input type="text" value="'+escapeHtml(m.genehmiger)+'" placeholder="Name oder Rolle" '+act('change','massUpdate',actStr(m.id),'genehmiger',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Genehmigt am</label><input type="date" value="'+escapeHtml(m.genehmigtAm)+'" '+act('change','massUpdate',actStr(m.id),'genehmigtAm',ARG_VALUE)+'></div>';
   html += '</div>';
   html += '<div class="grid grid-3">';
-  html += '<div class="field"><label>Nachweis'+helpBtn('wirksamkeit')+'</label><input type="text" placeholder="z. B. Protokoll, Testbericht" value="'+escapeHtml(m.nachweis)+'" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'nachweis\',this.value)"></div>';
-  html += '<div class="field"><label>Wirksamkeit geprüft am</label><input type="date" value="'+escapeHtml(m.wirksamkeitGeprueftAm)+'" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'wirksamkeitGeprueftAm\',this.value)"></div>';
-  html += '<div class="field"><label>Wirksamkeit — Ergebnis</label><input type="text" value="'+escapeHtml(m.wirksamkeitErgebnis)+'" placeholder="z. B. Wirksam, Teilweise" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'wirksamkeitErgebnis\',this.value)"></div>';
+  html += '<div class="field"><label>Nachweis'+helpBtn('wirksamkeit')+'</label><input type="text" placeholder="z. B. Protokoll, Testbericht" value="'+escapeHtml(m.nachweis)+'" '+act('change','massUpdate',actStr(m.id),'nachweis',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Wirksamkeit geprüft am</label><input type="date" value="'+escapeHtml(m.wirksamkeitGeprueftAm)+'" '+act('change','massUpdate',actStr(m.id),'wirksamkeitGeprueftAm',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Wirksamkeit — Ergebnis</label><input type="text" value="'+escapeHtml(m.wirksamkeitErgebnis)+'" placeholder="z. B. Wirksam, Teilweise" '+act('change','massUpdate',actStr(m.id),'wirksamkeitErgebnis',ARG_VALUE)+'></div>';
   html += '</div>';
   // v2.4.0 (AP3): Prüfer der Wirksamkeit getrennt vom Ergebnis erfassbar —
   // "erledigt" heißt nicht "wirksam", und "wirksam" heißt nicht "von wem geprüft".
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Wirksamkeit — Prüfer</label><input type="text" value="'+escapeHtml(m.wirksamkeitPruefer)+'" placeholder="Name oder Rolle" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'wirksamkeitPruefer\',this.value)"></div>';
-  html += '<div class="field"><label>Wiedervorlage</label><input type="date" value="'+escapeHtml(m.wiedervorlageAm)+'" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'wiedervorlageAm\',this.value)"></div>';
+  html += '<div class="field"><label>Wirksamkeit — Prüfer</label><input type="text" value="'+escapeHtml(m.wirksamkeitPruefer)+'" placeholder="Name oder Rolle" '+act('change','massUpdate',actStr(m.id),'wirksamkeitPruefer',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Wiedervorlage</label><input type="date" value="'+escapeHtml(m.wiedervorlageAm)+'" '+act('change','massUpdate',actStr(m.id),'wiedervorlageAm',ARG_VALUE)+'></div>';
   html += '</div>';
   if(m.status==='blockiert'){
-    html += '<div class="field"><label>Begründung für Blockade <span class="req">*</span>'+helpBtn('blockierung')+'</label><input type="text" value="'+escapeHtml(m.blockiertGrund)+'" placeholder="Warum ist diese Maßnahme blockiert?" onchange="massUpdate(\''+safeJsString(m.id)+'\',\'blockiertGrund\',this.value)"></div>';
+    html += '<div class="field"><label>Begründung für Blockade <span class="req">*</span>'+helpBtn('blockierung')+'</label><input type="text" value="'+escapeHtml(m.blockiertGrund)+'" placeholder="Warum ist diese Maßnahme blockiert?" '+act('change','massUpdate',actStr(m.id),'blockiertGrund',ARG_VALUE)+'></div>';
   }
 
   html += massnahmeFindingsHtml(m);
@@ -8210,8 +8312,8 @@ function viewCluster(){
       html += '<div><b>'+escapeHtml(a.name||'(ohne Namen)')+'</b> <span class="muted">↔</span> <b>'+escapeHtml(b.name||'(ohne Namen)')+'</b>'+
         '<div class="small muted">'+escapeHtml(a.kategorie)+' · verwendet in '+a.prozesse.length+' bzw. '+b.prozesse.length+' Prozess(en)</div></div>';
       html += '<div class="flexrow">'+
-        '<button class="btn btn-sm" onclick="App.mergeResources(\''+safeJsString(b.id)+'\',\''+safeJsString(a.id)+'\')">→ in „'+escapeHtml(a.name||'A')+'“ zusammenführen</button>'+
-        '<button class="btn btn-sm" onclick="App.mergeResources(\''+safeJsString(a.id)+'\',\''+safeJsString(b.id)+'\')">→ in „'+escapeHtml(b.name||'B')+'“ zusammenführen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.mergeResources',actStr(b.id),actStr(a.id))+'>→ in „'+escapeHtml(a.name||'A')+'“ zusammenführen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.mergeResources',actStr(a.id),actStr(b.id))+'>→ in „'+escapeHtml(b.name||'B')+'“ zusammenführen</button>'+
         '</div>';
       html += '</div></div>';
     });
@@ -8258,29 +8360,29 @@ function viewMassnahmenKatalog(){
 
   let html = '<div class="card"><div class="card-head"><div class="card-title">Maßnahmenkatalog</div>'+
     '<div class="flexrow">'+
-    '<button class="btn btn-sm btn-primary" onclick="App.addMassnahme()">+ Maßnahme</button>'+
-    '<button class="btn btn-sm" onclick="App.exportMassnahmenCsv()">CSV-Export</button>'+
-    '<button class="btn btn-sm" onclick="App.pdfOption=\'massnahmen\';App.generatePdf()">Als PDF-Seite</button>'+
+    '<button class="btn btn-sm btn-primary" '+act('click','App.addMassnahme')+'>+ Maßnahme</button>'+
+    '<button class="btn btn-sm" '+act('click','App.exportMassnahmenCsv')+'>CSV-Export</button>'+
+    '<button class="btn btn-sm" '+act('click','App.generatePdfWithOption','massnahmen')+'>Als PDF-Seite</button>'+
     '</div></div>';
 
   html += '<div class="grid grid-4" style="margin-bottom:10px;">';
-  html += '<div class="field"><label>Status</label><select onchange="App.setMassnahmenFilter(\'status\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Status</label><select '+act('change','App.setMassnahmenFilter','status',ARG_VALUE)+'><option value="">Alle</option>'+
     massnahmenStatusOptionsHtml(f.status)+'</select></div>';
-  html += '<div class="field"><label>Priorität</label><select onchange="App.setMassnahmenFilter(\'prioritaet\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Priorität</label><select '+act('change','App.setMassnahmenFilter','prioritaet',ARG_VALUE)+'><option value="">Alle</option>'+
     levelOptionsHtml(f.prioritaet, LEVEL_ORDER_HOCH_FIRST)+'</select></div>';
-  html += '<div class="field"><label>Aufwand</label><select onchange="App.setMassnahmenFilter(\'aufwand\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Aufwand</label><select '+act('change','App.setMassnahmenFilter','aufwand',ARG_VALUE)+'><option value="">Alle</option>'+
     levelOptionsHtml(f.aufwand, LEVEL_ORDER_NIEDRIG_FIRST)+'</select></div>';
-  html += '<div class="field"><label>Prozess</label><select onchange="App.setMassnahmenFilter(\'prozessId\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Prozess</label><select '+act('change','App.setMassnahmenFilter','prozessId',ARG_VALUE)+'><option value="">Alle</option>'+
     STATE.processes.map(p=>'<option value="'+escapeHtml(p.id)+'" '+(f.prozessId===p.id?'selected':'')+'>'+escapeHtml(p.steckbrief.name)+'</option>').join('')+'</select></div>';
   html += '</div>';
   html += '<div class="grid grid-3" style="margin-bottom:16px;">';
-  html += '<div class="field"><label>Verantwortlich</label><select onchange="App.setMassnahmenFilter(\'verantwortlich\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Verantwortlich</label><select '+act('change','App.setMassnahmenFilter','verantwortlich',ARG_VALUE)+'><option value="">Alle</option>'+
     verantwortlicheOptions.map(v=>'<option value="'+escapeHtml(v)+'" '+(f.verantwortlich===v?'selected':'')+'>'+escapeHtml(v)+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Sortierung</label><select onchange="App.setMassnahmenFilter(\'sort\',this.value)">'+
+  html += '<div class="field"><label>Sortierung</label><select '+act('change','App.setMassnahmenFilter','sort',ARG_VALUE)+'>'+
     [['termin','Termin'],['prioritaet','Priorität'],['aufwand','Aufwand'],['status','Status']].map(([v,l])=>'<option value="'+v+'" '+(f.sort===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Herkunft</label><select onchange="App.setMassnahmenFilter(\'sourceType\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Herkunft</label><select '+act('change','App.setMassnahmenFilter','sourceType',ARG_VALUE)+'><option value="">Alle</option>'+
     ENUM_MASSNAHME_SOURCE_TYPE.map(v=>'<option value="'+v+'" '+(f.sourceType===v?'selected':'')+'>'+escapeHtml(MASSNAHME_SOURCE_LABELS[v])+'</option>').join('')+'</select></div>';
-  html += '<div class="field" style="display:flex;align-items:flex-end;"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" '+(f.ueberfaellig?'checked':'')+' onchange="App.setMassnahmenFilter(\'ueberfaellig\',this.checked)" style="width:auto;"> Nur überfällige anzeigen</label></div>';
+  html += '<div class="field" style="display:flex;align-items:flex-end;"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" '+(f.ueberfaellig?'checked':'')+' '+act('change','App.setMassnahmenFilter','ueberfaellig',ARG_CHECKED)+' style="width:auto;"> Nur überfällige anzeigen</label></div>';
   html += '</div>';
 
   if(list.length===0){ html += emptyState('Keine Maßnahmen gefunden', 'Passen Sie die Filter an oder legen Sie eine neue Maßnahme an.'); }
@@ -8313,6 +8415,8 @@ function viewMassnahmenKatalog(){
 /** Filter-Zustand für die Parkplatz-Ansicht. */
 App.parkplatzFilter = { status:'', prozessId:'' };
 App._sidebarProcsExpanded = false;
+/** v2.5.0 (AP1): ersetzt die frühere Inline-Zuweisung im Handler. @param {boolean} expanded @returns {void} */
+App.setSidebarProcsExpanded = function(expanded){ App._sidebarProcsExpanded = !!expanded; render(); };
 /** Setzt einen Parkplatz-Filter und rendert neu. @param {string} key @param {*} value @returns {void} */
 App.setParkplatzFilter = function(key, value){ App.parkplatzFilter[key] = value; render(); };
 
@@ -8341,8 +8445,8 @@ App.openParkplatzForm = function(editId, vorauswahl, workshopBlock){
       [['offen','Offen'],['erledigt','Erledigt'],['massnahme','In Maßnahme überführt']].map(([v,l])=>'<option value="'+v+'" '+(item.status===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'+
       '<div class="field"><label for="park-note">Abschlussnotiz</label><textarea id="park-note" rows="3">'+escapeHtml(item.abschlussNotiz)+'</textarea></div>' : '')+
     '<div class="modal-actions">'+
-    '<button class="btn" onclick="closeModal()">Abbrechen</button>'+
-    '<button class="btn btn-primary" onclick="App.saveParkplatzItem(\''+safeJsString(existing?item.id:'')+'\')">'+(existing?'Speichern':'Anlegen')+'</button>'+
+    '<button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.saveParkplatzItem',actStr(existing?item.id:''))+'>'+(existing?'Speichern':'Anlegen')+'</button>'+
     '</div>'
   );
 };
@@ -8395,8 +8499,8 @@ App.parkplatzToMassnahme = function(id){
     '<div class="field"><label for="p2m-resp">Verantwortlich</label><input type="text" id="p2m-resp" value="'+escapeHtml(item.verantwortlich)+'"></div>'+
     '<div class="field"><label for="p2m-date">Termin</label><input type="date" id="p2m-date" value="'+escapeHtml(item.termin)+'"></div>'+
     '</div>'+
-    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-    '<button class="btn btn-primary" onclick="App.confirmParkplatzToMassnahme(\''+safeJsString(id)+'\')">Maßnahme anlegen & Punkt schließen</button></div>'
+    '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.confirmParkplatzToMassnahme',actStr(id))+'>Maßnahme anlegen & Punkt schließen</button></div>'
   );
 };
 /** v2.3.1: Bestätigt die Überführung mit bearbeiteten Daten. @param {string} id @returns {void} */
@@ -8436,7 +8540,7 @@ function viewParkplatz(){
   const alsMassnahme = STATE.parkplatz.filter(p=>p.status==='massnahme').length;
 
   let html = '<div class="card"><div class="card-head"><div class="card-title">Parkplatz — offene Punkte'+helpBtn('parkplatz')+'</div>'+
-    '<button class="btn btn-sm btn-primary" onclick="App.openParkplatzForm()">+ Neuer Eintrag</button></div>';
+    '<button class="btn btn-sm btn-primary" '+act('click','App.openParkplatzForm')+'>+ Neuer Eintrag</button></div>';
 
   html += '<div class="grid grid-3" style="margin-bottom:12px;">';
   html += statTile(offen, 'Offen', offen>0?'warn':'ok');
@@ -8445,9 +8549,9 @@ function viewParkplatz(){
   html += '</div>';
 
   html += '<div class="grid grid-2" style="margin-bottom:12px;">';
-  html += '<div class="field"><label>Status</label><select onchange="App.setParkplatzFilter(\'status\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Status</label><select '+act('change','App.setParkplatzFilter','status',ARG_VALUE)+'><option value="">Alle</option>'+
     [['offen','Offen'],['erledigt','Erledigt'],['massnahme','In Maßnahme überführt']].map(([v,l])=>'<option value="'+v+'" '+(f.status===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Prozess</label><select onchange="App.setParkplatzFilter(\'prozessId\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Prozess</label><select '+act('change','App.setParkplatzFilter','prozessId',ARG_VALUE)+'><option value="">Alle</option>'+
     STATE.processes.map(p=>'<option value="'+escapeHtml(p.id)+'" '+(f.prozessId===p.id?'selected':'')+'>'+escapeHtml(p.steckbrief.name)+'</option>').join('')+'</select></div>';
   html += '</div>';
 
@@ -8455,8 +8559,8 @@ function viewParkplatz(){
     html += '<div style="text-align:center;padding:32px 20px;">'+
       '<p class="muted">Keine Parkplatz-Einträge'+(f.status||f.prozessId?' (Filter aktiv)':'')+'.</p>'+
       '<div style="display:flex;gap:8px;justify-content:center;">'+
-      '<button class="btn btn-primary" onclick="App.openParkplatzForm()">Neuen Punkt erfassen</button>'+
-      '<button class="btn" onclick="App.openWorkshopMode()">Workshop starten</button>'+
+      '<button class="btn btn-primary" '+act('click','App.openParkplatzForm')+'>Neuen Punkt erfassen</button>'+
+      '<button class="btn" '+act('click','App.openWorkshopMode')+'>Workshop starten</button>'+
       '</div></div>';
   } else {
     html += '<table class="dtable"><thead><tr><th>Beschreibung</th><th>Prozess</th><th>Block</th><th>Verantwortlich</th><th>Termin</th><th>Status</th><th></th></tr></thead><tbody>';
@@ -8470,9 +8574,9 @@ function viewParkplatz(){
       html += '<td>'+fmtDateOnly(item.termin)+'</td>';
       html += '<td>'+pBadge+'</td>';
       html += '<td class="flexrow">'+
-        '<button class="btn btn-sm" onclick="App.openParkplatzForm(\''+safeJsString(item.id)+'\')">Bearbeiten</button>'+
-        (item.status==='offen'?' <button class="btn btn-sm" onclick="App.parkplatzToMassnahme(\''+safeJsString(item.id)+'\')">In Maßnahme umwandeln</button>':'')+
-        ' <button class="btn btn-sm btn-ghost" onclick="App.deleteParkplatzItem(\''+safeJsString(item.id)+'\')">Löschen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.openParkplatzForm',actStr(item.id))+'>Bearbeiten</button>'+
+        (item.status==='offen'?' <button class="btn btn-sm" '+act('click','App.parkplatzToMassnahme',actStr(item.id))+'>In Maßnahme umwandeln</button>':'')+
+        ' <button class="btn btn-sm btn-ghost" '+act('click','App.deleteParkplatzItem',actStr(item.id))+'>Löschen</button>'+
         '</td>';
       html += '</tr>';
     });
@@ -8529,8 +8633,8 @@ App.openReviewForm = function(editId, vorauswahlProzessId){
       '<div class="field"><label for="rev-result">Ergebnis</label><textarea id="rev-result" rows="4" placeholder="Feststellungen, Entscheidung, Begründung…">'+escapeHtml(item.ergebnis)+'</textarea></div>'
       : '')+
     '<div class="modal-actions">'+
-    '<button class="btn" onclick="closeModal()">Abbrechen</button>'+
-    '<button class="btn btn-primary" onclick="App.saveReview(\''+safeJsString(existing?item.id:'')+'\')">'+(existing?'Speichern':'Anlegen')+'</button>'+
+    '<button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.saveReview',actStr(existing?item.id:''))+'>'+(existing?'Speichern':'Anlegen')+'</button>'+
     '</div>'
   );
 };
@@ -8598,8 +8702,8 @@ App.openCompleteReview = function(id){
     '<div class="field"><label for="rev-c-result">Ergebnis <span class="req">*</span></label><textarea id="rev-c-result" rows="4" placeholder="Feststellungen, Entscheidung, Begründung…">'+escapeHtml(r.ergebnis)+'</textarea></div>'+
     '<div class="field"><label for="rev-c-next">Nächster Reviewtermin'+(suggested?' (aus Reviewzyklen-Policy vorgeschlagen)':' (optional, manuell — keine Policy definiert)')+'</label><input type="date" id="rev-c-next" value="'+escapeHtml(suggested||r.naechsterReviewAm)+'"></div>'+
     (suggested ? '<div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="rev-c-followup" checked style="width:auto;"> Folgereview automatisch als „Geplant" anlegen</label></div>' : '')+
-    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-    '<button class="btn btn-primary" onclick="App.confirmCompleteReview(\''+safeJsString(id)+'\')">Review abschließen</button></div>'
+    '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.confirmCompleteReview',actStr(id))+'>Review abschließen</button></div>'
   );
 };
 /** Bestätigt den Abschluss eines Reviews; legt bei entsprechender Policy und aktivierter Checkbox automatisch den Folgereview an. @param {string} id @returns {void} */
@@ -8634,8 +8738,8 @@ App.reviewToMassnahme = function(reviewId){
     '<div class="field"><label for="r2m-resp">Verantwortlich</label><input type="text" id="r2m-resp" value="'+escapeHtml(r.verantwortlich)+'"></div>'+
     '<div class="field"><label for="r2m-date">Termin</label><input type="date" id="r2m-date"></div>'+
     '</div>'+
-    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-    '<button class="btn btn-primary" onclick="App.confirmReviewToMassnahme(\''+safeJsString(reviewId)+'\')">Maßnahme anlegen</button></div>'
+    '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.confirmReviewToMassnahme',actStr(reviewId))+'>Maßnahme anlegen</button></div>'
   );
 };
 /** Bestätigt die Erzeugung einer Maßnahme aus einem Review. @param {string} reviewId @returns {void} */
@@ -8672,12 +8776,12 @@ function viewReviewCenter(){
   list.sort((a,b)=>(a.geplantAm||'9999').localeCompare(b.geplantAm||'9999'));
 
   let html = '<div class="card"><div class="card-head"><div class="card-title">Review Center</div>'+
-    '<button class="btn btn-sm btn-primary" onclick="App.openReviewForm()">+ Review planen</button></div>';
+    '<button class="btn btn-sm btn-primary" '+act('click','App.openReviewForm')+'>+ Review planen</button></div>';
   html += '<div class="grid grid-4" style="margin-bottom:12px;">';
   html += statTile(data.overdue.length, 'Überfällig', data.overdue.length>0?'bad':'ok');
   html += statTile(data.upcoming.length, 'Bald fällig (≤'+REVIEW_UPCOMING_WINDOW_DAYS+' Tage)', data.upcoming.length>0?'warn':'ok');
   html += statTile(data.missingPlanning.length, 'Kritische Prozesse ohne Reviewplanung', data.missingPlanning.length>0?'bad':'ok');
-  html += statTile(data.openFollowupMassnahmen.length, 'Abgeschlossene Reviews mit offenen Maßnahmen', data.openFollowupMassnahmen.length>0?'warn':'ok', "go('reviews')");
+  html += statTile(data.openFollowupMassnahmen.length, 'Abgeschlossene Reviews mit offenen Maßnahmen', data.openFollowupMassnahmen.length>0?'warn':'ok', act('click','go','reviews'));
   html += '</div>';
   if(data.openFollowupMassnahmen.length>0){
     html += '<div class="card-title" style="font-size:13.5px;margin-bottom:8px;">Abgeschlossene Reviews mit noch offenen Maßnahmen</div>';
@@ -8686,7 +8790,7 @@ function viewReviewCenter(){
       const openCount = (r.massnahmenIds||[]).filter(mid=>{ const m=STATE.massnahmen.find(x=>x.id===mid); return m && massnahmeIsOpen(m); }).length;
       html += '<div class="rowcard"><div class="spread"><div><b>'+escapeHtml(REVIEW_ART_LABELS[r.reviewart])+'</b> — '+escapeHtml(processName(r.prozessId))+
         '<div class="small muted">Abgeschlossen am '+fmtDateOnly(r.abgeschlossenAm)+' · '+openCount+' Maßnahme(n) noch nicht abgeschlossen</div></div>'+
-        '<button class="btn btn-sm" onclick="go(\'massnahmen\')">Maßnahmenkatalog öffnen</button></div></div>';
+        '<button class="btn btn-sm" '+act('click','go','massnahmen')+'>Maßnahmenkatalog öffnen</button></div></div>';
     });
     html += '</div>';
   }
@@ -8700,24 +8804,24 @@ function viewReviewCenter(){
       if(item.type==='missing_planning'){
         html += '<div class="rowcard"><div class="spread"><div><span class="badge b-bad">Keine Reviewplanung</span> <b>'+escapeHtml(item.process.steckbrief.name||'(ohne Namen)')+'</b>'+
           '<div class="small muted">Kritischer Prozess ohne jeglichen Review-Eintrag.</div></div>'+
-          '<button class="btn btn-sm btn-primary" onclick="App.openReviewForm(\'\',\''+safeJsString(item.process.id)+'\')">Review planen</button></div></div>';
+          '<button class="btn btn-sm btn-primary" '+act('click','App.openReviewForm','',actStr(item.process.id))+'>Review planen</button></div></div>';
       } else {
         const r = item.review;
         html += '<div class="rowcard"><div class="spread"><div>'+reviewDueBadge(r)+' <b>'+escapeHtml(REVIEW_ART_LABELS[r.reviewart])+'</b> — '+escapeHtml(processName(r.prozessId))+
           '<div class="small muted">Geplant am '+fmtDateOnly(r.geplantAm)+(r.verantwortlich?' · '+escapeHtml(r.verantwortlich):'')+'</div></div>'+
-          '<div class="flexrow">'+(r.status==='geplant'?'<button class="btn btn-sm" onclick="App.startReview(\''+safeJsString(r.id)+'\')">Starten</button>':'')+
-          ' <button class="btn btn-sm btn-primary" onclick="App.openCompleteReview(\''+safeJsString(r.id)+'\')">Abschließen</button></div></div></div>';
+          '<div class="flexrow">'+(r.status==='geplant'?'<button class="btn btn-sm" '+act('click','App.startReview',actStr(r.id))+'>Starten</button>':'')+
+          ' <button class="btn btn-sm btn-primary" '+act('click','App.openCompleteReview',actStr(r.id))+'>Abschließen</button></div></div></div>';
       }
     });
     html += '</div>';
   }
 
   html += '<div class="grid grid-3" style="margin-bottom:16px;">';
-  html += '<div class="field"><label>Status</label><select onchange="App.setReviewFilter(\'status\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Status</label><select '+act('change','App.setReviewFilter','status',ARG_VALUE)+'><option value="">Alle</option>'+
     REVIEW_STATUS.map(s=>'<option value="'+s+'" '+(f.status===s?'selected':'')+'>'+escapeHtml(REVIEW_STATUS_LABELS[s])+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Reviewart</label><select onchange="App.setReviewFilter(\'reviewart\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Reviewart</label><select '+act('change','App.setReviewFilter','reviewart',ARG_VALUE)+'><option value="">Alle</option>'+
     REVIEW_ARTEN.map(a=>'<option value="'+a+'" '+(f.reviewart===a?'selected':'')+'>'+escapeHtml(REVIEW_ART_LABELS[a])+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Prozess</label><select onchange="App.setReviewFilter(\'prozessId\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Prozess</label><select '+act('change','App.setReviewFilter','prozessId',ARG_VALUE)+'><option value="">Alle</option>'+
     STATE.processes.map(p=>'<option value="'+escapeHtml(p.id)+'" '+(f.prozessId===p.id?'selected':'')+'>'+escapeHtml(p.steckbrief.name)+'</option>').join('')+'</select></div>';
   html += '</div>';
 
@@ -8735,11 +8839,11 @@ function viewReviewCenter(){
       html += '<td>'+(reviewDueBadge(r)||'–')+'</td>';
       html += '<td>'+(r.massnahmenIds.length||'–')+'</td>';
       html += '<td class="flexrow">'+
-        '<button class="btn btn-sm" onclick="App.openReviewForm(\''+safeJsString(r.id)+'\')">Bearbeiten</button>'+
-        (r.status==='geplant'?' <button class="btn btn-sm" onclick="App.startReview(\''+safeJsString(r.id)+'\')">Starten</button>':'')+
-        (r.status!=='abgeschlossen'?' <button class="btn btn-sm" onclick="App.openCompleteReview(\''+safeJsString(r.id)+'\')">Abschließen</button>':'')+
-        ' <button class="btn btn-sm" onclick="App.reviewToMassnahme(\''+safeJsString(r.id)+'\')">+ Maßnahme</button>'+
-        ' <button class="btn btn-sm btn-ghost" onclick="App.deleteReview(\''+safeJsString(r.id)+'\')">Löschen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.openReviewForm',actStr(r.id))+'>Bearbeiten</button>'+
+        (r.status==='geplant'?' <button class="btn btn-sm" '+act('click','App.startReview',actStr(r.id))+'>Starten</button>':'')+
+        (r.status!=='abgeschlossen'?' <button class="btn btn-sm" '+act('click','App.openCompleteReview',actStr(r.id))+'>Abschließen</button>':'')+
+        ' <button class="btn btn-sm" '+act('click','App.reviewToMassnahme',actStr(r.id))+'>+ Maßnahme</button>'+
+        ' <button class="btn btn-sm btn-ghost" '+act('click','App.deleteReview',actStr(r.id))+'>Löschen</button>'+
         '</td>';
       html += '</tr>';
     });
@@ -8769,10 +8873,10 @@ function timelineEventBadge(type){
 function timelineDrilldownHtml(e){
   if(!e.object) return '';
   const o = e.object;
-  if(o.type==='process') return '<button class="btn btn-sm" onclick="go(\'process\',\''+safeJsString(o.id)+'\',\'steckbrief\')">Prozessakte öffnen</button>';
-  if(o.type==='review') return '<button class="btn btn-sm" onclick="go(\'reviews\')">Review Center öffnen</button>';
-  if(o.type==='massnahme') return '<button class="btn btn-sm" onclick="go(\'massnahmen\')">Maßnahmenkatalog öffnen</button>';
-  if(o.type==='version') return '<button class="btn btn-sm" onclick="go(\'versions\')">Versionshistorie öffnen</button>';
+  if(o.type==='process') return '<button class="btn btn-sm" '+act('click','go','process',actStr(o.id),'steckbrief')+'>Prozessakte öffnen</button>';
+  if(o.type==='review') return '<button class="btn btn-sm" '+act('click','go','reviews')+'>Review Center öffnen</button>';
+  if(o.type==='massnahme') return '<button class="btn btn-sm" '+act('click','go','massnahmen')+'>Maßnahmenkatalog öffnen</button>';
+  if(o.type==='version') return '<button class="btn btn-sm" '+act('click','go','versions')+'>Versionshistorie öffnen</button>';
   return '';
 }
 /** Rendert die View "BCM Timeline". @returns {string} HTML */
@@ -8784,12 +8888,12 @@ function viewTimeline(){
     '<div class="small muted">Fachlich relevante BCM-Ereignisse, abgeleitet aus vorhandenen Daten — kein Audit-Log, keine Aufzeichnung jeder Feldänderung.</div></div>';
 
   html += '<div class="grid grid-4" style="margin-bottom:16px;">';
-  html += '<div class="field"><label>Prozess</label><select onchange="App.setTimelineFilter(\'prozessId\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Prozess</label><select '+act('change','App.setTimelineFilter','prozessId',ARG_VALUE)+'><option value="">Alle</option>'+
     STATE.processes.map(p=>'<option value="'+escapeHtml(p.id)+'" '+(f.prozessId===p.id?'selected':'')+'>'+escapeHtml(p.steckbrief.name||'Unbenannt')+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Ereignistyp</label><select onchange="App.setTimelineFilter(\'type\',this.value)"><option value="">Alle</option>'+
+  html += '<div class="field"><label>Ereignistyp</label><select '+act('change','App.setTimelineFilter','type',ARG_VALUE)+'><option value="">Alle</option>'+
     TIMELINE_EVENT_TYPES.map(t=>'<option value="'+t+'" '+(f.type===t?'selected':'')+'>'+escapeHtml(TIMELINE_EVENT_LABELS[t])+'</option>').join('')+'</select></div>';
-  html += '<div class="field"><label>Zeitraum von</label><input type="date" value="'+escapeHtml(f.from)+'" onchange="App.setTimelineFilter(\'from\',this.value)"></div>';
-  html += '<div class="field"><label>Zeitraum bis</label><input type="date" value="'+escapeHtml(f.to)+'" onchange="App.setTimelineFilter(\'to\',this.value)"></div>';
+  html += '<div class="field"><label>Zeitraum von</label><input type="date" value="'+escapeHtml(f.from)+'" '+act('change','App.setTimelineFilter','from',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Zeitraum bis</label><input type="date" value="'+escapeHtml(f.to)+'" '+act('change','App.setTimelineFilter','to',ARG_VALUE)+'></div>';
   html += '</div>';
 
   if(list.length===0){
@@ -8817,8 +8921,8 @@ App.qualityFindingToMassnahme = function(rule, processId, text){
     '<div class="field"><label for="q2m-resp">Verantwortlich</label><input type="text" id="q2m-resp"></div>'+
     '<div class="field"><label for="q2m-date">Termin</label><input type="date" id="q2m-date"></div>'+
     '</div>'+
-    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-    '<button class="btn btn-primary" onclick="App.confirmQualityFindingToMassnahme(\''+safeJsString(rule)+'\',\''+safeJsString(processId)+'\',\''+safeJsString(text)+'\')">Maßnahme anlegen</button></div>'
+    '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.confirmQualityFindingToMassnahme',actStr(rule),actStr(processId),actStr(text))+'>Maßnahme anlegen</button></div>'
   );
 };
 /** Bestätigt die Erzeugung einer Maßnahme aus einem Qualitäts-/Konsistenzbefund. @param {string} rule @param {string} processId @param {string} text @returns {void} */
@@ -8859,8 +8963,8 @@ function viewQualityCheck(){
   // v2.4.0 (AP3): zusätzlich "+ Maßnahme" — ein Qualitäts-/Konsistenzbefund
   // ist damit direkt in eine nachvollziehbare Maßnahme überführbar.
   function qualityRow(f, isBad){
-    const link = f.processId ? '<button class="btn btn-sm" style="margin-left:6px;white-space:nowrap;" onclick="go(\'process\',\''+safeJsString(f.processId)+'\',\''+(f.tab||'steckbrief')+'\')">Bearbeiten</button>' : '';
-    const toMassnahme = '<button class="btn btn-sm" style="margin-left:6px;white-space:nowrap;" onclick="App.qualityFindingToMassnahme(\''+safeJsString(f.rule)+'\',\''+safeJsString(f.processId||'')+'\',\''+safeJsString(f.text)+'\')">+ Maßnahme</button>';
+    const link = f.processId ? '<button class="btn btn-sm" style="margin-left:6px;white-space:nowrap;" '+act('click','go','process',actStr(f.processId),actStr((f.tab||'steckbrief')))+'>Bearbeiten</button>' : '';
+    const toMassnahme = '<button class="btn btn-sm" style="margin-left:6px;white-space:nowrap;" '+act('click','App.qualityFindingToMassnahme',actStr(f.rule),actStr(f.processId||''),actStr(f.text))+'>+ Maßnahme</button>';
     return '<tr'+(isBad?' style="background:var(--bad-bg);"':'')+'><td><b>'+escapeHtml(f.rule)+'</b></td><td>'+escapeHtml(f.process)+link+'</td><td>'+escapeHtml(f.text)+toMassnahme+'</td></tr>';
   }
 
@@ -9108,7 +9212,7 @@ function managementSummaryHtml(forPrint){
 function viewVersions(){
   refreshVersionChecksums(); // still im Hintergrund, re-rendert bei Bedarf selbst
   let html = '<div class="card"><div class="card-head"><div class="card-title">Versionshistorie'+helpBtn('versionierung')+'</div>'+
-    '<button class="btn btn-sm btn-primary" onclick="App.openSaveVersion()">Neue Version speichern</button></div>';
+    '<button class="btn btn-sm btn-primary" '+act('click','App.openSaveVersion')+'>Neue Version speichern</button></div>';
   html += '<div class="card-help">Jede gespeicherte Version bleibt unveränderlich erhalten. Ältere Versionen können angesehen, verglichen und als neuer Stand wiederhergestellt werden.</div>';
   if(STATE.versions.length===0){
     html += emptyState('Noch keine Version gespeichert', 'Speichern Sie den aktuellen Stand, um eine erste Version anzulegen.');
@@ -9133,8 +9237,8 @@ function viewVersions(){
         '<td>'+fmtDate(v.datum)+'</td><td>'+escapeHtml(v.bearbeiter)+'</td><td>'+escapeHtml(v.notiz||'–')+'</td>'+
         '<td>'+escapeHtml(sourceLabels[v.source]||v.source||'—')+'</td>'+
         '<td>'+csBadge+(v.snapshotParseError?' <span class="badge b-bad" title="Der gespeicherte Stand dieser Version ist nicht lesbar.">Snapshot defekt</span>':'')+'</td>'+
-        '<td><button class="btn btn-sm"'+(v.snapshotParseError?' disabled':'')+' onclick="App.viewVersionDetail('+nrJs+')">Ansehen</button> '+
-        (isCurrent||v.snapshotParseError?'':'<button class="btn btn-sm" onclick="App.confirmRestoreVersion('+nrJs+')">Wiederherstellen</button>')+'</td></tr>';
+        '<td><button class="btn btn-sm"'+(v.snapshotParseError?' disabled':'')+' '+act('click','App.viewVersionDetail',(nrJs))+'>Ansehen</button> '+
+        (isCurrent||v.snapshotParseError?'':'<button class="btn btn-sm" '+act('click','App.confirmRestoreVersion',(nrJs))+'>Wiederherstellen</button>')+'</td></tr>';
     });
     html += '</tbody></table>';
   }
@@ -9149,7 +9253,7 @@ function viewVersions(){
     html += '<div class="field"><label for="cmp-version-b">Version B (neuer)</label><select id="cmp-version-b">'+
       STATE.versions.map(v=>'<option value="'+escapeHtml(v.nr)+'" '+(v.nr===STATE.versions[STATE.versions.length-1].nr?'selected':'')+'>v'+escapeHtml(v.nr)+' · '+fmtDate(v.datum)+'</option>').join('')+'</select></div>';
     html += '</div>';
-    html += '<button class="btn btn-sm btn-primary" onclick="App.showVersionComparison()">Vergleichen</button>';
+    html += '<button class="btn btn-sm btn-primary" '+act('click','App.showVersionComparison')+'>Vergleichen</button>';
     html += '</div>';
   }
   return html;
@@ -9188,7 +9292,7 @@ App.showVersionComparison = function(){
   if(diff.processesAdded.length+diff.processesRemoved.length+diff.processChanges.length+diff.resourcesAdded.length+diff.resourcesRemoved.length+diff.massnahmenChanges.length===0){
     html += '<p class="small muted">Keine erkennbaren Unterschiede zwischen diesen beiden Versionen.</p>';
   }
-  html += '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Schließen</button></div>';
+  html += '<div class="modal-actions"><button class="btn btn-primary" '+act('click','closeModal')+'>Schließen</button></div>';
   openModal(html);
 };
 /** Zeigt die Detailkennzahlen einer einzelnen Version (Prozesszahl, kritische Prozesse, Maßnahmen). @param {number} nr Versionsnummer. @returns {void} */
@@ -9205,7 +9309,7 @@ App.viewVersionDetail = function(nr){
   if(!data || !Array.isArray(data.processes)){
     openModal('<h3>Version v'+escapeHtml(v.nr)+'</h3>'+
       '<p class="small" style="color:var(--bad);">Der gespeicherte Stand dieser Version ist nicht lesbar und kann daher nicht angezeigt oder wiederhergestellt werden. Die übrigen Versionen sind davon nicht betroffen.</p>'+
-      '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Schließen</button></div>');
+      '<div class="modal-actions"><button class="btn btn-primary" '+act('click','closeModal')+'>Schließen</button></div>');
     return;
   }
   const massnahmen = Array.isArray(data.massnahmen) ? data.massnahmen : [];
@@ -9221,9 +9325,9 @@ App.viewVersionDetail = function(nr){
     '<div class="grid grid-3" style="margin:14px 0;">'+
     statTile(stats.anzahl,'Prozesse')+statTile(stats.kritisch,'Kritisch')+statTile(stats.massnahmen,'Maßnahmen')+
     '</div>'+
-    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Schließen</button>'+
+    '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Schließen</button>'+
     // v2.2.0 (Sicherheit): Zahl-Erzwingung im Inline-JS-Kontext, siehe viewVersions().
-    (v.nr!==STATE.meta.version ? '<button class="btn btn-primary" onclick="closeModal();App.confirmRestoreVersion('+Number(v.nr)+')">Diese Version wiederherstellen</button>' : '')+
+    (v.nr!==STATE.meta.version ? '<button class="btn btn-primary" '+actSeq('click',[['closeModal'],['App.confirmRestoreVersion',(Number(v.nr))]])+'>Diese Version wiederherstellen</button>' : '')+
     '</div>'
   );
 };
@@ -9249,9 +9353,9 @@ function viewRecoveryAndBackupsCard(){
       html += '<div class="rowcard"><div class="spread">'+
         '<div><b>'+(r.createdAt?fmtDate(r.createdAt):'unbekannter Zeitpunkt')+'</b><div class="small muted">'+escapeHtml(r.key)+'</div></div>'+
         '<div class="flexrow">'+
-        '<button class="btn btn-sm" onclick="App.downloadRecoveryRaw(\''+safeJsString(r.key)+'\')">Rohdaten herunterladen</button>'+
-        '<button class="btn btn-sm" onclick="App.attemptRecoveryAction(\''+safeJsString(r.key)+'\')">Wiederherstellen</button>'+
-        '<button class="btn btn-sm btn-danger" onclick="App.deleteRecoverySnapshot(\''+safeJsString(r.key)+'\', false)">Löschen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.downloadRecoveryRaw',actStr(r.key))+'>Rohdaten herunterladen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.attemptRecoveryAction',actStr(r.key))+'>Wiederherstellen</button>'+
+        '<button class="btn btn-sm btn-danger" '+act('click','App.deleteRecoverySnapshot',actStr(r.key),false)+'>Löschen</button>'+
         '</div></div></div>';
     });
   }
@@ -9269,9 +9373,9 @@ function viewRecoveryAndBackupsCard(){
       // und Slot-Nummer werden daher ebenfalls geprüft ausgegeben.
       html += '<tr><td>'+fmtDate(b.createdAt)+'</td><td>'+escapeHtml(reasonLabels[b.reason]||b.reason||'—')+'</td><td>'+escapeHtml(name)+'</td>'+
         '<td><div class="flexrow">'+
-        '<button class="btn btn-sm" onclick="App.restoreAutoBackup('+Number(b.__slot)+')">Wiederherstellen</button>'+
-        '<button class="btn btn-sm" onclick="App.downloadAutoBackup('+Number(b.__slot)+')">JSON</button>'+
-        '<button class="btn btn-sm btn-danger" onclick="App.deleteAutoBackupAction('+Number(b.__slot)+')">Löschen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.restoreAutoBackup',(Number(b.__slot)))+'>Wiederherstellen</button>'+
+        '<button class="btn btn-sm" '+act('click','App.downloadAutoBackup',(Number(b.__slot)))+'>JSON</button>'+
+        '<button class="btn btn-sm btn-danger" '+act('click','App.deleteAutoBackupAction',(Number(b.__slot)))+'>Löschen</button>'+
         '</div></td></tr>';
     });
     html += '</tbody></table>';
@@ -9285,18 +9389,19 @@ function viewSettings(){
   const m = STATE.meta;
   let html = '<div class="card"><div class="card-title" style="margin-bottom:14px;">Kunde & Branding</div>';
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Kundenname</label><input type="text" value="'+escapeHtml(m.kundenname)+'" onchange="App.setFieldAndRerender(\'meta.kundenname\', this.value)"></div>';
-  html += '<div class="field"><label>Bearbeitungsstand'+helpBtn('freigabe')+'</label><select onchange="App.attemptStatusChange(this.value)">'+
+  html += '<div class="field"><label>Kundenname</label><input type="text" value="'+escapeHtml(m.kundenname)+'" '+act('change','App.setFieldAndRerender','meta.kundenname',ARG_VALUE)+'></div>';
+  html += '<div class="field"><label>Bearbeitungsstand'+helpBtn('freigabe')+'</label><select '+act('change','App.attemptStatusChange',ARG_VALUE)+'>'+
     ['Entwurf','In Bearbeitung','Zur Freigabe','Freigegeben'].map(v=>'<option value="'+v+'" '+(m.bearbeitungsstand===v?'selected':'')+'>'+v+'</option>').join('')+
     '</select><div class="small muted" style="margin-top:4px;">Beim Wechsel zu „Zur Freigabe" oder „Freigegeben" wird automatisch eine Freigabeprüfung durchgeführt.</div></div>';
   html += fieldInput('meta.vertraulichkeit', m.vertraulichkeit, 'Vertraulichkeitskennzeichnung (erscheint auf jeder PDF-Seite)', {placeholder:'z. B. Vertraulich, Nur für internen Gebrauch'});
   html += '</div>';
 
   html += '<div class="grid grid-2">';
-  html += '<div class="field"><label>Logo hochladen</label><input type="file" accept="image/*" onchange="App.onLogoFile(this)">'+
-    (m.logoData ? '<div style="margin-top:8px;"><img src="'+escapeHtml(safeUrl(m.logoData))+'" style="max-height:40px;"> <button class="btn btn-sm" onclick="App.clearLogo()">Entfernen</button></div>' : '')+
+  html += '<div class="field"><label>Logo hochladen</label><input type="file" accept="image/*" '+act('change','App.onLogoFile',ARG_EL)+'>'+
+    (m.logoData ? '<div style="margin-top:8px;"><img src="'+escapeHtml(safeUrl(m.logoData))+'" style="max-height:40px;"> <button class="btn btn-sm" '+act('click','App.clearLogo')+'>Entfernen</button></div>' : '')+
     '</div>';
-  html += fieldInput('meta.logoUrl', m.logoUrl, 'Logo per URL (alternativ)', {type:'url', placeholder:'https://www.kunde.de/logo.png', hint:'Wird verwendet, wenn kein Logo hochgeladen wurde.'});
+  html += fieldInput('meta.logoUrl', m.logoUrl, 'Logo per URL (alternativ)', {type:'url', placeholder:'https://www.kunde.de/logo.png', hint:'Wird verwendet, wenn kein Logo hochgeladen wurde. Nur https-Adressen werden geladen; beim Anzeigen ruft der Browser das Bild von diesem Server ab. Datenschutzfreundlicher: Logo hochladen.'});
+  if(m.logoUrl && !isLoadableLogoUrl(m.logoUrl)) html += '<p class="small" style="color:var(--warn);margin-top:-6px;">Diese Logo-Adresse wird nicht geladen: Seit Version 2.5.0 sind aus Sicherheitsgründen nur https-Adressen zulässig.</p>';
   html += '</div>';
 
   // v2.2.0 (Sicherheit): Der Farbwert wird vor dem Einsetzen in den
@@ -9307,7 +9412,7 @@ function viewSettings(){
   // HTML-Parsen, bevor der Feldtyp überhaupt eine Rolle spielt.
   const accentValue = isSafeAccentColor(m.accent) ? m.accent.trim() : defaultMeta().accent;
   html += '<div class="field"><label for="f_meta_accent">Akzentfarbe</label><div class="flexrow">'+
-    '<input type="color" id="f_meta_accent" value="'+escapeHtml(accentValue)+'" onchange="App.setAccent(this.value)">'+
+    '<input type="color" id="f_meta_accent" value="'+escapeHtml(accentValue)+'" '+act('change','App.setAccent',ARG_VALUE)+'>'+
     '<span class="small muted">Wird für Navigation, Badges und Diagramme verwendet.</span></div></div>';
   html += '</div>';
 
@@ -9316,10 +9421,10 @@ function viewSettings(){
     html += '<div class="small muted">Ihr Browser unterstützt keine direkte Dateispeicherung (File System Access API). Nutzen Sie stattdessen Export/Import JSON — diese Funktionen sind vollständig verfügbar und unverändert. Diese API funktioniert aktuell in Chrome, Edge und ähnlichen Chromium-Browsern.</div>';
   } else if(currentFileName){
     html += '<div class="spread"><div><b>Verknüpft mit:</b> '+escapeHtml(currentFileName)+'<div class="small muted">Änderungen werden automatisch in diese Datei geschrieben.</div></div>'+
-      '<button class="btn btn-sm" onclick="App.disconnectFile()">Verknüpfung lösen</button></div>';
+      '<button class="btn btn-sm" '+act('click','App.disconnectFile')+'>Verknüpfung lösen</button></div>';
   } else {
     html += '<div class="small muted" style="margin-bottom:10px;">Aktuell keine Datei verknüpft — Änderungen liegen nur im Browser (localStorage). Über „Speichern unter" oben in der Kopfleiste lässt sich eine Datei auf der Festplatte oder einem Netzlaufwerk verknüpfen, danach schreibt jede Änderung automatisch dort hinein — ähnlich wie bei Word oder Excel.</div>'+
-      '<button class="btn btn-sm btn-primary" onclick="App.saveAsNewFile()">Jetzt Datei verknüpfen</button>';
+      '<button class="btn btn-sm btn-primary" '+act('click','App.saveAsNewFile')+'>Jetzt Datei verknüpfen</button>';
   }
   html += '</div>';
 
@@ -9328,11 +9433,11 @@ function viewSettings(){
   html += '<div class="card"><div class="card-head"><div class="card-title">Daten & Bedienbarkeit</div>'+
     '<div>'+helpBtn('importExport')+helpBtn('verschluesselung','Verschlüsselung')+'</div></div>';
   html += '<div class="grid grid-3">';
-  html += choiceCard('Beispieldaten laden', 'Demo-Prozess zur Orientierung ergänzen.', 'App.loadSampleData()');
-  html += choiceCard('Daten exportieren (JSON)', 'Vollständigen Stand als Datei sichern.', 'App.exportJson()');
-  html += choiceCard('Für Weitergabe bereinigen', 'Vor dem Verschicken/Veröffentlichen der Datei: erst sichern, dann lokal bereinigen — oder direkt bereinigen.', 'App.openCleanForHandoff()', {danger:true});
-  html += choiceCard('Verschlüsselter Export', 'JSON-Export mit selbst gewähltem Passwort (AES-GCM).', 'App.openExportEncrypted()');
-  html += choiceCard('Verschlüsselter Import', 'Passwortgeschützte JSON-Datei entschlüsseln und einlesen.', 'App.openImportEncrypted()');
+  html += choiceCard('Beispieldaten laden', 'Demo-Prozess zur Orientierung ergänzen.', act('click','App.loadSampleData'));
+  html += choiceCard('Daten exportieren (JSON)', 'Vollständigen Stand als Datei sichern.', act('click','App.exportJson'));
+  html += choiceCard('Für Weitergabe bereinigen', 'Vor dem Verschicken/Veröffentlichen der Datei: erst sichern, dann lokal bereinigen — oder direkt bereinigen.', act('click','App.openCleanForHandoff'), {danger:true});
+  html += choiceCard('Verschlüsselter Export', 'JSON-Export mit selbst gewähltem Passwort (AES-GCM).', act('click','App.openExportEncrypted'));
+  html += choiceCard('Verschlüsselter Import', 'Passwortgeschützte JSON-Datei entschlüsseln und einlesen.', act('click','App.openImportEncrypted'));
   html += '</div></div>';
 
   html += '<div class="privacy-note">🔒 '+storageLocationNotice()+' Exportierte JSON- und PDF-Dateien sind durch den Nutzer selbst zu schützen — nutzen Sie bei Bedarf den verschlüsselten JSON-Export.</div>';
@@ -9341,8 +9446,8 @@ function viewSettings(){
   html += '<div style="margin-bottom:12px;"><img src="'+escapeHtml(safeUrl(PROJECT_LOGO_DATA_URL))+'" alt="'+escapeHtml(PROJECT_NAME)+'" style="height:26px;"></div>';
   html += '<div class="small muted" style="margin-bottom:12px;">'+escapeHtml(TERMS_SHORT_NOTICE)+'</div>';
   html += '<div class="flexrow">';
-  html += '<button class="btn btn-sm" onclick="App.showFullTerms()">Vollständige Lizenz lesen</button>';
-  html += '<button class="btn btn-sm" onclick="App.showAboutDialog()">Über '+escapeHtml(PROJECT_NAME)+'</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.showFullTerms')+'>Vollständige Lizenz lesen</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.showAboutDialog')+'>Über '+escapeHtml(PROJECT_NAME)+'</button>';
   html += '</div>';
   html += '<div class="small muted" style="margin-top:10px;">Lizenzversion '+TERMS_VERSION+' ('+escapeHtml(PROJECT_LICENSE_SPDX)+') · bestätigt: '+(termsAccepted()?'Ja':'Nein')+'</div>';
   html += '</div>';
@@ -9362,20 +9467,20 @@ function managementDecisionOverviewHtml(){
 
   let html = '<div class="card"><div class="card-title" style="margin-bottom:12px;">Managementstatus'+helpBtn('managementstatus')+'</div>';
   html += '<div class="grid grid-3">';
-  html += kpiTile(ampelBadge(status.ampel.level), 'Workbook-Ampel', "App.closeOverlay();go('dashboard');");
-  html += kpiTile(status.completeness+' %', 'Datenvollständigkeit', "App.closeOverlay();go('dashboard');");
-  html += kpiTile(status.criticalProcessCount, 'Kritische Prozesse', "App.showKpiList('criticalProcesses')");
+  html += kpiTile(ampelBadge(status.ampel.level), 'Workbook-Ampel', actSeq('click',[['App.closeOverlay'],['go','dashboard']]));
+  html += kpiTile(status.completeness+' %', 'Datenvollständigkeit', actSeq('click',[['App.closeOverlay'],['go','dashboard']]));
+  html += kpiTile(status.criticalProcessCount, 'Kritische Prozesse', act('click','App.showKpiList','criticalProcesses'));
   html += '</div><div class="grid grid-3" style="margin-top:10px;">';
-  html += kpiTile(status.timeConflictCount, 'Zeitwertkonflikte', "App.showKpiList('timeConflicts')");
-  html += kpiTile(status.openCriticalMassnahmen, 'Offene kritische Maßnahmen', "App.closeOverlay();go('massnahmen');App.setMassnahmenFilter('prioritaet','hoch');");
-  html += kpiTile(status.overdueMassnahmen, 'Überfällige Maßnahmen', "App.closeOverlay();go('massnahmen');App.setMassnahmenFilter('ueberfaellig',true);");
+  html += kpiTile(status.timeConflictCount, 'Zeitwertkonflikte', act('click','App.showKpiList','timeConflicts'));
+  html += kpiTile(status.openCriticalMassnahmen, 'Offene kritische Maßnahmen', actSeq('click',[['App.closeOverlay'],['go','massnahmen'],['App.setMassnahmenFilter','prioritaet','hoch']]));
+  html += kpiTile(status.overdueMassnahmen, 'Überfällige Maßnahmen', actSeq('click',[['App.closeOverlay'],['go','massnahmen'],['App.setMassnahmenFilter','ueberfaellig',true]]));
   html += '</div></div>';
 
   html += '<div class="card"><div class="card-title" style="margin-bottom:10px;">Top-Risiken</div>';
   html += risks.length===0 ? '<div class="small muted">Keine bestätigten Risiken auf Basis der aktuellen Daten.</div>' :
     '<table class="dtable"><thead><tr><th>Prozess</th><th>Ursache</th><th>Ressource</th><th>MTA</th><th>Notbetrieb</th><th>Maßnahme</th><th>Entscheidung</th></tr></thead><tbody>'+
     risks.map(r=>'<tr'+(r.entscheidungErforderlich?' style="background:var(--bad-bg);"':'')+'>'+
-      '<td><a href="#" onclick="App.closeOverlay();go(\'process\',\''+safeJsString(r.process.id)+'\',\'steckbrief\');return false;">'+escapeHtml(r.process.steckbrief.name||'–')+'</a></td>'+
+      '<td><a href="#" '+actSeq('click',[['App.closeOverlay'],['go','process',actStr(r.process.id),'steckbrief']])+'>'+escapeHtml(r.process.steckbrief.name||'–')+'</a></td>'+
       '<td>'+escapeHtml(r.ursache)+'</td><td>'+escapeHtml(r.ressource)+'</td><td>'+escapeHtml(r.mta)+'</td>'+
       '<td>'+(r.notbetriebVorhanden?'✓':'✗')+'</td><td>'+(r.massnahmeVorhanden?'✓':'✗')+'</td><td>'+(r.entscheidungErforderlich?'<b>Ja</b>':'Nein')+'</td></tr>').join('')+
     '</tbody></table>';
@@ -9398,11 +9503,11 @@ function managementDecisionOverviewHtml(){
 
   return html;
 }
-/** P15: rendert eine klickbare KPI-Kachel der Managementübersicht. @param {string|number} value @param {string} label @param {string} onclickJs @returns {string} HTML */
+/** P15: rendert eine klickbare KPI-Kachel der Managementübersicht. @param {string|number} value @param {string} label @param {string} onclickJs Aktionsattribut aus act() (v2.5.0, kein JS-Code). @returns {string} HTML */
 function kpiTile(value, label, onclickJs){
   // v2.2.0 (Barrierefreiheit): <button> statt <div onclick> — die Kacheln waren
   // per Tastatur nicht erreichbar. Sichtbar unverändert.
-  return '<button type="button" class="rowcard" style="cursor:pointer;text-align:center;padding:14px;width:100%;background:var(--surface);font-family:inherit;" onclick="'+onclickJs+'"><div style="font-size:20px;font-weight:700;">'+value+'</div><div class="small muted">'+escapeHtml(label)+'</div></button>';
+  return '<button type="button" class="rowcard" style="cursor:pointer;text-align:center;padding:14px;width:100%;background:var(--surface);font-family:inherit;"'+onclickJs+'><div style="font-size:20px;font-weight:700;">'+value+'</div><div class="small muted">'+escapeHtml(label)+'</div></button>';
 }
 
 /* ---------------------------------------------------------------------
@@ -9458,7 +9563,7 @@ function renderGfOverlay(){
   const offeneEntscheidungen = STATE.processes.filter(p=>!p.notbetrieb.entscheidung.trim());
 
   let html = '<div class="gf-header"><div><div class="kicker">GF-Ansicht</div><h1 style="font-size:22px;">'+escapeHtml(STATE.meta.kundenname)+' · Business Continuity</h1></div>'+
-    '<button class="btn" onclick="App.closeOverlay()">Schließen ✕</button></div>';
+    '<button class="btn" '+act('click','App.closeOverlay')+'>Schließen ✕</button></div>';
   html += '<div style="max-width:980px;margin:0 auto;padding:26px 32px 60px;">';
 
   html += managementDecisionOverviewHtml();
@@ -9524,6 +9629,29 @@ function workshopQuestions(process){
 /** v2.3.0: Transiente Moderatoren-Notiz — wird beim Schließen des Tabs gelöscht, NIE in STATE, localStorage, Export oder PDF. */
 App._moderatorNotiz = '';
 App._workshopSteps = {}; // v2.3.1: merkt den letzten Step pro Prozess beim Prozesswechsel
+/** v2.5.0 (AP1): Prozesswechsel im Workshop (vorher Inline-Anweisungsfolge). @param {string} processId @returns {void} */
+App.workshopSelectProcess = function(processId){
+  App._workshopSteps[App.workshopProcessId] = App.workshopStep;
+  App.workshopProcessId = processId;
+  App.workshopStep = App._workshopSteps[processId] || 0;
+  renderWorkshopOverlay();
+};
+/** v2.5.0 (AP1): übernimmt die Moderatornotiz aus dem Dialog und schließt ihn (vorher Inline-Zuweisung). @returns {void} */
+App.closeModeratorNotiz = function(){
+  const el = document.getElementById('mod-notiz');
+  if(el) App._moderatorNotiz = el.value;
+  closeModal();
+};
+/** v2.5.0 (AP1): öffnet die Timeline gefiltert auf einen Prozess (vorher Inline-Zuweisung). @param {string} processId @returns {void} */
+App.openTimelineForProcess = function(processId){
+  App.timelineFilter.prozessId = processId;
+  go('timeline');
+};
+/** v2.5.0 (AP1): erzeugt ein PDF mit vorgegebenem Umfang (vorher Inline-Zuweisung). @param {string} option @returns {void} */
+App.generatePdfWithOption = function(option){
+  App.pdfOption = option;
+  App.generatePdf();
+};
 
 /** v2.3.0: Berechnet den Workshop-Fortschritt je Prozess (wie viele Fragen haben Daten). @param {object} process @returns {number} 0..1 */
 function workshopProcessProgress(process){
@@ -9558,7 +9686,7 @@ function renderWorkshopOverlay(){
   // --- Header mit Cockpit ---
   let html = '<div class="gf-header" style="flex-wrap:wrap;gap:8px;">';
   html += '<div style="display:flex;align-items:center;gap:10px;">';
-  html += '<select aria-label="Prozess für den Workshop wählen" onchange="App._workshopSteps[App.workshopProcessId]=App.workshopStep;App.workshopProcessId=this.value;App.workshopStep=App._workshopSteps[this.value]||0;renderWorkshopOverlay()" style="max-width:260px;">';
+  html += '<select aria-label="Prozess für den Workshop wählen" '+act('change','App.workshopSelectProcess',ARG_VALUE)+' style="max-width:260px;">';
   STATE.processes.forEach((p,i)=>{
     const prog = workshopProcessProgress(p);
     const marker = prog>=0.8 ? '● ' : prog>0 ? '○ ' : '  ';
@@ -9569,9 +9697,9 @@ function renderWorkshopOverlay(){
   html += '</div>';
   html += '<div style="display:flex;align-items:center;gap:8px;">';
   html += helpBtn('workshop');
-  html += '<button class="btn btn-sm" onclick="App.openWorkshopParkplatz()" title="Offenen Punkt auf den Parkplatz setzen">+ Parkplatz'+(openParkplatz>0?' ('+openParkplatz+')':'')+'</button>';
-  html += '<button class="btn btn-sm" onclick="App.openModeratorNotiz()" title="Persönliche Sitzungsnotiz – wird beim Schließen gelöscht">✎ Notiz</button>';
-  html += '<button class="btn" onclick="App.closeOverlay()">Schließen ✕</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.openWorkshopParkplatz')+' title="Offenen Punkt auf den Parkplatz setzen">+ Parkplatz'+(openParkplatz>0?' ('+openParkplatz+')':'')+'</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.openModeratorNotiz')+' title="Persönliche Sitzungsnotiz – wird beim Schließen gelöscht">✎ Notiz</button>';
+  html += '<button class="btn" '+act('click','App.closeOverlay')+'>Schließen ✕</button>';
   html += '</div>';
   html += '</div>';
 
@@ -9583,7 +9711,7 @@ function renderWorkshopOverlay(){
     const filled = blockQs.filter(bq=>String(getPath(STATE, bq.path)||'').trim()!=='').length;
     const done = filled===blockQs.length && blockQs.length>0;
     html += '<button class="btn btn-sm'+(isActive?' btn-primary':'')+'" style="white-space:nowrap;font-size:12px;'+(done&&!isActive?'background:var(--ok-bg);color:var(--ok);border-color:var(--ok);':'')+'" '+
-      'onclick="App.workshopGoBlock(\''+safeJsString(bName)+'\')">'+
+      ''+act('click','App.workshopGoBlock',actStr(bName))+'>'+
       (done?'✓ ':'')+escapeHtml(bName)+'</button>';
   });
   html += '</div>';
@@ -9598,16 +9726,16 @@ function renderWorkshopOverlay(){
   html += '<div class="workshop-q" id="workshop-question">'+escapeHtml(q.label)+'</div>';
   html += '<textarea class="workshop-answer" id="workshop-input" aria-labelledby="workshop-question" placeholder="Gemeinsame Antwort erfassen…">'+escapeHtml(currentValue)+'</textarea>';
   html += '<div class="workshop-nav">';
-  html += '<button class="btn" '+(App.workshopStep===0?'disabled':'')+' onclick="App.workshopPrev()">← Zurück</button>';
+  html += '<button class="btn" '+(App.workshopStep===0?'disabled':'')+' '+act('click','App.workshopPrev')+'>← Zurück</button>';
   if(App.workshopStep===questions.length-1){
     // Letzter Schritt: "Nächster Prozess" oder "Abschluss-Check"
     if(procIdx < totalProcs-1){
-      html += '<button class="btn btn-primary" onclick="App.workshopNextProcess()">Nächster Prozess →</button>';
+      html += '<button class="btn btn-primary" '+act('click','App.workshopNextProcess')+'>Nächster Prozess →</button>';
     } else {
-      html += '<button class="btn btn-primary" onclick="App.workshopFinish()">Abschluss-Check →</button>';
+      html += '<button class="btn btn-primary" '+act('click','App.workshopFinish')+'>Abschluss-Check →</button>';
     }
   } else {
-    html += '<button class="btn btn-primary" onclick="App.workshopNext()">Weiter →</button>';
+    html += '<button class="btn btn-primary" '+act('click','App.workshopNext')+'>Weiter →</button>';
   }
   html += '</div>';
   html += '<div class="small muted" style="text-align:center;margin-top:16px;opacity:.5;">Tab ↹ zum Textfeld · Strg+K Schnellzugriff</div>';
@@ -9676,8 +9804,8 @@ App.openModeratorNotiz = function(){
     '<p class="small muted" style="margin-bottom:8px;">Nur für diese Sitzung — wird nicht gespeichert oder exportiert.</p>'+
     '<textarea id="mod-notiz" rows="8" style="width:100%;font-size:14px;" placeholder="Notiz für diese Sitzung…">'+escapeHtml(App._moderatorNotiz)+'</textarea>'+
     '<div class="modal-actions">'+
-    '<button class="btn" onclick="App.moderatorNotizToParkplatz()" title="Notiz als Parkplatz-Eintrag sichern">Zum Parkplatz hinzufügen</button>'+
-    '<button class="btn btn-primary" onclick="App._moderatorNotiz=document.getElementById(\'mod-notiz\').value;closeModal();">Schließen</button></div>'
+    '<button class="btn" '+act('click','App.moderatorNotizToParkplatz')+' title="Notiz als Parkplatz-Eintrag sichern">Zum Parkplatz hinzufügen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.closeModeratorNotiz')+'>Schließen</button></div>'
   );
 };
 /** v2.3.1: Überträgt den Inhalt der Moderatoren-Notiz als Parkplatz-Eintrag. @returns {void} */
@@ -9708,7 +9836,7 @@ function renderWorkshopAbschluss(){
 
   let html = '<div class="gf-header"><div><div class="kicker">Workshop-Abschluss</div>'+
     '<h1 style="font-size:22px;">'+escapeHtml(STATE.meta.kundenname||'Workbook')+' · Ergebnisübersicht</h1></div>'+
-    '<button class="btn" onclick="App.closeOverlay()">Schließen ✕</button></div>';
+    '<button class="btn" '+act('click','App.closeOverlay')+'>Schließen ✕</button></div>';
   html += '<div style="max-width:980px;margin:0 auto;padding:26px 32px 60px;">';
 
   // Prozessfortschritt
@@ -9753,16 +9881,16 @@ function renderWorkshopAbschluss(){
   html += statTile(konsistenz, 'Konsistenzbefunde', konsistenz>0?'bad':'ok');
   html += '</div>';
   if(warnungen+konsistenz>0){
-    html += '<div class="small muted">Details finden Sie in der <a href="#" onclick="App.closeOverlay();go(\'quality\');return false;">Qualitätsprüfung</a>.</div>';
+    html += '<div class="small muted">Details finden Sie in der <a href="#" '+actSeq('click',[['App.closeOverlay'],['go','quality']])+'>Qualitätsprüfung</a>.</div>';
   }
 
   // Aktionen
   html += '<div class="hr" style="margin:24px 0;"></div>';
   html += '<div class="flexrow" style="gap:10px;">';
-  html += '<button class="btn btn-primary" onclick="App.closeOverlay();App.openSaveVersion();">Version speichern</button>';
-  html += '<button class="btn" onclick="App.closeOverlay();go(\'parkplatz\');">Parkplatz öffnen</button>';
-  html += '<button class="btn" onclick="App.closeOverlay();App.openPdfModal();">PDF erzeugen</button>';
-  html += '<button class="btn btn-ghost" onclick="App.closeOverlay();">Schließen</button>';
+  html += '<button class="btn btn-primary" '+actSeq('click',[['App.closeOverlay'],['App.openSaveVersion']])+'>Version speichern</button>';
+  html += '<button class="btn" '+actSeq('click',[['App.closeOverlay'],['go','parkplatz']])+'>Parkplatz öffnen</button>';
+  html += '<button class="btn" '+actSeq('click',[['App.closeOverlay'],['App.openPdfModal']])+'>PDF erzeugen</button>';
+  html += '<button class="btn btn-ghost" '+act('click','App.closeOverlay')+'>Schließen</button>';
   html += '</div>';
 
   html += '</div>';
@@ -9785,7 +9913,7 @@ App.openPrioView = function(){
 
   let html = '<div class="gf-header"><div><div class="kicker">Priorisierung</div><h1 style="font-size:22px;">'+
     escapeHtml(STATE.meta.kundenname||'Workbook')+' · Prozessprioritäten</h1></div>'+
-    '<button class="btn" onclick="App.closeOverlay()">Schließen ✕</button></div>';
+    '<button class="btn" '+act('click','App.closeOverlay')+'>Schließen ✕</button></div>';
   html += '<div style="max-width:1100px;margin:0 auto;padding:26px 32px 60px;">';
 
   // Statistik-Zeile
@@ -9811,7 +9939,7 @@ App.openPrioView = function(){
       html += '<td>'+kritikalitaetBadge(p.steckbrief.kritikalitaet)+'</td>';
       html += '<td style="font-weight:700;">'+score.avg.toFixed(1)+'</td>';
       html += '<td><div class="rail" style="height:10px;"><span style="width:'+Math.round(prog*100)+'%;background:'+(prog>=.8?'var(--ok)':prog>=.4?'var(--warn)':'var(--bad)')+'"></span></div> '+Math.round(prog*100)+'%</td>';
-      html += '<td><button class="btn btn-sm" onclick="App.closeOverlay();go(\'process\',\''+safeJsString(p.id)+'\',\'steckbrief\')" style="font-size:13px;">Öffnen</button></td>';
+      html += '<td><button class="btn btn-sm" '+actSeq('click',[['App.closeOverlay'],['go','process',actStr(p.id),'steckbrief']])+' style="font-size:13px;">Öffnen</button></td>';
       html += '</tr>';
     });
     html += '</tbody></table>';
@@ -9836,8 +9964,8 @@ App.openPdfModal = function(){
       STATE.processes.map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.steckbrief.name||'Unbenannt')+'</option>').join('')+
     '</select></div>'+
     '<p class="small muted">Es öffnet sich der Druckdialog — wählen Sie dort „Als PDF speichern".</p>'+
-    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Abbrechen</button>'+
-    '<button class="btn btn-primary" onclick="App.generatePdf()">PDF erzeugen</button></div>'
+    '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button>'+
+    '<button class="btn btn-primary" '+act('click','App.generatePdf')+'>PDF erzeugen</button></div>'
   );
   document.getElementById('pdf-scope').addEventListener('change', function(e){
     document.getElementById('pdf-process-field').style.display = e.target.value==='einzelprozess' ? 'block' : 'none';
@@ -9909,7 +10037,7 @@ function pdfTocPage(sections){
 /** Rendert das PDF-Deckblatt (Logo, Kundenname, Version, Bearbeitungsstand, Vertraulichkeit, Datum). @returns {string} HTML */
 function pdfCover(){
   const m = STATE.meta;
-  let logo = m.logoData ? '<img src="'+escapeHtml(safeUrl(m.logoData))+'">' : (m.logoUrl ? '<img src="'+escapeHtml(safeUrl(m.logoUrl))+'">' : '');
+  let logo = m.logoData ? '<img src="'+escapeHtml(safeUrl(m.logoData))+'">' : (isLoadableLogoUrl(m.logoUrl) ? '<img src="'+escapeHtml(safeUrl(m.logoUrl))+'" referrerpolicy="no-referrer">' : '');
   return '<div class="pp-page pp-cover">'+logo+
     '<h1>Business Continuity Workbook</h1>'+
     '<div style="font-size:16px;">'+escapeHtml(m.kundenname)+'</div>'+
@@ -10302,8 +10430,8 @@ function renderTermsGate(){
       '<div class="terms-gate-notice">'+escapeHtml(TERMS_SHORT_NOTICE)+'</div>'+
       '<p class="small muted">Mit Klick auf „Verstanden – Software nutzen" bestätigen Sie, die Lizenzbedingungen (Apache License 2.0, Version '+TERMS_VERSION+') gelesen zu haben und zu akzeptieren.</p>'+
       '<div class="modal-actions" style="justify-content:space-between;">'+
-        '<button class="btn" onclick="App.showFullTerms(true)">Vollständige Lizenz lesen</button>'+
-        '<button class="btn btn-primary" onclick="App.acceptTerms()">Verstanden – Software nutzen</button>'+
+        '<button class="btn" '+act('click','App.showFullTerms',true)+'>Vollständige Lizenz lesen</button>'+
+        '<button class="btn btn-primary" '+act('click','App.acceptTerms')+'>Verstanden – Software nutzen</button>'+
       '</div>'+
     '</div>';
   document.body.appendChild(el);
@@ -10454,29 +10582,37 @@ function runSelfTests(){
       assertTrue(!escaped.includes('<img') && !escaped.includes('<script'), 'Payload nicht neutralisiert: '+p, escaped);
     });
   });
-  /* v2.4.2 (SEC-XSS-01): Zeichenreferenzen dürfen nach dem HTML-Parsen nicht
-     aus dem JS-String eines Inline-Handlers ausbrechen. Test baut echte
-     Attribute über den HTML-Parser (template-Element, inert — kein Skript
-     wird ausgeführt) und prüft das dekodierte Ergebnis rein syntaktisch. */
-  test('safeJsString: Zeichenreferenzen (&#39; &apos; &#x27; &quot;) brechen nicht aus Inline-Handlern aus', true, ()=>{
+  /* v2.5.0 (AP1, Regression SEC-XSS-01): Bedienelemente tragen nur noch
+     JSON-Daten. Test baut echte Attribute über den HTML-Parser
+     (template-Element, inert) und prüft: kein zusätzliches Attribut, keine
+     on*-Attribute, und der Wert kommt nach HTML-Dekodierung + JSON.parse
+     exakt unverändert an (auch Zeichenreferenzen bleiben reine Daten). */
+  test('act(): Nutzdaten bleiben Daten — keine Inline-Handler, kein Attribut-Ausbruch (SEC-XSS-01/AP1)', true, ()=>{
     const payloads = ["X&#39;);window.__selftestXss=1;//", "X&apos;);window.__selftestXss=1;//", "X&#x27;);window.__selftestXss=1;//",
-                      "X&#92;&#39;);window.__selftestXss=1;//", "X');window.__selftestXss=1;//", 'X&quot;" onmouseover="window.__selftestXss=1',
-                      'Zeile1\nZeile2\u2028Ende \\ Backslash'];
+                      "X&#92;&#39;);window.__selftestXss=1;//", "X');window.__selftestXss=1;//", 'X&quot;" data-x="1',
+                      'X" '+'on'+'mouseover="window.__selftestXss=1', '</button><img src=x>', 'Zeile1\nZeile2 Ende \\ Backslash'];
     payloads.forEach(p=>{
       const tpl = document.createElement('template');
-      tpl.innerHTML = '<button onclick="f(\''+safeJsString(p)+'\')"></button>';
+      tpl.innerHTML = '<button'+act('click','go','process',actStr(p))+'></button>';
       const btn = tpl.content.firstChild;
+      assertEqual(tpl.content.childNodes.length, 1, 'Markup-Ausbruch bei Payload: '+p);
       assertEqual(btn.attributes.length, 1, 'Attribut-Ausbruch bei Payload: '+p);
-      const code = btn.getAttribute('onclick');
-      // Ohne eval/new Function (CSP-verträglich): Der vom HTML-Parser
-      // dekodierte Handler muss exakt EIN einfach gequotetes JS-String-Literal
-      // sein — jedes unescapte ' würde das Literal vorzeitig beenden.
-      const m = /^f\('((?:[^'\\\n\r\u2028\u2029]|\\.)*)'\)$/.exec(code);
-      assertTrue(!!m, 'Ausbruch aus dem JS-String-Literal bei Payload: '+p, code);
-      const decoded = m[1].replace(/\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|n|.)/g, (all, e)=>
-        e==='n' ? '\n' : (e.length>1 ? String.fromCharCode(parseInt(e.slice(1),16)) : e));
-      assertEqual(decoded, p, 'Wert kommt nach HTML- und JS-Parsen nicht unverändert an');
+      assertTrue(!Array.prototype.some.call(btn.attributes, a=>/^on/i.test(a.name)), 'on*-Attribut entstanden bei Payload: '+p);
+      assertEqual(JSON.parse(btn.getAttribute('data-on-click')), [['go','process',p]], 'Wert kommt nicht unverändert an');
     });
+    assertTrue(window.__selftestXss===undefined, 'Code aus einem Payload wurde ausgeführt');
+  });
+  test('act(): nur freigegebene Aktionen, unbekannte Ereignisse werden abgewiesen (AP1)', true, ()=>{
+    let threw = false;
+    try{ act('click','eval','1'); }catch(e){ threw = true; }
+    assertTrue(threw, 'nicht freigegebene Funktion "eval" darf nicht als Aktion erzeugt werden');
+    threw = false;
+    try{ act('mouseover','go','dashboard'); }catch(e){ threw = true; }
+    assertTrue(threw, 'nicht unterstütztes Ereignis darf nicht erzeugt werden');
+    assertEqual(resolveAction('App.__proto__'), null, 'Prototyp-Eigenschaften sind keine Aktionen');
+    assertEqual(resolveAction('App.constructor'), null, 'geerbte Eigenschaften sind keine Aktionen');
+    assertEqual(resolveAction('window.alert'), null, 'beliebige globale Funktionen sind keine Aktionen');
+    assertTrue(!!resolveAction('App.deleteProcess') && !!resolveAction('go'), 'freigegebene Aktionen müssen auflösbar sein');
   });
   test('CSV-Export: Formel-Präfixe (= + - @ Tab CR) werden neutralisiert (SEC-CSV-01)', true, ()=>{
     ['=HYPERLINK("https://example.com","x")', '+1+1', '-2+3', '@SUM(A1)', '\t=1', '\r=1'].forEach(v=>{
@@ -10797,13 +10933,13 @@ function runSelfTests(){
   });
   test('Import: meta.accent akzeptiert nur Farbwerte (Attribut-Injection)', true, ()=>{
     const r = validateImportData({schemaVersion:CURRENT_SCHEMA_VERSION,
-      meta:{accent:'#000" onfocus="alert(1)" autofocus x="'},
+      meta:{accent:'#000" '+'on'+'focus="alert(1)" autofocus x="'},
       processes:[{id:'sp2', steckbrief:{name:'A'}}], resources:[], massnahmen:[], versions:[]});
     assertEqual(r.normalizedData.meta.accent, defaultMeta().accent, 'ungültige Akzentfarbe muss zurückgesetzt werden');
     assertTrue(isSafeAccentColor(r.normalizedData.meta.accent), 'Ergebnis muss ein gültiger Farbwert sein');
   });
   test('Import: unzulässige Prozess-ID wird ersetzt UND alle Verweise werden mitgezogen', true, ()=>{
-    const evil = 'p1" autofocus onfocus="alert(1)" x="';
+    const evil = 'p1" autofocus '+'on'+'focus="alert(1)" x="';
     const r = validateImportData({schemaVersion:CURRENT_SCHEMA_VERSION,
       processes:[{id:evil, steckbrief:{name:'Evil'}}],
       resources:[{id:'sr1', name:'R', prozesse:[evil]}],
@@ -10925,10 +11061,10 @@ function runSelfTests(){
   });
   test('Barrierefreiheit: Auswahlkarten und Navigationseinträge sind Bedienelemente', true, ()=>{
     const probe = document.createElement('div');
-    probe.innerHTML = choiceCard('Titel', 'Beschreibung', 'void 0') + withSyntheticState(defaultState(), ()=>navItem('dashboard','⌂','Dashboard'));
+    probe.innerHTML = choiceCard('Titel', 'Beschreibung', act('click','render')) + withSyntheticState(defaultState(), ()=>navItem('dashboard','⌂','Dashboard'));
     assertEqual(Array.prototype.map.call(probe.children, e=>e.tagName), ['BUTTON','BUTTON'],
       'anklickbare Flächen müssen <button> sein — als <div> sind sie per Tastatur nicht erreichbar');
-    assertTrue(probe.querySelectorAll('[onclick]').length===2, 'Klickverhalten darf dabei nicht verloren gehen');
+    assertTrue(probe.querySelectorAll('[data-on-click]').length===2, 'Klickverhalten darf dabei nicht verloren gehen');
   });
 
   /* ---- 19) v2.3.0 — Schema-Migration v11→v12 und Parkplatz ---- */
@@ -10993,7 +11129,7 @@ function runSelfTests(){
     STATE.parkplatz = origPark;
   });
   test('statTile: klickbare Variante erzeugt button-Element', false, ()=>{
-    const html = statTile(5, 'Test', 'ok', "go('dashboard')");
+    const html = statTile(5, 'Test', 'ok', act('click','go','dashboard'));
     assertTrue(html.includes('<button'), 'Klickbare Tile muss ein button sein');
     assertTrue(html.includes('stat-tile-link'), 'Klickbare Tile muss stat-tile-link Klasse haben');
   });
@@ -11514,11 +11650,13 @@ function runSelfTests(){
     });
 
     test('governanceDrilldownHtml: erzeugt für jeden Objekttyp einen sinnvollen Deep Link', false, ()=>{
-      assertTrue(governanceDrilldownHtml({type:'review'}).includes("go('reviews')"), 'Review-Deep-Link fehlerhaft');
-      assertTrue(governanceDrilldownHtml({type:'process', id:'p1'}).includes("go('process','p1','steckbrief')"), 'Prozess-Deep-Link fehlerhaft');
-      assertTrue(governanceDrilldownHtml({type:'massnahme'}).includes("go('massnahmen')"), 'Maßnahmen-Deep-Link fehlerhaft');
-      assertTrue(governanceDrilldownHtml({type:'quality', prozessId:'p1', tab:'bia'}).includes("go('process','p1','bia')"), 'Qualitätsbefund-Deep-Link mit Prozessbezug fehlerhaft');
-      assertTrue(governanceDrilldownHtml({type:'quality', prozessId:null}).includes("go('quality')"), 'Qualitätsbefund-Deep-Link ohne Prozessbezug fehlerhaft');
+      // v2.5.0 (AP1): Deep Links sind JSON-Datenattribute statt Inline-Code.
+      const calls = html=>{ const t = document.createElement('template'); t.innerHTML = html; const b = t.content.querySelector('[data-on-click]'); return b ? JSON.parse(b.getAttribute('data-on-click')) : null; };
+      assertEqual(calls(governanceDrilldownHtml({type:'review'})), [['go','reviews']], 'Review-Deep-Link fehlerhaft');
+      assertEqual(calls(governanceDrilldownHtml({type:'process', id:'p1'})), [['go','process','p1','steckbrief']], 'Prozess-Deep-Link fehlerhaft');
+      assertEqual(calls(governanceDrilldownHtml({type:'massnahme'})), [['go','massnahmen']], 'Maßnahmen-Deep-Link fehlerhaft');
+      assertEqual(calls(governanceDrilldownHtml({type:'quality', prozessId:'p1', tab:'bia'})), [['go','process','p1','bia']], 'Qualitätsbefund-Deep-Link mit Prozessbezug fehlerhaft');
+      assertEqual(calls(governanceDrilldownHtml({type:'quality', prozessId:null})), [['go','quality']], 'Qualitätsbefund-Deep-Link ohne Prozessbezug fehlerhaft');
     });
 
     test('massnahmeHatHoheRelevanz: hohe Priorität ODER kritischer Prozess, sonst nicht', false, ()=>{
@@ -11706,6 +11844,7 @@ function openCommandPalette(){
 }
 
 document.addEventListener('DOMContentLoaded', function(){
+  bindActionDelegation(); // v2.5.0 (AP1): zentrale Ereignisbehandlung, genau einmal
   // v1.6.0 (P18): versteckter Entwicklermodus — Strg+Alt+T öffnet die
   // integrierte Selbstprüfung. Bewusst nicht in der normalen Oberfläche
   // verlinkt (kein Button, kein Menüpunkt).

@@ -3,3 +3,8 @@
 *.bat -text
 # Shell-Skripte immer mit LF, sonst laufen sie unter macOS/Linux nicht.
 *.sh text eol=lf
+# v2.5.0: Die Anwendung schuetzt ihr Skript ueber einen SHA-256-Hash in der
+# Content-Security-Policy. Jede Umwandlung der Zeilenenden (z. B. CRLF unter
+# Windows mit core.autocrlf) wuerde den Hash brechen und den Start verhindern.
+bcm-starter-kit.html text eol=lf
+SHA256SUMS text eol=lf
