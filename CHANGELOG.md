@@ -5,6 +5,50 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.4.2] — Security-Audit-Fixes
+
+> Ergebnis des Sicherheits- und Datenschutz-Audits vom Dezember 2026
+> (Unterlagen im Ordner `audit/`). Keine Datenmodelländerung (Schema 15
+> unverändert), bestehende Workbooks bleiben ohne Migration lesbar.
+
+### Security
+- **Stored XSS über geteilte Workbook-Dateien behoben (SEC-XSS-01, P1):**
+  `safeJsString()` ließ `&` unverändert. Ein Ressourcen- oder Prozessname
+  wie `X&#39;);…;//` wurde vom HTML-Parser zu einem echten Apostroph
+  dekodiert und brach in der Qualitätsprüfung beim Klick auf
+  „+ Maßnahme“ aus dem JavaScript-String aus. Alle HTML- und JS-relevanten
+  Zeichen werden jetzt als `\xNN` kodiert; Werte kommen unverändert an.
+- **Content-Security-Policy ergänzt (SEC-CSP-01):** blockiert u. a.
+  `fetch`/XHR/WebSocket (`connect-src 'none'`), fremde Skripte, Frames,
+  Plugins, `<base>` und Formularziele.
+- **CSV-/Formel-Injection im Maßnahmen-Export behoben (SEC-CSV-01):** Zellen,
+  die mit `=`, `+`, `-`, `@`, Tab oder CR beginnen, erhalten ein
+  vorangestelltes Apostroph.
+
+### Privacy
+- **„Für Weitergabe bereinigen“ löscht jetzt wirklich vollständig (PRIV-01):**
+  Bisher wurde unmittelbar vor dem Löschen eine automatische Sicherung
+  angelegt und Sicherungs-/Recovery-Slots blieben erhalten — der komplette
+  Datenstand war danach über „Wiederherstellung und Sicherungen“ wieder
+  abrufbar. Die Sicherung vor dem Bereinigen erfolgt über den Weg
+  „Erst als JSON sichern, dann bereinigen“.
+- **Keine externe Logo-URL aus Importdateien (PRIV-02):** Eine fremde Datei
+  konnte beim Öffnen einen Abruf bei einem beliebigen Server auslösen
+  (Tracking-Pixel). Die URL wird beim Import und bei der Wiederherstellung
+  einer Version verworfen und gemeldet — außer sie entspricht der in diesem
+  Browser bereits eingetragenen eigenen Logo-URL. Ein hochgeladenes Logo
+  bleibt erhalten.
+- **Bereinigung wirkt auch auf andere offene Tabs:** Ein zweiter Tab mit
+  demselben Workbook lädt nach „Für Weitergabe bereinigen“ neu, statt die
+  gelöschten Daten per Autosave zurückzuschreiben. Beim Weg „Erst als JSON
+  sichern, dann bereinigen“ fordert die Bestätigung ausdrücklich zur
+  Kontrolle des Downloads auf.
+
+### Tests
+- Drei neue kritische Selbsttests (Strg+Alt+T: SEC-XSS-01, SEC-CSV-01,
+  PRIV-02), insgesamt 135; PRIV-01 und CSP über den Browser-Regressionstest.
+- Neuer Browser-Regressionstest `test/regression-security.mjs`.
+
 ## [2.4.1] — Chrome Startup Hotfix
 
 > Release-Blocker-Fix: die veröffentlichte 2.4.0-Datei blieb in Google Chrome

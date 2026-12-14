@@ -58,9 +58,25 @@ not protect against:
   inline event handlers, entity IDs rendered into attributes, and list fields
   that arrive as something other than a list — the last of which could
   previously make the interface abort while rendering.
+- **Inline handler encoding.** Since 2.4.2 `safeJsString()` encodes every
+  character that is significant to HTML or JavaScript as a `\xNN` escape, so
+  character references such as `&#39;` can no longer turn into a quote after
+  HTML parsing and break out of an inline event handler.
+- **Content-Security-Policy.** Since 2.4.2 the page ships a CSP that forbids
+  script-initiated network access (`connect-src 'none'`), external scripts,
+  frames, plugins, `<base>` and form targets. Because the application is a
+  single file with inline code and handlers, `'unsafe-inline'` is still
+  required; the CSP is a second line of defence, not a replacement for
+  escaping.
 - **URL scheme restriction.** Logo URLs and similar user-supplied links are
   restricted to safe schemes (`https:`, `http:`, `data:image/*`); dangerous
-  schemes such as `javascript:` are rejected.
+  schemes such as `javascript:` are rejected. Since 2.4.2 external logo URLs
+  from imported files or restored version snapshots are dropped (with a
+  notice) unless they match the URL already configured in this browser, so
+  that a foreign file cannot make the browser contact a third-party server.
+- **Spreadsheet export.** Since 2.4.2 the CSV export prefixes cells starting
+  with `=`, `+`, `-`, `@`, tab or carriage return with an apostrophe to
+  prevent formula injection when the file is opened in a spreadsheet.
 - **Local-only cryptography.** The optional encrypted export feature uses
   AES-GCM with a PBKDF2-derived key (SHA-256, 600,000 iterations, a fresh
   random salt and IV for every export) via the browser's native Web Crypto

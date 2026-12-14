@@ -28,6 +28,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- v2.4.2 (Security-Audit SEC-CSP-01): Content-Security-Policy als zweite
+     Verteidigungslinie neben dem Escaping. Die Anwendung braucht keinerlei
+     Netzwerkzugriff per Skript (connect-src 'none'), keine fremden Skripte,
+     Frames, Plugins oder Formular-Ziele. 'unsafe-inline' bleibt nötig, weil
+     App-Code, Styles und die Inline-Handler im Dokument selbst stehen.
+     img-src erlaubt https:/http: nur für das manuell eingetragene Kundenlogo
+     per URL (Einstellungen); Importdateien bringen keine externe Logo-URL
+     mehr mit (siehe normalizeMetaForImport). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: https: http:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BCM Starter Kit — Open Source Edition</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
@@ -418,6 +427,24 @@ button.rowcard:hover{border-color:var(--line-strong);}
 
    CHANGELOG
    ---------
+   Version 2.4.2 — Security-Audit-Fixes (audit/11_FINDINGS_REGISTER.md):
+   - SEC-XSS-01: safeJsString() kodiert & < > " ' ` = jetzt als \xNN. Bisher
+     brachen Zeichenreferenzen (&#39; / &apos;) aus Ressourcen-/Prozessnamen
+     nach dem HTML-Parsen aus dem JS-String der "+ Maßnahme"-Schaltfläche in
+     der Qualitätsprüfung aus (Stored XSS über eine geteilte Workbook-Datei).
+   - SEC-CSP-01: Content-Security-Policy (connect-src/object-src/frame-src/
+     base-uri/form-action 'none') als zweite Verteidigungslinie.
+   - PRIV-01: "Für Weitergabe bereinigen" entfernt jetzt auch automatische
+     Sicherungen und Recovery-Daten (zuvor blieb der vollständige Stand als
+     Auto-Backup im Browser zurück).
+   - PRIV-02: Importierte Dateien bringen keine externe Logo-URL mehr mit
+     (verhinderte Tracking-Abruf beim Öffnen); Hinweis beim Import.
+   - SEC-CSV-01: CSV-Export neutralisiert Formel-Präfixe (= + - @ Tab CR).
+   - Neue Selbsttests für SEC-XSS-01, SEC-CSV-01 und PRIV-02 (135 Tests);
+     PRIV-01 und CSP über test/regression-security.mjs.
+   - Nach unabhängigem Review: Logo-URL auch bei Versionswiederherstellung
+     geprüft; eigene, bereits eingetragene Logo-URL bleibt beim erneuten
+     Öffnen erhalten; andere offene Tabs laden nach der Bereinigung neu.
    Version 2.4.0 — Governance & Lifecycle:
    - AP1 Review Center: neues STATE.reviews[] (Schema 13, additiv). Ein Review
      ist eine konkrete Arbeits-/Historieninstanz (nicht nur eine Vorlage) mit
@@ -817,7 +844,7 @@ button.rowcard:hover{border-color:var(--line-strong);}
 /* ---------------------------------------------------------------------
    1) KONSTANTEN / FACHLICHE REFERENZDATEN
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.4.1';
+const APP_VERSION = '2.4.2';
 
 /* Lizenz — Version/Datum getrennt von APP_VERSION versioniert, damit eine
    künftige inhaltliche Änderung gezielt eine erneute Bestätigung erzwingen
@@ -1772,6 +1799,33 @@ function listAutoBackups(){
 function deleteAutoBackup(slot){
   try{ localStorage.removeItem(AUTOBACKUP_PREFIX+slot); return true; }catch(e){ return false; }
 }
+/** v2.4.2: Signal-Schlüssel, über den "Für Weitergabe bereinigen" andere offene Tabs informiert. @type {string} */
+const PURGE_SIGNAL_KEY = 'bcm_purge_signal';
+/** v2.4.2 (Security-Audit PRIV-01): entfernt ALLE localStorage-Einträge
+ *  dieser Anwendung (Arbeitsstand, Lizenzbestätigung, Auto-Backups,
+ *  Recovery-Snapshots). Nur für "Für Weitergabe bereinigen" gedacht.
+ *  @returns {{ok:boolean, removed:number, error?:string}} */
+function purgeAllLocalWorkbookData(){
+  let removed = 0;
+  try{
+    const keys = [];
+    for(let i=0;i<localStorage.length;i++){
+      const key = localStorage.key(i);
+      if(key===STORAGE_KEY || key===TERMS_ACK_KEY || (key && (key.indexOf(AUTOBACKUP_PREFIX)===0 || key.indexOf('bcm_workbook_recovery_')===0 || key.indexOf('bcm_terms_ack_v')===0))){
+        keys.push(key);
+      }
+    }
+    keys.forEach(k=>{ localStorage.removeItem(k); removed++; });
+    // Review-Befund: ein zweiter offener Tab hielte den Stand im Speicher und
+    // schriebe ihn beim nächsten Autosave/Intervall-Backup zurück. Das kurze
+    // Signal (sofort wieder entfernt) lässt andere Tabs neu laden.
+    localStorage.setItem(PURGE_SIGNAL_KEY, String(Date.now()));
+    localStorage.removeItem(PURGE_SIGNAL_KEY);
+    return { ok:true, removed };
+  }catch(e){
+    return { ok:false, removed, error: String(e && e.message || e) };
+  }
+}
 /* Listet alle P3-Recovery-Snapshots (beschädigte/nicht ladbare Rohdaten) */
 function listRecoverySnapshots(){
   const list = [];
@@ -1860,6 +1914,14 @@ let TAB_CONFLICT = null;
 /** Registriert die Überwachung auf Schreibzugriffe anderer Tabs. @returns {void} */
 function watchForeignTabWrites(){
   window.addEventListener('storage', function(e){
+    // v2.4.2: Ein anderer Tab hat "Für Weitergabe bereinigen" ausgeführt —
+    // dieser Tab verwirft seinen Speicherstand (sonst schriebe er die
+    // gelöschten Daten per Autosave zurück) und lädt neu.
+    if(e.key === PURGE_SIGNAL_KEY && e.newValue){
+      DIRTY = false;
+      location.reload();
+      return;
+    }
     // Nur der Workbook-Schlüssel ist relevant. Sicherungen und
     // Recovery-Snapshots werden absichtlich ignoriert: sie überschreiben
     // den Arbeitsstand nicht und wären reines Rauschen.
@@ -2116,11 +2178,16 @@ async function restoreVersion(nr){
   if(!v) return;
   if(!backupOrConfirmDestructive('restore', 'Version wiederherstellen')) return;
   const data = JSON.parse(v.snapshot);
+  // v2.4.2 (PRIV-02, Review-Befund): Versionssnapshots stammen ggf. aus einer
+  // importierten Fremddatei und werden beim Import nicht inhaltlich geprüft —
+  // eine darin enthaltene externe Logo-URL darf auch hier keinen Abruf auslösen.
+  const logoStripped = stripUntrustedLogoUrl(data && data.meta);
   const versionsBackup = STATE.versions;
   STATE = Object.assign(defaultState(), data, {ui: STATE.ui});
   STATE.versions = versionsBackup;
   await createVersion(STATE.meta.currentBearbeiter, 'Wiederhergestellt aus Version ' + nr, 'restore');
   toast('Version ' + nr + ' wiederhergestellt (als neue Version ' + STATE.meta.version + ' gespeichert).');
+  if(logoStripped) toast('Hinweis: Die Version verwies auf ein externes Logo. Es wurde aus Datenschutzgründen nicht übernommen.');
   render();
 }
 
@@ -2355,6 +2422,18 @@ function isSafeAccentColor(value){
   return typeof value==='string' && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value.trim());
 }
 
+/** v2.4.2: die in diesem Browser bereits bewusst eingetragene Logo-URL (vertrauenswürdig, weil vom Nutzer selbst gesetzt). Robust gegen Aufrufe vor der STATE-Initialisierung. @returns {string} */
+function currentTrustedLogoUrl(){
+  try{ return (STATE && STATE.meta && typeof STATE.meta.logoUrl==='string') ? STATE.meta.logoUrl : ''; }
+  catch(e){ return ''; }
+}
+/** v2.4.2 (PRIV-02, Review-Befund): entfernt aus wiederhergestellten bzw. fremden Snapshot-Metadaten eine externe Logo-URL, die nicht der aktuell eingetragenen entspricht. @param {object} meta Wird direkt verändert. @returns {boolean} true, wenn entfernt wurde. */
+function stripUntrustedLogoUrl(meta){
+  if(!meta || typeof meta!=='object' || !meta.logoUrl) return false;
+  if(meta.logoUrl===currentTrustedLogoUrl()) return false;
+  meta.logoUrl = '';
+  return true;
+}
 /** v2.2.0: validiert ALLE Workbook-Metadaten einer Importdatei.
  *
  *  Sicherheitsentscheidung: bis v2.1.0 wurden aus `meta` nur Logo und
@@ -2369,7 +2448,7 @@ function isSafeAccentColor(value){
  *  @param {string[]} warnings Wird bei Korrekturen ergänzt (Seiteneffekt).
  *  @returns {object} Vollständiges, geprüftes meta-Objekt auf Basis von defaultMeta().
  */
-function normalizeMetaForImport(rawMeta, warnings){
+function normalizeMetaForImport(rawMeta, warnings, trustedLogoUrl){
   const def = defaultMeta();
   const src = coercePlainObject(rawMeta);
   // Unbekannte Zusatzfelder bleiben bewusst erhalten (z. B. Herkunftsfelder
@@ -2425,6 +2504,21 @@ function normalizeMetaForImport(rawMeta, warnings){
   }
   if(meta.logoUrl && safeUrl(meta.logoUrl)===''){
     warnings.push('Die Logo-URL verwendete ein nicht erlaubtes Format (z. B. javascript:) und wurde entfernt.');
+    meta.logoUrl = '';
+  }
+  // v2.4.2 (Security-Audit PRIV-02): Eine externe Logo-URL aus einer fremden
+  // Datei würde beim Öffnen ohne Rückfrage einen Abruf beim genannten Server
+  // auslösen (Tracking-Pixel: verrät Zeitpunkt und IP-Adresse). Importierte
+  // Dateien bringen deshalb keine externe Logo-URL mit; ein hochgeladenes
+  // Logo (logoData) bleibt unverändert erhalten, eine URL kann in den
+  // Einstellungen bewusst neu eingetragen werden.
+  // Ausnahme (Review-Befund zu 2.4.2): Stimmt die URL mit der in DIESEM
+  // Browser bereits bewusst eingetragenen Logo-URL überein (eigene Datei per
+  // "Datei öffnen"/Re-Import), wird sie übernommen — sonst ginge die eigene
+  // Einstellung bei jedem erneuten Öffnen verloren.
+  const trusted = trustedLogoUrl!==undefined ? trustedLogoUrl : currentTrustedLogoUrl();
+  if(meta.logoUrl && meta.logoUrl!==trusted){
+    warnings.push('Die Datei verwies auf ein externes Logo ('+meta.logoUrl.slice(0,80)+'). Es wurde aus Datenschutzgründen nicht übernommen, da es beim Öffnen einen Abruf bei diesem Server auslösen würde. Bei Bedarf in den Einstellungen neu eintragen oder das Logo hochladen.');
     meta.logoUrl = '';
   }
   return meta;
@@ -3420,14 +3514,26 @@ function escapeHtml(str){
   if(str===undefined||str===null) return '';
   return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-/** Escaped einen Wert für die sichere Einbettung in einen einfach gequoteten Inline-onclick-String. @param {*} value @returns {string} */
+/** Escaped einen Wert für die sichere Einbettung in einen einfach gequoteten Inline-onclick-String.
+ *
+ *  v2.4.2 (Security-Audit SEC-XSS-01): Ein Inline-Handler wird ZWEIMAL
+ *  geparst — erst vom HTML-Parser (der Zeichenreferenzen wie &#39; oder
+ *  &apos; im Attributwert zu ' dekodiert), dann von der JS-Engine. Bis
+ *  v2.4.1 blieb "&" unverändert; ein Name wie  X&#39;);code;//  wurde dadurch
+ *  erst NACH dem Escaping zu einem echten Apostroph und brach aus dem
+ *  JS-String aus (nachgewiesen über Qualitätsbefunde C7/Q10 → "+ Maßnahme").
+ *  Deshalb werden alle für HTML UND JS bedeutsamen Zeichen als JS-Hex-Escape
+ *  (\xNN) ausgegeben: Diese enthalten kein "&", "<", ">", '"' oder "'",
+ *  überstehen den HTML-Parser unverändert und ergeben in JS exakt das
+ *  Originalzeichen. Ergebnis ist in Attribut- und Skriptkontext gleich sicher.
+ *  @param {*} value @returns {string} */
 function safeJsString(value){
   let s = String(value===undefined||value===null ? '' : value);
   s = s.replace(/\\/g, '\\\\');
-  s = s.replace(/'/g, "\\'");
-  s = s.replace(/"/g, '&quot;');
   s = s.replace(/\r\n|\r|\n/g, '\\n');
   s = s.replace(/[\x00-\x1F\x7F]/g, '');
+  s = s.replace(/[&<>"'`=]/g, c=>'\\x'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'));
+  s = s.replace(/[\u2028\u2029]/g, c=>'\\u'+c.charCodeAt(0).toString(16));
   return s;
 }
 /** escapeHtml() plus Umwandlung von Zeilenumbrüchen in <br> — für mehrzeilige Freitextausgabe. @param {string} str @returns {string} */
@@ -3511,6 +3617,15 @@ function safeFilenameBase(){
  *  @returns {string} */
 function safeFilenameVersion(){
   return String(coerceNonNegativeInt(STATE.meta.version, 0));
+}
+/** v2.4.2 (Security-Audit SEC-CSV-01): verhindert CSV-/Formel-Injection
+ *  (CWE-1236). Beginnt ein Zellwert mit =, +, -, @, Tab oder CR, würde
+ *  Excel/LibreOffice ihn als Formel auswerten (z. B. =HYPERLINK(...) oder
+ *  DDE). Ein vorangestelltes Apostroph erzwingt die Textinterpretation
+ *  (OWASP-Empfehlung); je nach Programm bleibt es in der Zelle sichtbar. @param {string} value @returns {string} */
+function csvNeutralizeFormula(value){
+  const s = String(value===undefined||value===null ? '' : value);
+  return /^[=+\-@\t\r]/.test(s) ? "'"+s : s;
 }
 /** Löst einen Browser-Download für den übergebenen Inhalt aus (Blob + temporärer <a>-Klick). @param {string} filename @param {string} content @param {string} mime @returns {void} */
 function download(filename, content, mime){
@@ -5631,9 +5746,9 @@ function renderSearchResults(){
      nicht öffnen.
      r.action wird bewusst NICHT durch escapeHtml() geschickt: der Wert ist
      fertiger Inline-Code, dessen variabler Teil (die Prozess-ID) bereits oben
-     durch safeJsString() gelaufen ist — das wandelt " in &quot; und macht den
-     Wert damit für ein doppelt gequotetes Attribut sicher. Ein zweites
-     Escaping würde dieses &quot; erneut kodieren und den Handler zerstören. */
+     durch safeJsString() gelaufen ist — seit v2.4.2 enthält dessen Ausgabe
+     weder " noch & < > ' (alles als \xNN kodiert) und ist damit für ein
+     doppelt gequotetes Attribut sicher. Ein zweites Escaping ist unnötig. */
   box.innerHTML = shown.map(r=>'<button type="button" class="dropdown-result" onclick="'+r.action+'">'+escapeHtml(r.label)+'</button>').join('');
   announce(results.length===1 ? '1 Treffer.' : results.length+' Treffer'+(results.length>shown.length?', die ersten '+shown.length+' werden angezeigt':'')+'.');
 }
@@ -6063,13 +6178,13 @@ const App = {
   massnahmenFilter:{status:'', prioritaet:'', prozessId:'', aufwand:'', verantwortlich:'', sourceType:'', ueberfaellig:false, sort:'termin'},
   /** Setzt einen Filter im Maßnahmenkatalog und rendert neu. @param {string} key @param {*} val @returns {void} */
   setMassnahmenFilter(key, val){ App.massnahmenFilter[key]=val; render(); },
-  /** Exportiert den aktuell gefilterten Maßnahmenkatalog als CSV-Datei. @returns {void} */
+  /** Exportiert den VOLLSTÄNDIGEN Maßnahmenkatalog (unabhängig von gesetzten Filtern, siehe Handbuch Kap. 15) als CSV-Datei; Zellwerte werden gegen Formel-Injection neutralisiert. @returns {void} */
   exportMassnahmenCsv(){
     const rows = [['Maßnahme','Prozess','Kategorie','Priorität','Verantwortlich','Termin','Status','Erwarteter Nutzen','Bemerkung']];
     STATE.massnahmen.forEach(m=>{
       rows.push([m.titel, processName(m.prozessId), m.kategorie, m.prioritaet, m.verantwortlich, m.termin, m.status, m.nutzen, m.bemerkung]);
     });
-    const csv = rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    const csv = rows.map(r=>r.map(v=>'"'+csvNeutralizeFormula(String(v||'')).replace(/"/g,'""')+'"').join(';')).join('\r\n');
     download('massnahmenplan.csv', '\uFEFF'+csv, 'text/csv;charset=utf-8');
     toast('CSV exportiert.');
   },
@@ -6721,16 +6836,25 @@ const App = {
     closeModal();
     setTimeout(()=>{ App.handoffCleanOnly(true); }, 500); // kurze Pause, damit der Download sicher startet
   },
-  /** Bereinigt den lokalen Datenstand vollständig für die Weitergabe der Datei (destruktiv, mit Bestätigung und Backup-Absicherung). @param {boolean} [skipReopenModal] @returns {void} */
+  /** Bereinigt den lokalen Datenstand vollständig für die Weitergabe der Datei (destruktiv, mit Bestätigung; entfernt seit v2.4.2 auch Auto-Backups und Recovery-Daten). @param {boolean} [skipReopenModal] @returns {void} */
   handoffCleanOnly(skipReopenModal){
-    const sure = prompt('Der lokale Datenstand wird jetzt vollständig gelöscht (auch die Versionshistorie, auch die Datei-Verknüpfung). Zum Bestätigen "LÖSCHEN" eingeben:');
+    const sure = prompt((skipReopenModal ? 'Bitte zuerst prüfen, dass die JSON-Sicherung vollständig heruntergeladen wurde — danach gibt es keine weitere Kopie. ' : '')+'Der lokale Datenstand wird jetzt vollständig gelöscht (auch die Versionshistorie, die automatischen Sicherungen, gespeicherte Wiederherstellungsdaten und die Datei-Verknüpfung). Zum Bestätigen "LÖSCHEN" eingeben:');
     if(sure !== 'LÖSCHEN'){
       toast('Abgebrochen — es wurde nichts gelöscht.');
       return;
     }
-    if(!backupOrConfirmDestructive('cleanup', 'Für Weitergabe bereinigen')) return;
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(TERMS_ACK_KEY);
+    // v2.4.2 (Security-Audit PRIV-01): Bis v2.4.1 legte diese Funktion vor dem
+    // Löschen eine automatische Sicherung an und ließ alle Sicherungs- und
+    // Recovery-Slots stehen — der vollständige Datenstand blieb also trotz
+    // der Meldung "vollständig bereinigt" im Browser und war über
+    // "Wiederherstellung und Sicherungen" wieder abrufbar. Für die Weitergabe
+    // eines Rechners/Browserprofils ist das ein Datenabfluss. Die Sicherung
+    // vor dem Löschen übernimmt bewusst der Weg "Erst als JSON sichern, dann
+    // bereinigen"; hier wird ALLES dieser Anwendung entfernt.
+    const removed = purgeAllLocalWorkbookData();
+    if(!removed.ok){
+      toast('Bereinigung unvollständig: '+removed.error+' Bitte die Browserdaten dieser Seite manuell löschen.');
+    }
     STATE = defaultState();
     currentFileHandle = null; currentFileName = null;
     idbClearHandle();
@@ -10329,6 +10453,49 @@ function runSelfTests(){
       const escaped = escapeHtml(p);
       assertTrue(!escaped.includes('<img') && !escaped.includes('<script'), 'Payload nicht neutralisiert: '+p, escaped);
     });
+  });
+  /* v2.4.2 (SEC-XSS-01): Zeichenreferenzen dürfen nach dem HTML-Parsen nicht
+     aus dem JS-String eines Inline-Handlers ausbrechen. Test baut echte
+     Attribute über den HTML-Parser (template-Element, inert — kein Skript
+     wird ausgeführt) und prüft das dekodierte Ergebnis rein syntaktisch. */
+  test('safeJsString: Zeichenreferenzen (&#39; &apos; &#x27; &quot;) brechen nicht aus Inline-Handlern aus', true, ()=>{
+    const payloads = ["X&#39;);window.__selftestXss=1;//", "X&apos;);window.__selftestXss=1;//", "X&#x27;);window.__selftestXss=1;//",
+                      "X&#92;&#39;);window.__selftestXss=1;//", "X');window.__selftestXss=1;//", 'X&quot;" onmouseover="window.__selftestXss=1',
+                      'Zeile1\nZeile2\u2028Ende \\ Backslash'];
+    payloads.forEach(p=>{
+      const tpl = document.createElement('template');
+      tpl.innerHTML = '<button onclick="f(\''+safeJsString(p)+'\')"></button>';
+      const btn = tpl.content.firstChild;
+      assertEqual(btn.attributes.length, 1, 'Attribut-Ausbruch bei Payload: '+p);
+      const code = btn.getAttribute('onclick');
+      // Ohne eval/new Function (CSP-verträglich): Der vom HTML-Parser
+      // dekodierte Handler muss exakt EIN einfach gequotetes JS-String-Literal
+      // sein — jedes unescapte ' würde das Literal vorzeitig beenden.
+      const m = /^f\('((?:[^'\\\n\r\u2028\u2029]|\\.)*)'\)$/.exec(code);
+      assertTrue(!!m, 'Ausbruch aus dem JS-String-Literal bei Payload: '+p, code);
+      const decoded = m[1].replace(/\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|n|.)/g, (all, e)=>
+        e==='n' ? '\n' : (e.length>1 ? String.fromCharCode(parseInt(e.slice(1),16)) : e));
+      assertEqual(decoded, p, 'Wert kommt nach HTML- und JS-Parsen nicht unverändert an');
+    });
+  });
+  test('CSV-Export: Formel-Präfixe (= + - @ Tab CR) werden neutralisiert (SEC-CSV-01)', true, ()=>{
+    ['=HYPERLINK("https://example.com","x")', '+1+1', '-2+3', '@SUM(A1)', '\t=1', '\r=1'].forEach(v=>{
+      assertEqual(csvNeutralizeFormula(v), "'"+v, 'Formel nicht neutralisiert: '+v);
+    });
+    assertEqual(csvNeutralizeFormula('Backup prüfen'), 'Backup prüfen', 'Normaler Text darf nicht verändert werden');
+    assertEqual(csvNeutralizeFormula('2026-03-01'), '2026-03-01', 'Datum darf nicht verändert werden');
+  });
+  test('Import: externe Logo-URL wird nicht übernommen, hochgeladenes Logo bleibt (PRIV-02)', true, ()=>{
+    const w1 = [];
+    const m1 = normalizeMetaForImport({logoUrl:'https://tracker.example.com/p.png', logoData:''}, w1, '');
+    assertEqual(m1.logoUrl, '', 'externe Logo-URL aus Importdatei würde beim Öffnen einen Netzabruf auslösen');
+    assertTrue(w1.some(w=>w.indexOf('externes Logo')>-1), 'Hinweis auf entferntes externes Logo fehlt', w1);
+    const m2 = normalizeMetaForImport({logoData:'data:image/png;base64,iVBORw0KGgo='}, [], '');
+    const m3 = normalizeMetaForImport({logoUrl:'https://www.example.com/eigenes-logo.png'}, [], 'https://www.example.com/eigenes-logo.png');
+    assertEqual(m3.logoUrl, 'https://www.example.com/eigenes-logo.png', 'die eigene, bereits eingetragene Logo-URL muss beim erneuten Öffnen erhalten bleiben');
+    const snapMeta = {logoUrl:'https://tracker.example.com/v.png'};
+    assertTrue(stripUntrustedLogoUrl(snapMeta) && snapMeta.logoUrl==='' || currentTrustedLogoUrl()==='https://tracker.example.com/v.png', 'externe Logo-URL aus Versionssnapshot wird nicht entfernt', snapMeta);
+    assertEqual(m2.logoData, 'data:image/png;base64,iVBORw0KGgo=', 'eingebettetes Logo muss erhalten bleiben');
   });
   test('safeUrl: blockiert javascript:/vbscript:/data:text/html', true, ()=>{
     assertEqual(safeUrl('javascript:alert(1)'), '');

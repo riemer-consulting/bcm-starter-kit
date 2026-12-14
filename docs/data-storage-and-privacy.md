@@ -11,6 +11,14 @@ once the page has loaded, embeds no analytics or telemetry, and requires no
 account, sign-in, or registration of any kind. Everything happens inside
 your browser.
 
+The one deliberate exception is a customer logo that **you yourself** enter
+as a web address under **Settings → Logo per URL**: the browser loads that
+image from the address you gave. Since version 2.4.2, logo addresses are not
+taken over from imported files or restored versions unless they match the
+address already set in this browser (an unknown file could otherwise make
+your browser contact a server of the sender's choosing when it is opened), and a
+Content-Security-Policy blocks script-initiated network requests altogether.
+
 ## Where your workbook lives
 
 ### 1. Browser local storage (always on)
@@ -27,6 +35,13 @@ device and browser profile can potentially read it. If that's a concern —
 a shared or unmanaged device, for instance — prefer the encrypted export
 feature described below, and avoid leaving sensitive data sitting only in
 local storage on such a device.
+
+**Files opened via `file://` share one storage area.** Chromium-based
+browsers give every HTML file opened directly from disk the same storage
+origin. Any other local HTML file you open in the same browser profile can
+therefore read what the Starter Kit has stored. Do not open HTML files of
+unknown origin in the profile you use for BCM work — or serve the Starter
+Kit from a small local web server, which gives it an origin of its own.
 
 Because this storage belongs to the browser profile rather than to a tab, two
 tabs with the same workbook open write to the same place. Since version 2.2.0
@@ -113,6 +128,12 @@ no effect on functionality.
   file to someone else, they receive everything in it, in clear text. Use
   the encrypted export feature, or the **"Für Weitergabe bereinigen"**
   ("Clean for handoff") option in Settings, when that's not appropriate.
+- **Handing over a device or browser profile.** "Für Weitergabe bereinigen"
+  → "Nur bereinigen" removes everything this application keeps in the
+  browser: the workbook, its version history, all automatic backups and
+  recovery data (since 2.4.2 — earlier versions left an automatic backup
+  behind). Use "Erst als JSON sichern, dann bereinigen" if you want to keep
+  a copy.
 
 ## Further reading
 

@@ -63,8 +63,10 @@ relevante Spuren entfernen. Sie haben zwei Optionen:
   aktuellen Stand, bevor bereinigt wird.
 - **Nur bereinigen** — unmittelbar, **destruktiv**: Das Starter Kit
   verlangt zur Bestätigung die Eingabe des Worts "LÖSCHEN". Diese Aktion
-  entfernt u. a. den gespeicherten Stand und die Dateiverknüpfung dieses
-  Browsers vollständig.
+  entfernt den gespeicherten Stand, die Versionshistorie, **alle
+  automatischen Sicherungen**, gespeicherte Wiederherstellungsdaten und die
+  Dateiverknüpfung dieses Browsers vollständig (seit Version 2.4.2; zuvor
+  blieb eine automatische Sicherung zurück).
 
 ## Was ich selbst entscheiden muss
 

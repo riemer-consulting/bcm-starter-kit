@@ -1,4 +1,4 @@
-# BCM Starter Kit — Benutzerhandbuch (Version 2.4.1)
+# BCM Starter Kit — Benutzerhandbuch (Version 2.4.2)
 
 Dieses Handbuch erklärt das **gesamte** BCM Starter Kit — nicht nur die mit
 Version 2.4.0 hinzugekommenen Funktionen — für alle, die damit arbeiten:
@@ -97,3 +97,7 @@ braucht keine Internetverbindung.
 - **Versionsstand aktualisiert** (Version 2.4.1, Chrome-Startup-Hotfix):
   keine inhaltliche Änderung an diesem Handbuch — der Hotfix behebt einen
   reinen Programmstart-Fehler ohne Bedienänderung.
+- **Security-Audit-Fixes** (Version 2.4.2): „Für Weitergabe bereinigen“
+  entfernt jetzt auch automatische Sicherungen
+  ([Kapitel 28](28-einstellungen.md)); externe Logo-URLs werden beim Import
+  nicht mehr übernommen; der CSV-Export neutralisiert Formeln.
