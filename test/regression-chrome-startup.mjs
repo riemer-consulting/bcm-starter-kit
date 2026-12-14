@@ -15,15 +15,18 @@
  * isolierten Browserprofil (kein Zugriff auf reale Nutzerdaten), für drei
  * Storage-Zustände: leer, migrationspflichtiger Altbestand, aktueller Stand.
  *
+ * v2.5.0: Die Anwendung startet gesperrt. Das Skript prüft deshalb zusätzlich,
+ * dass der richtige Tresor-Bildschirm erscheint (Einrichtung bzw. Migration
+ * unverschlüsselter Altdaten), richtet mit einem synthetischen Passwort ein
+ * und prüft danach den eigentlichen Ladepfad (Schema-Migration, P3-Recovery).
+ *
  * Nutzung:
  *   node test/regression-chrome-startup.mjs [Pfad-zur-html]
  *
- * Voraussetzung: Playwright ist NICHT Teil dieses Repos (das Starter Kit
- * selbst hat bewusst keinen Build-Schritt und keine Abhängigkeiten). Für
- * dieses reine Maintainer-Testwerkzeug einmalig lokal installieren:
- *   npm init -y --silent && npm install --no-save playwright
- * und einen Chromium bereitstellen (z. B. `npx playwright install chromium`,
- * oder PLAYWRIGHT_BROWSERS_PATH auf eine vorhandene Installation zeigen).
+ * Voraussetzung (v2.5.0): gepinnte Testwerkzeuge aus test/package.json und
+ * test/package-lock.json installieren — die Anwendung selbst bleibt ohne
+ * Abhängigkeiten:
+ *   cd test && npm ci --ignore-scripts && npx playwright install chromium
  */
 import { chromium } from 'playwright';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -122,10 +125,30 @@ async function runScenario(browser, scenario){
   });
   const hasToastRoot = await page.evaluate(()=> !!document.getElementById('toast'));
 
+  // v2.5.0: Start ist immer gesperrt. Erwartet wird je nach Speicherinhalt
+  // der Einrichtungs- oder Migrationsbildschirm; danach wird mit einem
+  // synthetischen Passwort eingerichtet/migriert und der eigentliche
+  // Ladepfad (Migration der Schemata, P3-Recovery) geprüft.
+  const vaultTitle = await page.evaluate(()=>{ const t = document.getElementById('vault-title'); return t ? t.textContent : null; });
+  const expectedTitle = scenario.seed===null ? 'Datenschutz einrichten' : 'Ihre Daten werden jetzt verschlüsselt';
+  let afterUnlock = null;
+  if(vaultTitle===expectedTitle){
+    await page.evaluate(pw=>{ try{ App.acceptTerms(); }catch(e){} document.getElementById('vault-pw').value = pw; document.getElementById('vault-pw2').value = pw;
+      if(document.getElementById('vault-title').textContent==='Datenschutz einrichten') App.vaultSetup(); else App.vaultMigrate(); }, 'Startup-Regression-Passwort-2026');
+    await page.waitForFunction(()=>SecureStore.isUnlocked(), null, {timeout: 30000}).catch(()=>{});
+    await page.waitForTimeout(500);
+    afterUnlock = await page.evaluate(()=>({
+      unlocked: SecureStore.isUnlocked(), processes: STATE.processes.length, schema: STATE.schemaVersion,
+      recoveryDialog: !!document.querySelector('.modal') && /Wiederherstellung/.test(document.querySelector('.modal').innerText)
+    }));
+  }
   await context.close();
 
-  const ok = appChildCount > 0 && hasToastRoot && pageErrors.length === 0;
-  return { scenario: scenario.name, ok, appChildCount, hasToastRoot, pageErrors, consoleErrors };
+  const expectRecovery = scenario.seed===FUTURE_SCHEMA_PAYLOAD || scenario.seed===CORRUPT_PAYLOAD;
+  const expectProcesses = scenario.seed===OLD_SCHEMA_PAYLOAD_REALISTIC ? demoWorkbook.processes.length : 0;
+  const ok = appChildCount > 0 && hasToastRoot && pageErrors.length === 0 && vaultTitle===expectedTitle && afterUnlock && afterUnlock.unlocked &&
+    afterUnlock.recoveryDialog===expectRecovery && afterUnlock.processes===expectProcesses && (expectRecovery || afterUnlock.schema===CURRENT_SCHEMA_VERSION);
+  return { scenario: scenario.name, ok, appChildCount, hasToastRoot, vaultTitle, afterUnlock, pageErrors, consoleErrors };
 }
 
 const browser = await chromium.launch();
@@ -134,7 +157,7 @@ for(const scenario of scenarios){
   const result = await runScenario(browser, scenario);
   allOk = allOk && result.ok;
   console.log((result.ok ? 'PASS' : 'FAIL') + ' — ' + result.scenario);
-  console.log('  #app Kindelemente:', result.appChildCount, '| #toast vorhanden:', result.hasToastRoot);
+  console.log('  #app Kindelemente:', result.appChildCount, '| #toast vorhanden:', result.hasToastRoot, '| Startbildschirm:', result.vaultTitle, '| nach Entsperren:', JSON.stringify(result.afterUnlock));
   if(result.pageErrors.length){
     console.log('  Uncaught page errors:');
     result.pageErrors.forEach(e=>console.log('    -', e));

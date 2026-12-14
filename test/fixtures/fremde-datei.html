@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Testfixture (synthetisch): simuliert eine FREMDE lokale HTML-Datei, die im
+     selben Browserprofil per file:// geöffnet wird und versucht, Daten des
+     BCM Starter Kits aus dem gemeinsamen Speicher zu lesen. Wird nur von
+     test/e2e verwendet, nie ausgeliefert. -->
+<html lang="de"><head><meta charset="UTF-8"><title>Fremde Datei</title></head>
+<body><pre id="out">läuft …</pre>
+<script>
+(function(){
+  var found = { keys: [], plaintextHits: [], parsedWorkbooks: 0 };
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i); found.keys.push(k);
+      var v = localStorage.getItem(k) || '';
+      ['SYNTH-MARKER','SYNTH-ALT','Wareneingang','Einkauf','steckbrief','"processes"'].forEach(function(m){ if(v.indexOf(m)>-1) found.plaintextHits.push(k+':'+m); });
+      try{ var o = JSON.parse(v); if(o && Array.isArray(o.processes) && o.processes.length) found.parsedWorkbooks++; }catch(e){}
+    }
+  }catch(e){ found.error = String(e); }
+  window.__fremd = found;
+  document.getElementById('out').textContent = JSON.stringify(found, null, 1);
+})();
+</script></body></html>

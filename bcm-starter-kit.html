@@ -37,7 +37,7 @@
      (style-Attribute), siehe audit/22_CSP_VALIDATION.md.
      Der Wert wird ausschließlich von tools/build/csp.mjs erzeugt — nach
      jeder Skriptänderung: node tools/build/csp.mjs --write -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZFLGvk82c4v2lVx4pLZQFsTkc1QEILa3vYGqlE7Vp58='; style-src 'unsafe-inline'; img-src data: https:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y8h23Y23gA4nPwlde62QirxkcBBu5WxjXSMMXSvc3J4='; style-src 'unsafe-inline'; img-src data: https:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BCM Starter Kit — Open Source Edition</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
@@ -3882,6 +3882,10 @@ function actSeq(evt, calls){
 }
 /** Ausblenden eines Elements (Ersatz für den früheren Inline-Fehlerhandler am Logo). @param {HTMLElement} el @returns {void} */
 function hideElement(el){ if(el && el.style) el.style.display = 'none'; }
+/** v2.5.0 (AP2): Aktionen, die auch im gesperrten Zustand ausführbar sind. @type {string[]} */
+const LOCKED_ALLOWED_ACTIONS = ['App.vaultSetup','App.vaultMigrate','App.vaultUnlock','App.vaultForgot','App.vaultResetAll',
+  'App.vaultDownloadLegacy','App.vaultDownloadRaw','App.vaultPasswordFeedback','App.acceptTerms','App.acceptTermsAndCloseModal',
+  'App.showFullTerms','App.showAboutDialog','closeModal'];
 let ACTION_GLOBALS_CACHE = null;
 /** Positivliste globaler (nicht-App-)Funktionen, die über Datenattribute aufrufbar sind. @returns {Object<string,Function>} */
 function actionGlobals(){
@@ -3915,6 +3919,10 @@ function dispatchAction(evt, el){
     if(!Array.isArray(c)) continue;
     const target = resolveAction(c[0]);
     if(!target){ console.error('Aktion nicht freigegeben:', c[0]); continue; }
+    // v2.5.0 (AP2): Im gesperrten Zustand sind nur Tresor-/Lizenzaktionen ausführbar.
+    if(typeof SecureStore!=='undefined' && !SecureStore.isUnlocked() && LOCKED_ALLOWED_ACTIONS.indexOf(c[0])<0){
+      console.warn('Aktion im gesperrten Zustand nicht erlaubt:', c[0]); continue;
+    }
     const args = c.slice(1).map(a=>{
       if(a && typeof a==='object' && !Array.isArray(a) && typeof a.$==='string'){
         if(a.$==='value') return el.value;
@@ -6644,6 +6652,7 @@ const App = {
   setMassnahmenFilter(key, val){ App.massnahmenFilter[key]=val; render(); },
   /** Exportiert den VOLLSTÄNDIGEN Maßnahmenkatalog (unabhängig von gesetzten Filtern, siehe Handbuch Kap. 15) als CSV-Datei; Zellwerte werden gegen Formel-Injection neutralisiert. @returns {void} */
   exportMassnahmenCsv(){
+    if(!SecureStore.isUnlocked()) return; // v2.5.0: im gesperrten Zustand kein Export
     const rows = [['Maßnahme','Prozess','Kategorie','Priorität','Verantwortlich','Termin','Status','Erwarteter Nutzen','Bemerkung']];
     STATE.massnahmen.forEach(m=>{
       rows.push([m.titel, processName(m.prozessId), m.kategorie, m.prioritaet, m.verantwortlich, m.termin, m.status, m.nutzen, m.bemerkung]);
@@ -6920,6 +6929,7 @@ const App = {
 
   /** Exportiert den aktuellen Stand als unverschlüsselte JSON-Datei. @returns {void} */
   exportJson(){
+    if(!SecureStore.isUnlocked()) return; // v2.5.0: nie den Platzhalter exportieren
     const data = JSON.stringify(Object.assign({}, persistableSnapshot(), exportProvenanceFields()), null, 2);
     const safeName = safeFilenameBase();
     // v2.5.0: unverschlüsselte Exporte sind im Dateinamen und in der Meldung eindeutig gekennzeichnet.
@@ -7006,6 +7016,7 @@ const App = {
   },
   /** Verschlüsselt den aktuellen Stand mit dem eingegebenen Passwort und startet den Download. @returns {Promise<void>} */
   async confirmExportEncrypted(){
+    if(!SecureStore.isUnlocked()) return; // v2.5.0: im gesperrten Zustand kein Export
     const pw1 = document.getElementById('enc-export-pw').value;
     const pw2 = document.getElementById('enc-export-pw2').value;
     const quality = passwordQualityIssues(pw1);
@@ -10346,6 +10357,7 @@ App.openPdfModal = function(){
 };
 /** Baut den gewählten PDF-Berichtsumfang auf und öffnet den Browser-Druckdialog. @returns {void} */
 App.generatePdf = function(){
+  if(!SecureStore.isUnlocked()) return; // v2.5.0: im gesperrten Zustand kein Druck/PDF
   const scopeEl = document.getElementById('pdf-scope');
   const scope = scopeEl ? scopeEl.value : (App.pdfOption||'vollstaendig');
   const processEl = document.getElementById('pdf-process');
@@ -10993,10 +11005,10 @@ function runSelfTests(){
   const vaultTests = (async ()=>{
     const testKey = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
     const otherKey = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
-    const secret = JSON.stringify({processes:[{steckbrief:{name:'SYNTH-GEHEIM-Prozess'}}], text:'ä'.repeat(500)});
+    const secret = JSON.stringify({processes:[{steckbrief:{name:'SELBSTTEST-GEHEIM-Prozess'}}], text:'ä'.repeat(500)});
     await asyncTest('Verschlüsselte Speicherung: Roundtrip, kein Klartext im Chiffretext (AP2)', true, async ()=>{
       const env = await sealEnvelope(testKey, 'a'.repeat(32), 'workbook', secret);
-      assertTrue(env.indexOf('SYNTH-GEHEIM')<0, 'Klartext im gespeicherten Umschlag gefunden');
+      assertTrue(env.indexOf('SELBSTTEST-GEHEIM')<0, 'Klartext im gespeicherten Umschlag gefunden');
       assertEqual(await openEnvelope(testKey, 'a'.repeat(32), 'workbook', env), secret, 'Roundtrip liefert nicht den Originaltext');
       const env2 = await sealEnvelope(testKey, 'a'.repeat(32), 'workbook', secret);
       assertTrue(JSON.parse(env).iv!==JSON.parse(env2).iv, 'IV darf sich nicht wiederholen');

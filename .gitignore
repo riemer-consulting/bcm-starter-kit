@@ -1,0 +1,5 @@
+
+# v2.5.0: Testwerkzeuge und Ergebnisse (nicht versioniert, nicht im Release)
+test/node_modules/
+test/results/
+dist/

@@ -1,0 +1,17 @@
+{
+  "name": "bcm-starter-kit-tests",
+  "private": true,
+  "description": "Test- und Prüfwerkzeuge für das BCM Starter Kit (nicht Teil der Anwendung, nicht im Release enthalten).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "scripts": {
+    "static": "node static/checks.mjs",
+    "e2e": "node e2e/suite.mjs --browser chromium",
+    "e2e:webkit": "node e2e/suite.mjs --browser webkitgtk",
+    "all": "node run-all.mjs"
+  }
+}

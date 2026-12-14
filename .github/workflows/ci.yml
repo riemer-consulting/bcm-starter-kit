@@ -1,0 +1,88 @@
+# BCM Starter Kit — Prüfpipeline (v2.5.0, AP3)
+# Sicherheitsprinzipien (Details: audit/24_CICD_SECURITY.md):
+# - minimale Rechte (nur Lesen), keine Secrets, kein Token im Checkout
+# - KEINE Fremd-Actions: Checkout per git, Node vom Runner-Image,
+#   Testwerkzeuge ausschließlich aus test/package-lock.json (npm ci, ohne Install-Skripte)
+# - keine Artefakt-Uploads, keine Veröffentlichung; Testdaten sind synthetisch
+# - jeder Job schlägt fehl, wenn ein Prüfschritt fehlschlägt oder ausgelassen wird
+name: Pruefung
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruefung-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Stand v2.4.2 (Audit-Endstand) für den Koexistenz-/Migrationstest T-25
+  LEGACY_SHA: 0d1629f7cb09641e62a6ce301d732538280a26fd
+
+jobs:
+  statisch:
+    name: Statische Pruefungen und Release-Artefakte
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Quelltext holen (ohne Fremd-Action, ohne Token)
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - name: Node-Version pruefen
+        run: node -e "const m=+process.versions.node.split('.')[0]; if(m<20){console.error('Node >= 20 erforderlich');process.exit(1)}; console.log(process.version)"
+      - name: Statische Pruefungen (CSP, Inline-Handler, Speicherpfade, Versionen)
+        run: node test/static/checks.mjs
+      - name: Release-Artefakte bauen und pruefen (keine Veroeffentlichung)
+        run: node tools/release/build-release.mjs --verify
+
+  chromium:
+    name: Browser-Tests Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Quelltext holen (ohne Fremd-Action, ohne Token)
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - name: Altversion v2.4.2 fuer Migrationstest bereitstellen
+        run: |
+          git fetch -q --depth=1 origin "${LEGACY_SHA}"
+          git show FETCH_HEAD:bcm-starter-kit.html > "${RUNNER_TEMP}/legacy-v2.4.2.html"
+          sha256sum "${RUNNER_TEMP}/legacy-v2.4.2.html"
+      - name: Gepinnte Testwerkzeuge installieren (Lockfile, ohne Install-Skripte)
+        working-directory: test
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - name: Start-Regression
+        run: node test/regression-chrome-startup.mjs
+      - name: E2E-, Sicherheits- und Funktionssuite (Chromium)
+        run: node test/e2e/suite.mjs --browser chromium --strict --legacy "${RUNNER_TEMP}/legacy-v2.4.2.html"
+
+  webkitgtk:
+    name: Browser-Tests WebKitGTK (WebKit-Engine, nicht Safari)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Quelltext holen (ohne Fremd-Action, ohne Token)
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - name: WebKitGTK-WebDriver und virtuelles Display installieren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends webkit2gtk-driver xvfb xauth
+          WebKitWebDriver --version || true
+      - name: E2E-Suite (WebKitGTK)
+        run: xvfb-run -a node test/e2e/suite.mjs --browser webkitgtk --strict
