@@ -2,7 +2,7 @@
 
 **Status:** lokal vorbereiteter Release Candidate, **nicht veröffentlicht**.
 **Branch:** `release/v2.5.0-rc` (nur lokal). **Tag:** `v2.5.0-rc1` (nur lokal).
-**Commit:** siehe Abschnitt 2 (`release-manifest.json`, Feld `source.commit`).
+**Commit:** `b9cb1e1` (Feld `source.commit` im Manifest).
 
 Es wurde nichts gepusht, nichts nach `main` gemergt, kein Release und kein
 Tag veröffentlicht, keine Repository-Einstellung verändert und kein
@@ -10,11 +10,58 @@ bestehendes Artefakt ersetzt (Abschnitt 16 des Auftrags).
 
 ## 1. Abschließende Regression
 
-__REGRESSION__
+Lauf `node test/run-all.mjs --legacy <v2.4.2-Datei>` am 14.12.2026 auf dem
+committeten Stand `b9cb1e1` (identische Befehle wie die CI):
+
+| Schritt | Ergebnis |
+|---|---|
+| Statische Prüfungen S-01 bis S-10 | **10/10 bestanden** |
+| Startup-Regression (6 Speicherzustände, je mit Neustart aus dem verschlüsselten Bestand, ohne Seiten- und Konsolenfehler) | **6/6 bestanden** |
+| E2E Chromium (Playwright 1.63.0, `--strict`, echte v2.4.2-Datei für T-25) | **40/40 bestanden**, 0 übersprungen |
+| E2E WebKitGTK 2.52.6 (`--strict`) | **29/29 bestanden**, 11 nicht anwendbar (Mehr-Tab, Download, Netzwerkzähler, persistentes Profil — nur im Chromium-Treiber) |
+| Integrierte Selbstprüfung (in T-17 je Engine, zusätzlich direkt) | **142/142 bestanden** |
+| Release-Verifikation (`--verify`: zweifacher Build, bit-identisch, Prüfsummen, Manifest, Inhaltsscan) | **bestanden** |
+
+Ein erster Gesamtlauf auf dem Vorgänger-Commit war **nicht** bestanden. Ursachen
+und Korrekturen:
+- Startup-Regression und T-36 warteten nicht auf das Ende von Migration bzw.
+  Übernahme. Das war ein Fehler im Testdesign; die Daten waren korrekt, beim
+  Neustart erschienen alle 6 Prozesse.
+- Ein neuer Selbsttest enthielt den Testdaten-Marker `SYNTH-`; die
+  Inhaltsprüfung des Release-Werkzeugs hat das richtig erkannt.
+
+Beides wurde korrigiert (Commit `b9cb1e1`) und der Gesamtlauf vollständig
+wiederholt.
 
 ## 2. Release-Artefakte
 
-__ARTEFAKTE__
+Gebaut mit `node tools/release/build-release.mjs --label rc1` aus Commit
+`b9cb1e1139b16de26900c1fb5f0bd6e122326af1` (`trackedChangesInWorkingTree:
+false`). Lokaler, nicht veröffentlichter Tag `v2.5.0-rc1` auf diesem Commit.
+Ablage: `dist/bcm-starter-kit-v2.5.0-rc1/` (nicht versioniert).
+
+| Datei | Größe | SHA-256 |
+|---|---|---|
+| `bcm-starter-kit-v2.5.0-rc1.zip` | 7.086.105 Bytes, 80 Dateien | `21ebc2aa668b289b4b7d7f2b7b151f478ea0e439a4ed790071098f359622e65f` |
+| `bcm-starter-kit.html` | 916.327 Bytes | `0993ab0ca12c04d112f1101b6ee4092fde6eee45f32e11b2889866fa1737a898` |
+| `release-manifest.json` | 14.369 Bytes | `0960f95651d8be2e76a9946d0308d14b04b7fff4c46d87f4d665f98874e7270e` |
+| `sbom.cdx.json` | 1.028 Bytes | `6d02bbb3a2c4ea6f92e90f6bdf278e1cc314ad29eb4b911c640ee1829a9d6b58` |
+| `SHA256SUMS` | 352 Bytes | Prüfsummen der vier Dateien oben |
+
+Prüfungen am Artefakt:
+- `sha256sum -c SHA256SUMS` ergibt für alle vier Dateien OK.
+- Das ZIP enthält weder `audit/`, `test/`, `tools/`, `tabletop-regie/` noch
+  Git-Dateien.
+- Lizenz: Apache-2.0. `LICENSE` und `NOTICE` sind enthalten, im SBOM
+  ausgewiesen und es gibt keine Laufzeitabhängigkeiten.
+- CSP im Manifest:
+  - `script-src 'sha256-f3F0LZqA8R6gVNshSochzMMljwRlpt5XpQ/1EttDci8='`
+  - `style-src-elem 'sha256-v5WTXqjzE7Lqbcxvzfxae9wPA9fC8pLZZZfmZBW5wqo='`
+  - `img-src data:`
+- Signatur: **keine**. Kein Schlüssel ist veröffentlicht (siehe F-4).
+
+Der Dokumentations-Commit nach dem RC (dieses Dokument, das Entwicklungsprotokoll) ändert
+keine ausgelieferte Datei, weil `audit/` nicht Teil des Pakets ist.
 
 ## 3. Freigabe-Gates (Abschnitt 14 des Auftrags)
 

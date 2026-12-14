@@ -195,3 +195,26 @@ Reihenfolge, jeweils mit Nachweis.
   überschrieben (Markierung jetzt über `data-notice`); zwei absichtliche
   XSS-Testzeichenketten der Selbstprüfung lösten die verschärfte S-03 aus
   (Zeichenkette geteilt).
+
+## Schritt 7 — Zweiter Prüfdurchlauf, Schlussregression, Release Candidate
+
+- Zweiter, getrennter Prüfdurchlauf gegen `07a9413`: XSS-, CSP- und
+  Sperrkorrekturen halten. In der Tresorlogik fanden sich vier neue Mängel:
+  zurückspielbarer Umstellungszustand (N1, P1), Meldung bei gelöschtem
+  Zustandseintrag unterdrückbar (N2), Entsperren während eines
+  Passwortwechsels in einem anderen Tab (N3), falsche Fehlermeldung nach dem
+  Wechsel (N4). Hinzu kommt ein kleiner Selbsttest-Mangel (N6). Alle sind
+  behoben, mit den Tests T-38 bis T-40 (`96c318b`).
+- Screenshots 10 und 15 sowie das Handbuch-PDF wurden neu erzeugt (92 Seiten,
+  getaggt, 16 Abbildungen). Das Datum ist über `SOURCE_DATE_EPOCH` festgelegt.
+- Der erste Gesamtlauf schlug in drei Schritten fehl: Testwarten (Startup,
+  T-36) und ein `SYNTH-`-Marker im Selbsttest. Nach der Korrektur (`b9cb1e1`)
+  ist der Gesamtlauf vollständig bestanden:
+  - statische Prüfungen 10/10;
+  - Startup 6/6;
+  - Chromium 40/40;
+  - WebKitGTK 29/29;
+  - Selbsttests 142/142;
+  - Release-Verifikation.
+- RC1 lokal gebaut, lokaler Tag `v2.5.0-rc1`. Nichts gepusht oder
+  veröffentlicht. Prüfsummen stehen in `27`.
