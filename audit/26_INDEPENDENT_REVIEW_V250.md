@@ -12,7 +12,7 @@ beantwortet und gezählt), keine Repository-Änderungen durch die Prüfer.
 
 | Merkmal | Ausprägung |
 |---|---|
-| Prüfer | vier getrennt gestartete Agenten-Instanzen (Rollen siehe unten), danach eine fünfte für den Nachtest |
+| Prüfer | vier getrennt gestartete Agenten-Instanzen (Rollen siehe unten), danach eine fünfte für den Nachtest (Abschnitt 5) |
 | Kontext | jede Instanz erhielt nur Auftrag, Dateipfade und Bedrohungsmodell, **nicht** die Schlussfolgerungen der Entwicklung oder der anderen Prüfer |
 | Werkzeuge | eigene Prüfskripte (Playwright/Chromium über `file://`), eigene Fremddatei-Simulation, Quelltextanalyse |
 | Grenze | alle Prüfer sind Instanzen derselben Modellfamilie wie die Entwicklung. Das ist **keine** menschliche oder organisatorisch unabhängige Prüfung im Sinne eines externen Penetrationstests. Systematische blinde Flecken dieser Modellfamilie sind nicht ausgeschlossen. |
@@ -91,6 +91,48 @@ Ein **zweiter, unabhängiger Prüfdurchlauf** gegen den korrigierten Stand
 (Commit `07a9413`) prüfte gezielt, ob die Korrekturen umgangen werden können
 und ob neue Fehler entstanden sind. Ergebnis: siehe Abschnitt 5.
 
-## 5. Zweiter Prüfdurchlauf
+## 5. Zweiter Prüfdurchlauf (Nachtest gegen Commit `07a9413`)
 
-_wird nach Abschluss ergänzt_
+Eine weitere, getrennt gestartete Instanz (Rollen B, C, E kombiniert) prüfte,
+ob die Korrekturen umgangen werden können. Sie erhielt die Befundliste der
+ersten Runde, aber nicht die Testergebnisse der Entwicklung.
+
+### Ergebnis je Korrektur der ersten Runde
+
+| Korrektur | Ergebnis |
+|---|---|
+| Migrationsstatus nur aus `vaultstate` | **umgangen** (N1): Zurückspielen eines echten `pending`-Chiffretexts |
+| Keine Markup-Injektion aus gespeicherten Daten | **hält**: 1.137 Zeichenkettenfelder mit Nutzlast, 752 überstanden die Prüfung; alle 10 Ansichten, alle Prozessreiter, 32 Dialog-/Druckfunktionen, 38 globale Render-/Druckfunktionen, Palette und Suche — kein einziges erzeugtes Element |
+| `setPath`-Schutz | hält |
+| Schlüsselrotation | wirkt, aber zwei neue Mängel (N3, N4) |
+| Migrations-Wettlauf | hält |
+| „Schlüsseldaten fehlen“ | hält |
+| Meldung bei fehlendem Arbeitsstand | **umgangen** (N2): Löschen von `vaultstate` mit dem Arbeitsstand |
+| Dateiverknüpfung beim Neubeginn | hält |
+| Sperren: Datenverlust, Reste im DOM | hält (manuell, automatisch, aus anderem Tab; mit Workshop, GF-Ansicht, KPI, Palette, Druck, Hilfe, Versionen) |
+| Gefälschte Signale | hält (ein abgefangenes Sperrsignal kann 30 s lang erneut gesendet werden: nur Sperren) |
+| CSP | hält |
+| Import-Doppelklick, Sicherungsfehler | hält |
+
+### Neue Befunde und Korrekturen
+
+| ID | Schwere | Befund | Korrektur | Nachtest |
+|---|---|---|---|---|
+| N1 | P1 | Ein während der Umstellung abgefangener, echter `vaultstate`-Chiffretext (`pending`) ließ sich später zurückspielen; zusammen mit gelöschtem Arbeitsstand und abgelegtem Klartext wurde fremder Inhalt still zum Arbeitsstand | (a) Nach dem Entsperren wird Klartext **nie** automatisch Arbeitsstand, sondern nur Recovery-Eintrag; bei begonnener Umstellung ohne Arbeitsstand fragt ein Dialog (mit Kundenname und Prozessakten). (b) Nach Abschluss jeder Umstellung Schlüsselrotation: Chiffretexte der Umstellungsphase sind danach wertlos | T-38 |
+| N2 | P2 | Löschen von `vaultstate` zusammen mit dem Arbeitsstand unterdrückte die Meldung dauerhaft | Fehlender Zustandseintrag wird gemeldet und neu angelegt; ein Tresor ab 2.5.0 hat immer Arbeitsstand und Zustandseintrag | T-39 |
+| N3 | P2 | Entsperren in Tab B während eines Passwortwechsels in Tab A verschob alle Einträge in die Quarantäne (Datenverlust) | Web-Lock-Serialisierung (`navigator.locks`, wo verfügbar) und Prüfung auf geänderte Schlüsseldaten unmittelbar vor jeder Quarantäne | T-40 |
+| N4 | P2 | Eine nach dem Austausch fehlschlagende Gegenprobe meldete „altes Passwort gilt weiter“, obwohl schon das neue galt | Gegenproben vor dem Austausch; danach nur Warnung „neues Passwort ist aktiv“ | Code-Review |
+| N5 | P3 | Rückspiel älterer echter Chiffretexte (Arbeitsstand, Sicherungen, Einstellungen) | bereits als Restrisiko dokumentiert; N1 zeigte, dass es sich mit dem Umstellungszustand verbinden ließ — diese Verbindung ist durch N1 (a)+(b) beseitigt. Ein Versionszähler je Eintrag ist als Weiterentwicklung vorgemerkt | – |
+| N6 | P4 | Ein Selbsttest ersetzte `STATE` über ein `await` hinweg; ein Speichern in diesem Fenster hätte den synthetischen Stand gespeichert | Speichern und Sperren warten, solange der Selbsttest den Zustand ersetzt | T-17 |
+| – | Hypothese | Erzwungene Sperre über geänderte Tresor-ID verwirft ungespeicherte Änderungen | nicht reproduzierbar (Ergebnis „erhalten“); bleibt Hypothese | – |
+
+### Bewertung
+
+Die zweite Runde fand keine Umgehung der XSS- und CSP-Korrekturen, aber
+erneut Schwächen in der Zustandslogik des Tresors. Das bestätigt die
+Einschätzung aus Abschnitt 2: Der riskanteste Teil von v2.5.0 ist nicht die
+Kryptografie, sondern die Behandlung eines Speichers, den Dritte beliebig
+verändern können. Für diesen Teil wird vor einer Freigabe mit hohem
+Schutzbedarf ein externer menschlicher Review empfohlen (27, F-7).
+Ein dritter Prüfdurchlauf wurde nicht durchgeführt; die Korrekturen der
+zweiten Runde sind durch T-38 bis T-40 und die Gesamtregression abgesichert.

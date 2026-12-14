@@ -48,7 +48,8 @@ const pg = {
   acceptTerms: () => { const g = document.getElementById('terms-gate-root'); if (g) App.acceptTerms(); return true; },
   title: () => { const t = document.getElementById('vault-title'); return t ? t.textContent : null; },
   setPw: (a, b) => { document.getElementById('vault-pw').value = a; document.getElementById('vault-pw2').value = b; return true; },
-  unlocked: () => SecureStore.isUnlocked(),
+  // entsperrt UND fertig geladen (Migration/Schlüsselrotation abgeschlossen, Sperrbildschirm entfernt)
+  unlocked: () => SecureStore.isUnlocked() && !VAULT_UI.busy && !document.getElementById('vault-gate'),
   dump: () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; },
   importObj: async (obj) => { const v = validateImportData(obj); if (!v.valid) throw new Error(v.errors.join(' ')); PENDING_IMPORT = v.normalizedData; await App.applyReplaceImport(); closeModal(); return STATE.processes.length; },
   flush: async () => { await flushAutosaveNow(); await SecureStore.flush(); return true; },
@@ -536,6 +537,54 @@ T('T-37', 'CSP: injiziertes <style>-Element wird nicht angewendet, eigenes Style
   assert(r.span !== 'rgb(1, 2, 3)', 'Injiziertes <style> wurde angewendet', r);
   assert(r.i === 'rgb(4, 5, 6)', 'style-Attribute werden blockiert (Darstellung beschädigt)', r);
   assert(r.own && r.own.length > 0, 'Eigenes Stylesheet nicht wirksam', r);
+});
+T('T-38', 'Begonnene Umstellung: Klartext wird nie automatisch Arbeitsstand (Angebot), zurückgespielter Umstellungszustand wirkungslos (Nachtest N1)', BOTH, async d => {
+  await fresh(d);
+  await d.eval(p => { Object.entries(p).forEach(([k, v]) => localStorage.setItem(k, v)); return true; }, legacyPayload('SYNTH-EIGEN-T38'));
+  await reload(d);
+  await d.eval(pg.setPw, PW, PW); await d.eval(() => { App.vaultMigrate({ abortAfterEncrypt: true }); return true; });
+  await waitFor(d, () => !VAULT_UI.busy && !!VAULT_UI.message, 30000, 'Abbruchmeldung');
+  const pendingCt = await d.eval(() => localStorage.getItem('bcm_enc_vaultstate'));
+  assert(pendingCt, 'Testaufbau: kein verschlüsselter Umstellungszustand');
+  // Arbeitsstand noch nicht verschlüsselt (Abbruch früher): Angebot statt automatischer Übernahme
+  await d.eval(() => { localStorage.removeItem('bcm_enc_workbook'); return true; });
+  await reload(d); await unlock(d); await sleep(800);
+  assert(await d.eval(() => !!document.querySelector('[data-notice="adopt-legacy"]')), 'Kein Übernahme-Angebot');
+  assert(await d.eval(() => STATE.processes.length) === 0, 'Klartext wurde automatisch zum Arbeitsstand');
+  await d.eval(() => { const b = Array.from(document.querySelectorAll('.modal button')).find(x => /übernehmen/.test(x.textContent) && !/Nicht/.test(x.textContent)); b.click(); return true; });
+  await waitFor(d, () => STATE.processes.length > 0, 10000, 'Übernahme');
+  assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-EIGEN-T38', 'Übernahme falsch');
+  await d.eval(pg.flush); await lockAndWait(d);
+  // Angreifer spielt den alten „pending“-Zustand zurück, löscht den Arbeitsstand und legt Klartext ab
+  await d.eval((ct, p) => { localStorage.setItem('bcm_enc_vaultstate', ct); localStorage.removeItem('bcm_enc_workbook'); Object.entries(p).forEach(([k, v]) => localStorage.setItem(k, v)); return true; }, pendingCt, legacyPayload('SYNTH-ANGREIFER-T38'));
+  await reload(d); await unlock(d); await sleep(800);
+  assert(await d.eval(() => STATE.processes.every(p => !/ANGREIFER/.test(p.steckbrief.name))), 'Fremder Klartext wurde Arbeitsstand');
+  assert(await d.eval(() => !document.querySelector('[data-notice="adopt-legacy"]')), 'Zurückgespielter Zustand löste das Übernahme-Angebot aus');
+  assert(await d.eval(() => !!document.querySelector('.modal') && /fehlt/.test(document.querySelector('.modal').innerText)), 'Fehlender Arbeitsstand nicht gemeldet');
+});
+T('T-39', 'Gelöschter Zustandseintrag zusammen mit dem Arbeitsstand wird gemeldet und neu angelegt (Nachtest N2)', BOTH, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T39');
+  await lockAndWait(d);
+  await d.eval(() => { localStorage.removeItem('bcm_enc_vaultstate'); localStorage.removeItem('bcm_enc_workbook'); return true; });
+  await reload(d); await unlock(d); await sleep(400);
+  assert(await d.eval(() => !!document.querySelector('.modal') && /Arbeitsstand fehlt/.test(document.querySelector('.modal').innerText)), 'Löschung nicht gemeldet');
+  await d.eval(pg.flush);
+  assert(await d.eval(() => !!localStorage.getItem('bcm_enc_vaultstate') && !!localStorage.getItem('bcm_enc_workbook')), 'Zustandseintrag/Arbeitsstand nicht neu angelegt');
+});
+T('T-40', 'Entsperren in Tab B während Passwortwechsel in Tab A: keine Quarantäne, kein Datenverlust (Nachtest N3)', CHR, async d => {
+  await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T40');
+  const b = await d.newTab(); await b.goto(APP); await sleep(600); await b.eval(pg.noDialogs);
+  await b.eval(pw => { window.__oldId = JSON.parse(localStorage.getItem('bcm_vault_v1')).id;
+    VAULT_UI.testHookAfterRead = () => new Promise(res => { const t0 = Date.now(); const t = setInterval(() => { let id = null; try { id = JSON.parse(localStorage.getItem('bcm_vault_v1')).id; } catch (e) {} if (id !== window.__oldId || Date.now() - t0 > 6000) { clearInterval(t); res(); } }, 50); });
+    document.getElementById('vault-unlock-pw').value = pw; App.vaultUnlock(); return true; }, PW);
+  await sleep(200);
+  await d.eval((a, c) => { App.openChangePassword(); document.getElementById('vault-old-pw').value = a; document.getElementById('vault-pw').value = c; document.getElementById('vault-pw2').value = c; App.confirmChangePassword(); return true; }, PW, PW2);
+  await waitFor(d, () => !document.getElementById('vault-change-submit'), 40000, 'Passwortwechsel');
+  await sleep(2500);
+  const q = await d.eval(() => Object.keys(localStorage).filter(k => k.startsWith('bcm_quarantine_')));
+  assert(q.length === 0, 'Einträge wurden in die Quarantäne verschoben', q);
+  await reload(d); await unlock(d, PW2);
+  assert(await d.eval(() => STATE.processes[0] && STATE.processes[0].steckbrief.name) === 'SYNTH-T40', 'Daten nach parallelem Entsperren verloren');
 });
 if (ONLY) { const unknown = ONLY.filter(id => !S.some(s => s.id === id)); if (unknown.length) { console.error('Unbekannte Test-IDs: ' + unknown.join(',')); process.exit(2); } }
 const results = [];

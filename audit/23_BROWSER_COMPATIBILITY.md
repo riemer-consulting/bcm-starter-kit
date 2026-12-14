@@ -17,6 +17,7 @@
 | T-01 bis T-17 (Start, Einrichtung, Persistenz, kein Klartext, fremde Datei, falsches Passwort, Passwortwechsel, Manipulation, Migration, Abbruch, Auto-Sperre, Speicherfehler, Bereinigung, Snapshot/Logo, Fuzzing, CSP, Funktionsdurchlauf, Selbsttest) | 17/17 PASS | 17/17 PASS |
 | T-18 bis T-25 (Dateidialog, Tabs, Browser-Neustart, Offline, Export/Download, fehlerhafter Download, Logo, echte Altversion) | 8/8 PASS | nicht anwendbar¹ |
 | T-26 bis T-37 (Nachtests des Reviews: gefälschter Speicherzustand, Ladewege, Schlüsselrotation, Löschungen, Migrations-Wettlauf, Speicherfehler beim Sperren, Overlays, Doppelklick, Dateiverknüpfung, Style-CSP) | 12/12 PASS | 10/10 PASS (T-34, T-36: nicht anwendbar¹, Mehr-Tab) |
+| T-38 bis T-40 (zweiter Prüfdurchlauf: zurückgespielter Umstellungszustand, gelöschter Zustandseintrag, Entsperren während Passwortwechsel) | 3/3 PASS | 2/2 PASS (T-40: nicht anwendbar¹, Mehr-Tab) |
 | Start-Regression (6 Speicherzustände, je mit Neustart aus verschlüsseltem Bestand) | 6/6 PASS | – |
 | Integrierte Selbstprüfung | 142/142 | 142/142 |
 

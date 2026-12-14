@@ -93,6 +93,9 @@ installiert werden (siehe 23).
 | T-35 | Review CR-P2-4 | „Passwort vergessen → alles löschen“ entfernt auch die gespeicherte Dateiverknüpfung (CR-P2-4/ENG-P1-3) | ● | ● | ○ | ○ |
 | T-36 | Review CR-P3-1 | Fortlaufend schreibende ältere Version: inhaltsgleiche Fassungen einmal, insgesamt begrenzt (CR-P3-1/ENG-P2-6) | ● | – (Mehr-Tab/Netzwerkzähler nur im Chromium-Treiber) | ○ | ○ |
 | T-37 | Review RT-P2 | CSP: injiziertes <style>-Element wird nicht angewendet, eigenes Stylesheet und style-Attribute schon (RT-P2) | ● | ● | ○ | ○ |
+| T-38 | Nachtest N1 | Begonnene Umstellung: Klartext nie automatisch Arbeitsstand (Angebot), zurückgespielter Umstellungszustand wirkungslos | ● | ● | ○ | ○ |
+| T-39 | Nachtest N2 | Gelöschter Zustandseintrag zusammen mit dem Arbeitsstand wird gemeldet und neu angelegt | ● | ● | ○ | ○ |
+| T-40 | Nachtest N3 | Entsperren in Tab B während Passwortwechsel in Tab A: keine Quarantäne, kein Datenverlust | ● | – (Mehr-Tab nur im Chromium-Treiber) | ○ | ○ |
 
 ○ = nicht geprüft (nur über die WebKit-/Chromium-Ergebnisse abgeleitet).
 
@@ -116,7 +119,7 @@ installiert werden (siehe 23).
 | ID | Prüfung | Werkzeug |
 |---|---|---|
 | R-01 | Programmstart in 6 Speicherzuständen + Neustart aus verschlüsseltem Bestand, ohne Seiten- und Konsolenfehler | `test/regression-chrome-startup.mjs` |
-| R-02 | Sicherheitsauswahl (16 Szenarien) | `test/regression-security.mjs` |
+| R-02 | Sicherheitsauswahl (19 Szenarien) | `test/regression-security.mjs` |
 | R-03 | Integrierte Selbstprüfung, 142 Tests (in T-17 in Chromium und WebKitGTK) | Strg+Alt+T |
 | R-04 | Release reproduzierbar, Prüfsummen, Inhaltsscan | `tools/release/build-release.mjs --verify` |
 | R-05 | CSP-Werkzeug: CRLF, auskommentierte Meta-Tags | `tools/build/csp.mjs` (Negativtests, 25) |

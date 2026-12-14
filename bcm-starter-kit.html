@@ -37,7 +37,7 @@
      (style-Attribute), siehe audit/22_CSP_VALIDATION.md.
      Der Wert wird ausschließlich von tools/build/csp.mjs erzeugt — nach
      jeder Skriptänderung: node tools/build/csp.mjs --write -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNOQIanjg1ERDOVeBTggT6ZoWVXDBTOYsGUCyAWQxic='; style-src 'unsafe-inline'; style-src-elem 'sha256-v5WTXqjzE7Lqbcxvzfxae9wPA9fC8pLZZZfmZBW5wqo='; style-src-attr 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/UIFkp04fmpXDz4x52XZiQ7yE2b/FpOQc2ctxElrscM='; style-src 'unsafe-inline'; style-src-elem 'sha256-v5WTXqjzE7Lqbcxvzfxae9wPA9fC8pLZZZfmZBW5wqo='; style-src-attr 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BCM Starter Kit — Open Source Edition</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
@@ -1960,7 +1960,8 @@ async function absorbLegacyPlaintext(legacy, mode, testOpts){
   const alt = SecureStore.keys('recovery_').filter(k=>/altversion/.test(k)).sort((a,b)=>(parseInt(a.slice(9),10)||0)-(parseInt(b.slice(9),10)||0));
   for(let i=0; i<alt.length-ALTVERSION_MAX; i++){ await SecureStore.remove(alt[i]); }
   return {encrypted: toWrite.length, removed, duplicates: plan.filter(p=>p.dup).length, changed,
-          asRecovery: toWrite.filter(p=>!p.role).length, roles: toWrite.filter(p=>p.role).length};
+          asRecovery: toWrite.filter(p=>!p.role).length, roles: toWrite.filter(p=>p.role).length,
+          workbookKeys: toWrite.filter(p=>p.sentinel && !p.role).map(p=>p.logical)};
 }
 /** Übernimmt Klartext und wiederholt den Durchlauf, falls eine ältere Version währenddessen neu geschrieben hat (Review P2-2). @returns {Promise<{encrypted:number, removed:number, duplicates:number, changed:number, asRecovery:number, roles:number}>} */
 let ABSORB_CHAIN = Promise.resolve();
@@ -1972,13 +1973,13 @@ function absorbLegacyUntilStable(mode, testOpts){
 }
 /** @returns {Promise<object>} */
 async function absorbLegacyUntilStableInner(mode, testOpts){
-  const total = {encrypted:0, removed:0, duplicates:0, changed:0, asRecovery:0, roles:0};
+  const total = {encrypted:0, removed:0, duplicates:0, changed:0, asRecovery:0, roles:0, workbookKeys:[]};
   let m = mode;
   for(let round=0; round<3; round++){
     const legacy = detectLegacyPlaintext();
     if(!legacy.any){ legacy.sentinelRecoveries.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); break; }
     const r = await absorbLegacyPlaintext(legacy, m, round===0 ? testOpts : undefined);
-    Object.keys(total).forEach(k=>{ total[k] += (k==='changed' ? 0 : r[k]); });
+    Object.keys(total).forEach(k=>{ if(k==='workbookKeys') total[k] = total[k].concat(r[k]||[]); else if(k!=='changed') total[k] += r[k]; });
     total.changed = r.changed;
     if(!r.changed) break;
     m = 'foreign'; // Neu Geschriebenes ist nie der Hauptstand, sondern eine zusätzliche Fassung.
@@ -2309,6 +2310,8 @@ async function flushAutosaveNow(){
 }
 /** v2.5.0 (Review): laufender Speichervorgang, damit Sperren auf ihn warten kann. @type {Promise<void>|null} */
 let SAVE_IN_FLIGHT = null;
+/** v2.5.0 (Nachtest N6): > 0, solange ein Selbsttest STATE vorübergehend durch synthetische Daten ersetzt. */
+let SELFTEST_STATE_SWAP = 0;
 /** Führt den eigentlichen (verschlüsselten) Speichervorgang aus. @returns {Promise<void>} */
 function performSave(){
   const run = performSaveInner();
@@ -2320,6 +2323,7 @@ function performSave(){
 async function performSaveInner(){
   SAVE_TIMER = null;
   if(!SecureStore.isUnlocked()) return;
+  if(SELFTEST_STATE_SWAP > 0){ SAVE_TIMER = setTimeout(performSave, 200); return; } // synthetischer Testzustand wird nie gespeichert
   const seq = SAVE_SEQ;
   // Review-Befund (P1): Stand EINMAL zu Beginn festhalten. Sperrt die
   // Anwendung während des Speicherns, darf nicht der leere Platzhalter in
@@ -4528,7 +4532,7 @@ function viewVaultCard(){
   const v = readVaultRecord();
   const rec = v.state==='ok' ? v.record : null;
   let html = '<div class="card"><div class="card-title" style="margin-bottom:6px;">Datenschutz und Sperre'+helpBtn('tresor')+'</div>';
-  html += '<div class="card-help">Ihre Daten liegen in diesem Browser verschlüsselt (AES-256-GCM). Der Schlüssel ist nur mit Ihrem Passwort zugänglich und wird beim Sperren aus dem Arbeitsspeicher entfernt.</div>';
+  html += '<div class="card-help">Ihre Daten liegen in diesem Browser verschlüsselt (AES-256-GCM). Der Schlüssel ist nur mit Ihrem Passwort zugänglich und wird beim Sperren verworfen.</div>';
   html += '<table class="dtable"><tbody>';
   html += '<tr><td>Status</td><td><b>Entsperrt</b> (dieser Tab)</td></tr>';
   if(rec){
@@ -8211,7 +8215,7 @@ const HELP_TOPICS = {
   tresor: { title:'Datenschutz: Verschlüsselung und Sperre', body: `
     <p><span class="help-label">Was ist das?</span> Seit Version 2.5.0 speichert das Starter Kit alle Daten im Browser verschlüsselt (AES-256-GCM). Der Schlüssel wird mit Ihrem Passwort geschützt und nur im Arbeitsspeicher gehalten, solange die Anwendung entsperrt ist.</p>
     <p><span class="help-label">Was soll ich hier tun?</span> Sperren Sie die Anwendung, wenn Sie den Platz verlassen („Sperren“ oben rechts). Wählen Sie, nach wie vielen Minuten ohne Eingabe automatisch gesperrt wird. Ändern Sie das Passwort, wenn es Dritten bekannt geworden sein könnte.</p>
-    <p><span class="help-label">Was passiert mit meiner Eingabe?</span> Beim Sperren werden ausstehende Änderungen verschlüsselt gespeichert; anschließend sind Schlüssel und Klartext aus dem Arbeitsspeicher entfernt. Sperren in einem Tab sperrt alle Tabs.</p>
+    <p><span class="help-label">Was passiert mit meiner Eingabe?</span> Beim Sperren werden ausstehende Änderungen verschlüsselt gespeichert; anschließend verwirft die Anwendung Schlüssel und Klartext (der Browser gibt den Speicher bei seiner nächsten Bereinigung frei). Gelingt das Speichern nicht, wird nicht gesperrt, sondern gewarnt. Sperren in einem Tab sperrt alle Tabs. Ein Passwortwechsel erzeugt einen neuen Schlüssel und verschlüsselt alle Daten neu.</p>
     <p><span class="help-label">Was sollte ich beachten?</span> Das Passwort ist <b>nicht wiederherstellbar</b>. Sichern Sie regelmäßig über den verschlüsselten Export. Die Verschlüsselung schützt nicht gegen Schadsoftware oder Browser-Erweiterungen auf dem Gerät, nicht gegen Personen an einer entsperrten Anwendung und nicht für unverschlüsselte Exporte oder die verknüpfte Datei.</p>
     <p class="help-more">Mehr dazu: Benutzerhandbuch, Kapitel 33 „Datenschutz: Verschlüsselung und Sperre“.</p>` },
 
@@ -12397,6 +12401,7 @@ function runSelfTests(){
 
     await asyncTest('createVersion (AP6): "release"-Version mit explizitem Bearbeiter erfasst ihn, nie "Unbekannt"', true, async ()=>{
       const savedState = STATE;
+      SELFTEST_STATE_SWAP++; // Nachtest-Befund N6: währenddessen nicht speichern/sperren
       try{
         STATE = defaultState();
         await createVersion('Erika Musterfrau', 'AP6-Selbsttest', 'release');
@@ -12406,6 +12411,7 @@ function runSelfTests(){
         assertEqual(v.source, 'release', 'Herkunft der Version muss "release" sein');
       } finally {
         STATE = savedState;
+        SELFTEST_STATE_SWAP--;
       }
     });
 
@@ -12625,7 +12631,20 @@ function focusVaultField(){
  * wird der vorherige Zustand vollständig zurückgeschrieben.
  * @param {string} newPassword @param {object} oldRecord @returns {Promise<void>}
  */
+/** Serialisiert Tresor-Vorgänge (Entsperren, Passwortwechsel) über alle Tabs, sofern der Browser Web Locks anbietet (Nachtest-Befund N3). @param {Function} fn @returns {Promise<*>} */
+async function withVaultOpLock(fn){
+  if(typeof navigator!=='undefined' && navigator.locks && typeof navigator.locks.request==='function'){
+    let ran = false;
+    try{ return await navigator.locks.request('bcm-vault-op', async ()=>{ ran = true; return await fn(); }); }
+    catch(e){ if(ran) throw e; /* Web Locks hier nicht nutzbar: ohne Sperre fortfahren */ }
+  }
+  return await fn();
+}
 async function rotateVaultKey(newPassword, oldRecord){
+  return withVaultOpLock(()=>rotateVaultKeyInner(newPassword, oldRecord));
+}
+/** @returns {Promise<{warning:(string|null)}>} */
+async function rotateVaultKeyInner(newPassword, oldRecord){
   if(!SecureStore.isUnlocked()) throw new Error('Speicher gesperrt.');
   // Andere Tabs sperren lassen (sie speichern dabei noch mit dem alten Schlüssel) und kurz abwarten.
   try{ const sig = await sealEnvelope(SecureStore.dek, SecureStore.vaultId, 'locksignal', String(Date.now())); localStorage.setItem(LOCK_SIGNAL_KEY, sig); localStorage.removeItem(LOCK_SIGNAL_KEY); }catch(e){}
@@ -12640,8 +12659,11 @@ async function rotateVaultKey(newPassword, oldRecord){
     try{ wrapped = await wrapDekRaw(raw, newPassword, id); newDek = await importDek(raw); } finally{ raw.fill(0); }
     const sealed = [];
     for(const [k, val] of entries){ sealed.push([k, await sealEnvelope(newDek, id, k, val)]); }
-    if(SecureStore.writes!==writesBefore || !SecureStore.isUnlocked()) continue; // während der Neuverschlüsselung geändert: erneut
     const record = Object.assign({}, oldRecord, wrapped, {id, passwordChangedAt: new Date().toISOString()});
+    // Nachtest-Befund N4: alle Gegenproben VOR dem Austausch, an den Werten im Arbeitsspeicher.
+    const check = await unwrapDekRaw(record, newPassword); check.fill(0);
+    for(const [k, env] of sealed){ if(await openEnvelope(newDek, id, k, env)!==SecureStore.get(k)) throw new Error('Gegenprobe der neu verschlüsselten Daten fehlgeschlagen.'); }
+    if(SecureStore.writes!==writesBefore || !SecureStore.isUnlocked()) continue; // während der Neuverschlüsselung geändert: erneut
     // --- synchroner Austausch ---
     const backup = new Map();
     for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && (k===VAULT_KEY || k.indexOf(ENC_PREFIX)===0)) backup.set(k, localStorage.getItem(k)); }
@@ -12661,10 +12683,11 @@ async function rotateVaultKey(newPassword, oldRecord){
     }
     SecureStore.gen++; // ausstehende Schreibvorgänge mit altem Schlüssel verfallen
     SecureStore.dek = newDek; SecureStore.vaultId = id;
-    // Gegenprobe: neues Passwort liefert den Schlüssel, Arbeitsstand entschlüsselbar
-    const check = await unwrapDekRaw(record, newPassword); check.fill(0);
-    if(SecureStore.has('workbook')) await openEnvelope(newDek, id, 'workbook', localStorage.getItem(ENC_PREFIX+'workbook'));
-    return;
+    // Ab hier gilt das neue Passwort. Eine Nachkontrolle meldet höchstens eine Warnung, nie "fehlgeschlagen".
+    let warning = null;
+    try{ if(SecureStore.has('workbook')) await openEnvelope(newDek, id, 'workbook', localStorage.getItem(ENC_PREFIX+'workbook')); }
+    catch(e){ warning = 'Der gespeicherte Arbeitsstand ließ sich unmittelbar nach dem Wechsel nicht prüfen (möglicherweise von einem anderen Programm verändert). Der Stand in diesem Tab bleibt erhalten und wird beim nächsten Speichern neu geschrieben.'; }
+    return {warning};
   }
   throw new Error('Die Daten änderten sich während des Wechsels fortlaufend. Bitte erneut versuchen.');
 }
@@ -12678,43 +12701,55 @@ async function finishUnlock(opts){
   const vs = readVaultState();
   const pending = !!(vs && vs.migration==='pending');
   const legacy = detectLegacyPlaintext();
-  let absorbError = null, legacyFallback = null;
+  const fresh = !!(opts && opts.fresh);
+  const workbookWasMissing = !SecureStore.has('workbook');
+  const vaultstateWasMissing = !vs;
+  let absorbError = null, adoptKey = null;
   if(legacy.any){
     try{
-      const r = await absorbLegacyUntilStable(pending ? 'migrate' : 'foreign');
-      if(!pending || r.asRecovery>0) LEGACY_WRITER_WARNING = LEGACY_WRITER_WARNING || r.encrypted>0 || r.changed>0;
+      // Nachtest-Befund N1: Nach dem Entsperren wird Klartext NIE automatisch zum
+      // Arbeitsstand — auch nicht bei einer (womöglich zurückgespielten) begonnenen
+      // Umstellung. Er wird als Wiederherstellungsdatensatz abgelegt; die Übernahme
+      // entscheidet die Anwenderin ausdrücklich (Dialog unten).
+      const r = await absorbLegacyUntilStable('foreign');
+      if(r.workbookKeys && r.workbookKeys.length) adoptKey = r.workbookKeys[r.workbookKeys.length-1];
+      if(!pending) LEGACY_WRITER_WARNING = LEGACY_WRITER_WARNING || r.encrypted>0 || r.changed>0;
     }catch(e){
       // Review P2-5: Entsperren nicht scheitern lassen; Klartext bleibt unverändert liegen.
       absorbError = e;
-      if(pending && !SecureStore.has('workbook') && legacy.workbook) legacyFallback = legacy.workbook;
     }
   } else if(legacy.sentinelRecoveries.length){
     legacy.sentinelRecoveries.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
   }
-  if(pending && !absorbError){
-    if(!SecureStore.has('workbook')){ try{ await SecureStore.set('workbook', JSON.stringify(persistableSnapshot())); }catch(e){} }
+  // Ein Tresor ab 2.5.0 hat immer einen Arbeitsstand und einen Zustandseintrag.
+  if(!SecureStore.has('workbook')){ try{ await SecureStore.set('workbook', JSON.stringify(persistableSnapshot())); }catch(e){} }
+  if(vaultstateWasMissing || (pending && !absorbError)){
     try{
       await writeVaultState('done');
-      const rec = readVaultRecord(); if(rec.state==='ok' && rec.record.id===SecureStore.vaultId){ rec.record.migration = 'done'; writeVaultRecord(rec.record); }
-      toast('Die Umstellung auf verschlüsselte Speicherung wurde abgeschlossen.');
-    }catch(e){ absorbError = e; }
+      const rec = readVaultRecord(); if(rec.state==='ok' && rec.record.id===SecureStore.vaultId && rec.record.migration!=='done'){ rec.record.migration = 'done'; writeVaultRecord(rec.record); }
+      if(pending) toast('Die Umstellung auf verschlüsselte Speicherung wurde abgeschlossen.');
+    }catch(e){ if(pending) absorbError = absorbError || e; }
+    // Nachtest-Befund N1: nach Abschluss einer Umstellung neuer Schlüssel und neue Tresor-ID,
+    // damit Chiffretexte aus der Umstellungsphase (z. B. „pending“) nicht zurückgespielt werden können.
+    if(pending && !absorbError && opts && opts.pw){ try{ await rotateVaultKeyInner(opts.pw, readVaultRecord().record); }catch(e){ /* Daten bleiben gültig; Rotation beim Passwortwechsel möglich */ } }
   }
-  // Review P2-3: fehlender Arbeitsstand in einem benutzten Tresor wird gemeldet, nicht still als leer geöffnet.
-  if(!SecureStore.has('workbook') && !legacyFallback && !(opts && opts.fresh) && SecureStore.has('vaultstate')){
+  // Review P2-3 / Nachtest N2: fehlender Arbeitsstand oder fehlender Zustandseintrag wird gemeldet.
+  if(!fresh && !pending && (workbookWasMissing || vaultstateWasMissing)){
     INTEGRITY_NOTICE = INTEGRITY_NOTICE || {logical: [], moved: []};
-    INTEGRITY_NOTICE.missing = ['workbook'];
+    INTEGRITY_NOTICE.missing = [].concat(workbookWasMissing ? ['workbook'] : [], vaultstateWasMissing ? ['vaultstate'] : []);
   }
-  STATE = loadStateFromRaw(legacyFallback!==null ? legacyFallback : SecureStore.get('workbook'));
+  STATE = loadStateFromRaw(SecureStore.get('workbook'));
   versionChecksumCache = {};
   DIRTY = false; SAVE_STATUS.browser = 'saved';
   LAST_ACTIVITY_AT = Date.now();
   // Review (P4): aktualisierten/bereinigten Stand sofort speichern, sonst wiederholen sich
   // Datenmodell-Aktualisierung und Vorab-Sicherung bei jedem Entsperren.
-  if(PENDING_MIGRATION_NOTICE || PENDING_CLEANUP_NOTICE || legacyFallback!==null) autosave();
+  if(PENDING_MIGRATION_NOTICE || PENDING_CLEANUP_NOTICE) autosave();
   render();
   if(!(opts && opts.noReconnect)) App.tryReconnectFile();
   showPostLoadNotices();
-  if(absorbError) App.showMigrationIncompleteNotice(friendlyStorageError(absorbError), legacyFallback!==null);
+  if(absorbError) App.showMigrationIncompleteNotice(friendlyStorageError(absorbError), false);
+  else if(adoptKey && pending && workbookWasMissing) App.showAdoptLegacyOffer(adoptKey);
   else if(LEGACY_WRITER_WARNING) App.showLegacyWriterNotice();
   if(INTEGRITY_NOTICE) App.showIntegrityNotice();
 }
@@ -12725,6 +12760,7 @@ async function finishUnlock(opts){
 async function lockVault(reason){
   if(!SecureStore.isUnlocked()) return;
   const force = reason==='rekey' || reason==='discard';
+  for(let i=0; SELFTEST_STATE_SWAP>0 && i<100; i++) await new Promise(r=>setTimeout(r, 50)); // Selbsttest-Zustand erst zurücksetzen lassen
   if(!force){
     try{ await flushAutosaveNow(); await flushAutosaveNow(); await SecureStore.flush(); }catch(e){ /* Status unten */ }
     if(!SecureStore.isUnlocked()) return; // inzwischen anderweitig gesperrt
@@ -12839,6 +12875,8 @@ Object.assign(App, {
       if(!SecureStore.has('workbook')) await SecureStore.set('workbook', JSON.stringify(persistableSnapshot()));
       await writeVaultState('done');
       record.migration = 'done'; writeVaultRecord(record);
+      // Nachtest-Befund N1: Chiffretexte aus der Umstellungsphase durch neuen Schlüssel entwerten.
+      try{ await rotateVaultKey(pw, readVaultRecord().record); }catch(e){ /* nicht kritisch */ }
       VAULT_UI.busy = false;
       await finishUnlock({fresh: true});
       const leftover = detectLegacyPlaintext().any;
@@ -12855,9 +12893,15 @@ Object.assign(App, {
     const el = document.getElementById('vault-unlock-pw');
     const pw = el ? el.value : '';
     if(!pw){ VAULT_UI.message = 'Bitte Passwort eingeben.'; render(); focusVaultField(); return; }
-    const v = readVaultRecord();
-    if(v.state!=='ok'){ computeVaultMode(); render(); return; }
     VAULT_UI.busy = true; VAULT_UI.message = ''; render();
+    // Nachtest-Befund N3: Entsperren und Passwortwechsel anderer Tabs nicht verschränken.
+    return withVaultOpLock(()=>App.vaultUnlockInner(pw));
+  },
+  /** @param {string} pw @returns {Promise<void>} */
+  async vaultUnlockInner(pw){
+    const v = readVaultRecord();
+    if(v.state!=='ok'){ VAULT_UI.busy = false; computeVaultMode(); render(); return; }
+    if(VAULT_UI.testHookAfterRead) await VAULT_UI.testHookAfterRead(); // nur für Tests (T-40)
     let dek;
     try{ dek = await importDek(await unwrapDekRaw(v.record, pw)); }
     catch(e){
@@ -12869,13 +12913,21 @@ Object.assign(App, {
     }
     try{
       const {cache, issues} = await loadEncryptedEntries(dek, v.record.id);
+      // Nachtest-Befund N3: Wurden die Schlüsseldaten inzwischen (z. B. durch einen Passwortwechsel
+      // in einem anderen Tab) ersetzt, nichts in die Quarantäne verschieben und nicht entsperren.
+      const now = readVaultRecord();
+      if(now.state!=='ok' || now.record.id!==v.record.id || now.record.wrap.data!==v.record.wrap.data){
+        VAULT_UI.busy = false;
+        VAULT_UI.message = 'Die Schlüsseldaten wurden gerade geändert (zum Beispiel durch einen Passwortwechsel in einem anderen Tab). Es wurde nichts verändert. Bitte mit dem aktuellen Passwort erneut entsperren.';
+        computeVaultMode(); render(); focusVaultField(); return;
+      }
       if(issues.length){
         const moved = quarantineEntries(issues);
         INTEGRITY_NOTICE = {logical: issues.map(i=>i.logical), moved};
       }
       SecureStore.dek = dek; SecureStore.vaultId = v.record.id; SecureStore.cache = cache;
       VAULT_UI.busy = false; VAULT_UI.fails = 0; VAULT_UI.message = '';
-      await finishUnlock();
+      await finishUnlock({pw});
     }catch(e){
       SecureStore.lock(); VAULT_UI.busy = false;
       VAULT_UI.message = 'Entsperren fehlgeschlagen: '+((e&&e.message)||'unbekannter Fehler');
@@ -12943,9 +12995,10 @@ Object.assign(App, {
     try{ const raw = await unwrapDekRaw(v.record, oldPw); raw.fill(0); }
     catch(e){ resetBtn(); toast('Das bisherige Passwort ist falsch.'); return; }
     try{
-      await rotateVaultKey(a, v.record);
+      const r = await rotateVaultKey(a, v.record);
       closeModal();
-      toast('Passwort geändert und Daten mit neuem Schlüssel verschlüsselt. Bitte das neue Passwort sicher aufbewahren.');
+      toast('Passwort geändert und Daten mit neuem Schlüssel verschlüsselt. Ab sofort gilt nur noch das NEUE Passwort; bitte sicher aufbewahren.');
+      if(r && r.warning){ autosave(); openModal('<h3>Passwort geändert — Integritätshinweis</h3><p class="small"><b>Das neue Passwort ist aktiv.</b> '+escapeHtml(r.warning)+'</p><div class="modal-actions"><button class="btn btn-primary"'+act('click','closeModal')+'>Verstanden</button></div>'); }
     }catch(e){
       resetBtn();
       toast('Passwortwechsel fehlgeschlagen ('+friendlyStorageError(e)+'); das bisherige Passwort gilt weiter.');
@@ -12982,13 +13035,27 @@ Object.assign(App, {
     if(SAVE_STATUS.browser==='error'){ DIRTY = true; await performSave(); }
     await lockVault('manual');
   },
+  /** Nachtest-Befund N1: Angebot, den bei einer begonnenen Umstellung gefundenen Klartext-Arbeitsstand ausdrücklich zu übernehmen. @param {string} key Recovery-Schlüssel @returns {void} */
+  showAdoptLegacyOffer(key){
+    let info = '';
+    try{
+      const o = JSON.parse(SecureStore.get(key)||'null');
+      const names = (o && Array.isArray(o.processes) ? o.processes : []).slice(0, 5).map(p=>p && p.steckbrief && p.steckbrief.name).filter(Boolean);
+      info = '<ul class="small" style="margin:6px 0 10px;padding-left:18px;"><li>Kunde: '+escapeHtml(o && o.meta && o.meta.kundenname || '—')+'</li><li>'+escapeHtml(String(o && Array.isArray(o.processes) ? o.processes.length : 0))+' Prozessakte(n)'+(names.length ? ': '+names.map(escapeHtml).join(', ') : '')+'</li></ul>';
+    }catch(e){}
+    openModal('<h3>Begonnene Umstellung: unverschlüsselten Arbeitsstand übernehmen?</h3>'+
+      '<p class="small" data-notice="adopt-legacy">Beim Entsperren wurde ein unverschlüsselter Arbeitsstand gefunden. Er wurde verschlüsselt als Wiederherstellungsdatensatz abgelegt, aber <b>nicht</b> automatisch geöffnet, denn auch eine andere Datei auf diesem Rechner könnte ihn abgelegt haben.</p>'+info+
+      '<p class="small">Übernehmen Sie ihn nur, wenn Sie ihn als Ihren eigenen Stand erkennen. Er wird dabei wie ein Import geprüft. Sie finden ihn auch später unter Einstellungen → Wiederherstellung und Sicherungen.</p>'+
+      '<div class="modal-actions"><button class="btn"'+act('click','closeModal')+'>Nicht übernehmen</button>'+
+      '<button class="btn btn-primary"'+act('click','App.attemptRecoveryAction',actStr(key))+'>Als Arbeitsstand übernehmen</button></div>');
+  },
   /** Review P2-5: Umstellung bzw. Übernahme unverschlüsselter Daten nicht abgeschlossen. @param {string} reason @param {boolean} showingLegacy @returns {void} */
   showMigrationIncompleteNotice(reason, showingLegacy){
     openModal('<h3>Unverschlüsselte Daten konnten nicht übernommen werden</h3>'+
       '<p class="small">Grund: '+escapeHtml(reason)+' Die unverschlüsselten Daten der älteren Version bleiben unverändert im Browser erhalten; es wurde nichts gelöscht.</p>'+
       (showingLegacy ? '<p class="small">Angezeigt wird der unverschlüsselte Arbeitsstand. Änderungen werden verschlüsselt gespeichert, sobald wieder genug Speicherplatz frei ist.</p>' : '')+
       '<p class="small">Geben Sie Speicherplatz frei (z. B. nicht mehr benötigte Sicherungen und Wiederherstellungsdaten unter Einstellungen löschen oder Daten anderer lokal geöffneter HTML-Dateien entfernen). Beim nächsten Entsperren wird die Übernahme erneut versucht.</p>'+
-      '<div class="modal-actions"><button class="btn btn-primary"'+act('click','closeModal')+'>Verstanden</button></div>');
+      '<div class="modal-actions"><button class="btn"'+act('click','App.vaultDownloadLegacy')+'>Unverschlüsselte Daten herunterladen</button><button class="btn btn-primary"'+act('click','closeModal')+'>Verstanden</button></div>');
   },
   /** Hinweis: eine ältere Version hat unverschlüsselt geschrieben. @returns {void} */
   showLegacyWriterNotice(){
@@ -13008,6 +13075,7 @@ Object.assign(App, {
     const wbMissing = !!(n.missing && n.missing.indexOf('workbook')>-1);
     openModal('<h3>Gespeicherte Daten wurden verändert oder sind beschädigt</h3>'+
       (n.logical.length ? '<p class="small">Folgende verschlüsselte Einträge ließen sich nicht authentifizieren und wurden <b>nicht</b> geladen: '+n.logical.map(escapeHtml).join(', ')+'. Mögliche Ursachen: Manipulation durch ein anderes Programm oder eine andere Datei, ein Speicherfehler oder ein abgebrochener Schreibvorgang.</p>' : '')+
+      (n.missing && n.missing.indexOf('vaultstate')>-1 ? '<p class="small"><b>Ein interner Zustandseintrag fehlte</b> (er wurde gelöscht, z. B. durch eine andere Datei oder ein anderes Programm) und wurde neu angelegt.</p>' : '')+
       (wbMissing ? '<p class="small"><b>Der verschlüsselte Arbeitsstand fehlt.</b> Er wurde gelöscht, zum Beispiel durch eine andere Datei, ein anderes Programm oder eine Browser-Bereinigung. Es wurde ein leerer Stand geöffnet. Prüfen Sie unter Einstellungen → Wiederherstellung und Sicherungen, ob eine automatische Sicherung vorhanden ist, oder importieren Sie einen Export.</p>' : '')+
       (wbHit ? '<p class="small"><b>Der Arbeitsstand ist betroffen.</b> Es wurde ein leerer Stand geöffnet. Prüfen Sie unter Einstellungen → Wiederherstellung und Sicherungen, ob eine intakte automatische Sicherung vorhanden ist, oder importieren Sie einen Export.</p>' : '')+
       (n.logical.length ? '<p class="small muted">Die betroffenen Chiffretexte wurden unverändert in die Quarantäne verschoben (Einstellungen) und nicht überschrieben.</p>' : '')+

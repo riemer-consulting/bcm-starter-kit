@@ -8,7 +8,7 @@
    und `node test/run-all.mjs --legacy /tmp/bcm-v2.4.2.html`. Erwartet:
    - statische Prüfungen S-01 bis S-10 bestanden;
    - Startup-Regression 6/6 (inkl. Neustart aus verschlüsseltem Bestand, ohne Konsolenfehler);
-   - E2E Chromium 37/37 (`--strict`), WebKitGTK 26/26 (`xvfb-run`);
+   - E2E Chromium 40/40 (`--strict`), WebKitGTK 28/28 (`xvfb-run`);
    - Release-Verifikation OK.
 3. **Selbstprüfung:** Strg+Alt+T, erwartet alle Tests bestanden (aktuell 142;
    in T-17 automatisiert).

@@ -5,8 +5,8 @@
 | Job | Inhalt | Laufzeit (lokal gemessen) |
 |---|---|---|
 | `statisch` | Node-Version, `test/static/checks.mjs` (S-01 bis S-10), `tools/release/build-release.mjs --verify` (zweifacher Build, Reproduzierbarkeit, Prüfsummen, Inhaltsprüfung) | < 30 s |
-| `chromium` | Altversion v2.4.2 per `git show` bereitstellen, `npm ci --ignore-scripts`, Playwright-Chromium installieren, Start-Regression, E2E-Suite `--strict --legacy` (T-01 bis T-37) | ca. 2–3 min |
-| `webkitgtk` | `webkit2gtk-driver` und `xvfb` aus Ubuntu-Paketen, E2E-Suite `--strict` (26 browserunabhängige Szenarien) | ca. 2–3 min |
+| `chromium` | Altversion v2.4.2 per `git show` bereitstellen, `npm ci --ignore-scripts`, Playwright-Chromium installieren, Start-Regression, E2E-Suite `--strict --legacy` (T-01 bis T-40) | ca. 2–3 min |
+| `webkitgtk` | `webkit2gtk-driver` und `xvfb` aus Ubuntu-Paketen, E2E-Suite `--strict` (28 browserunabhängige Szenarien) | ca. 2–3 min |
 
 Abdeckung der geforderten Prüfungen:
 
@@ -49,7 +49,7 @@ Abdeckung der geforderten Prüfungen:
 wie die CI (siehe `test/README.md`). Lokal belegt sind am 14.12.2026:
 - S-01 bis S-10;
 - Start-Regression;
-- T-01 bis T-37 in Chromium (37), 26 Szenarien in WebKitGTK;
+- T-01 bis T-40 in Chromium (40), 28 Szenarien in WebKitGTK;
 - Release-Verifikation.
 
 Die Ergebnisse stehen in `27`.

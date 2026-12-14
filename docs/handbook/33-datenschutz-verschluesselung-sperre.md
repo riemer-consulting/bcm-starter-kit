@@ -46,7 +46,16 @@ erscheint stattdessen **„Ihre Daten werden jetzt verschlüsselt“**:
   unverschlüsselten Einträge.
 - Bricht der Vorgang ab, zum Beispiel weil der Browser geschlossen wird,
   gehen keine Daten verloren. Beim nächsten Entsperren wird die Umstellung
-  fortgesetzt. Ein Abbruch wird nie als Erfolg gemeldet.
+  fortgesetzt. Ein Abbruch wird nie als Erfolg gemeldet. War der
+  Arbeitsstand zum Zeitpunkt des Abbruchs noch nicht verschlüsselt, legt die
+  Anwendung ihn verschlüsselt als Wiederherstellungsdatensatz ab und
+  **fragt Sie**, ob Sie ihn als Arbeitsstand übernehmen möchten. Sie zeigt
+  dazu Kundenname und Prozessakten an. Übernehmen Sie ihn nur, wenn Sie ihn
+  als Ihren Stand erkennen — auch eine andere Datei auf dem Rechner könnte
+  unverschlüsselte Daten abgelegt haben.
+- Nach Abschluss der Umstellung erzeugt die Anwendung einen neuen
+  Datenschlüssel. Daten aus der Umstellungsphase können danach nicht mehr
+  zurückgespielt werden.
 - Ist der Speicherplatz des Browsers voll, wird die Umstellung nicht
   abgeschlossen. Sie können trotzdem entsperren; die unverschlüsselten Daten
   bleiben erhalten und Sie erhalten einen Hinweis, wie Sie Platz schaffen.

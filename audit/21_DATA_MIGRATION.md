@@ -39,9 +39,21 @@ angelegt), werden gelöscht.
    weiteren Durchlauf als „altversion“ übernommen
    (`absorbLegacyUntilStable`, höchstens drei Durchläufe, T-30).
    `bcm_workbook_v1` erhält den Platzhalter.
-5. `vaultstate` und Tresor-Datensatz auf `done` setzen; Arbeitsstand über den
-   Ladepfad laden (Schema-Migration, **Prüfung wie ein Import**,
-   Recovery-Dialog bei beschädigten Daten).
+5. `vaultstate` und Tresor-Datensatz auf `done` setzen.
+6. **Schlüsselrotation** (Nachtest-Befund N1): neuer Datenschlüssel und neue
+   Tresor-ID. Chiffretexte aus der Umstellungsphase — insbesondere ein
+   `vaultstate` mit `pending` — sind danach nicht mehr entschlüsselbar und
+   können nicht zurückgespielt werden.
+7. Arbeitsstand über den Ladepfad laden (Schema-Migration, **Prüfung wie
+   ein Import**, Recovery-Dialog bei beschädigten Daten).
+
+**Fortsetzung nach einem Abbruch** (beim nächsten Entsperren): Klartext wird
+**nie automatisch** zum Arbeitsstand. Er wird als `recovery_…_altversion`
+abgelegt (inhaltsgleiche, bereits verschlüsselte Einträge werden nur
+entfernt). Fehlt der verschlüsselte Arbeitsstand, bietet ein Dialog die
+Übernahme an (mit Kundenname und Prozessakten zur Wiedererkennung); die
+Übernahme läuft über die Importprüfung. Danach Schlüsselrotation wie in
+Schritt 6 (das Passwort liegt beim Entsperren vor).
 
 Schlägt ein Schritt fehl, wird gesperrt und die Meldung lautet
 „Die Umstellung wurde **NICHT** abgeschlossen … Ihre bisherigen Daten sind

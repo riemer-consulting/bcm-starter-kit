@@ -89,7 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Einzelheiten: `audit/26_INDEPENDENT_REVIEW_V250.md`.
 
 ### Quality / Supply Chain
-- Testsuite `test/e2e/suite.mjs` mit 37 Szenarien; sie läuft in Chromium
+- Testsuite `test/e2e/suite.mjs` mit 40 Szenarien; sie läuft in Chromium
   (Playwright) und WebKitGTK (WebDriver). Dazu kommen zehn statische Prüfungen
   (`test/static/checks.mjs`, u. a. Aktualität des Handbuch-PDFs) und ein
   Gesamt-Runner (`test/run-all.mjs`).
