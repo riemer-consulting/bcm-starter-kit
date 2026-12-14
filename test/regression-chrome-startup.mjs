@@ -136,7 +136,8 @@ async function runScenario(browser, scenario){
   if(vaultTitle===expectedTitle){
     await page.evaluate(pw=>{ try{ App.acceptTerms(); }catch(e){} document.getElementById('vault-pw').value = pw; document.getElementById('vault-pw2').value = pw;
       if(document.getElementById('vault-title').textContent==='Datenschutz einrichten') App.vaultSetup(); else App.vaultMigrate(); }, 'Startup-Regression-Passwort-2026');
-    await page.waitForFunction(()=>SecureStore.isUnlocked(), null, {timeout: 30000}).catch(()=>{});
+    // fertig geladen = entsperrt, nicht mehr beschäftigt (Migration/Schlüsselrotation) und Sperrbildschirm entfernt
+    await page.waitForFunction(()=>SecureStore.isUnlocked() && !VAULT_UI.busy && !document.getElementById('vault-gate'), null, {timeout: 30000}).catch(()=>{});
     await page.waitForTimeout(500);
     afterUnlock = await page.evaluate(()=>({
       unlocked: SecureStore.isUnlocked(), processes: STATE.processes.length, schema: STATE.schemaVersion,
@@ -151,7 +152,7 @@ async function runScenario(browser, scenario){
     const title = await page.evaluate(()=>{ const t = document.getElementById('vault-title'); return t ? t.textContent : null; });
     if(title==='Gesperrt'){
       await page.evaluate(pw=>{ document.getElementById('vault-unlock-pw').value = pw; App.vaultUnlock(); }, 'Startup-Regression-Passwort-2026');
-      await page.waitForFunction(()=>SecureStore.isUnlocked(), null, {timeout: 30000}).catch(()=>{});
+      await page.waitForFunction(()=>SecureStore.isUnlocked() && !VAULT_UI.busy && !document.getElementById('vault-gate'), null, {timeout: 30000}).catch(()=>{});
       await page.waitForTimeout(400);
     }
     restart = await page.evaluate(t=>({ title: t, unlocked: SecureStore.isUnlocked(), processes: STATE.processes.length }), title);

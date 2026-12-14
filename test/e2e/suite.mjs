@@ -515,11 +515,14 @@ T('T-36', 'Fortlaufend schreibende ältere Version: inhaltsgleiche Fassungen ein
   await fresh(d); await setup(d); await withDemo(d, 'SYNTH-T36');
   const o = await d.newTab(); await o.goto(FOREIGN); await sleep(300);
   const wb = legacyPayload('SYNTH-ALT-T36').bcm_workbook_v1;
-  for (let i = 0; i < 4; i++) { await o.eval(w => { localStorage.setItem('bcm_workbook_v1', w); return true; }, wb); await sleep(500); }
-  const n1 = await d.eval(() => SecureStore.keys('recovery_').filter(k => /altversion/.test(k)).length);
+  const altCount = () => SecureStore.keys('recovery_').filter(k => /altversion/.test(k)).length;
+  await o.eval(w => { localStorage.setItem('bcm_workbook_v1', w); return true; }, wb);
+  await waitFor(d, () => SecureStore.keys('recovery_').some(k => /altversion/.test(k)) && !localStorage.getItem('bcm_workbook_v1').includes('SYNTH-ALT-T36'), 10000, 'erste Übernahme');
+  for (let i = 0; i < 3; i++) { await o.eval(w => { localStorage.setItem('bcm_workbook_v1', w); return true; }, wb); await waitFor(d, () => !localStorage.getItem('bcm_workbook_v1').includes('SYNTH-ALT-T36'), 10000, 'Übernahme ' + i); }
+  const n1 = await d.eval(altCount);
   assert(n1 === 1, 'Inhaltsgleiche Fassungen mehrfach abgelegt', n1);
-  for (let i = 0; i < 14; i++) { await o.eval(w => { localStorage.setItem('bcm_workbook_v1', w); return true; }, wb.replace('SYNTH-ALT-T36', 'SYNTH-ALT-T36-' + i)); await sleep(400); }
-  const n2 = await d.eval(() => SecureStore.keys('recovery_').filter(k => /altversion/.test(k)).length);
+  for (let i = 0; i < 14; i++) { await o.eval(w => { localStorage.setItem('bcm_workbook_v1', w); return true; }, wb.replace('SYNTH-ALT-T36', 'SYNTH-ALT-T36-' + i)); await waitFor(d, () => !localStorage.getItem('bcm_workbook_v1').includes('SYNTH-ALT-T36'), 10000, 'Übernahme ' + i); }
+  const n2 = await d.eval(altCount);
   assert(n2 <= 10, 'Übernahmen nicht begrenzt', n2);
   assert(await d.eval(() => STATE.processes[0].steckbrief.name) === 'SYNTH-T36', 'Arbeitsstand verändert');
 });

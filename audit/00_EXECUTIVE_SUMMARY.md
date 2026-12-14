@@ -41,7 +41,7 @@ fünf P1 und 13 P2; in Runde 2 ein P1 und drei P2 in der Tresorlogik. Details:
 - Ältere Kopien der Programmdatei sollten gelöscht werden.
 
 **Testergebnisse** (lokal, Commit des RC, siehe [27](27_RELEASE_CANDIDATE_V250.md)):
-40/40 Szenarien in Chromium, 28/28 in WebKitGTK, 10/10 statische Prüfungen,
+40/40 Szenarien in Chromium, 29/29 in WebKitGTK, 10/10 statische Prüfungen,
 6/6 Startszenarien inkl. Neustart aus verschlüsseltem Bestand, 142/142
 integrierte Selbsttests, Release reproduzierbar. Alle Testdaten synthetisch.
 

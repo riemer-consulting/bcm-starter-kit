@@ -37,7 +37,7 @@
      (style-Attribute), siehe audit/22_CSP_VALIDATION.md.
      Der Wert wird ausschließlich von tools/build/csp.mjs erzeugt — nach
      jeder Skriptänderung: node tools/build/csp.mjs --write -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/UIFkp04fmpXDz4x52XZiQ7yE2b/FpOQc2ctxElrscM='; style-src 'unsafe-inline'; style-src-elem 'sha256-v5WTXqjzE7Lqbcxvzfxae9wPA9fC8pLZZZfmZBW5wqo='; style-src-attr 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f3F0LZqA8R6gVNshSochzMMljwRlpt5XpQ/1EttDci8='; style-src 'unsafe-inline'; style-src-elem 'sha256-v5WTXqjzE7Lqbcxvzfxae9wPA9fC8pLZZZfmZBW5wqo='; style-src-attr 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BCM Starter Kit — Open Source Edition</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
@@ -11078,10 +11078,10 @@ function runSelfTests(){
   });
   // v2.5.0 (Red-Team-Review): gespeicherte/wiederhergestellte Daten werden wie ein Import geprüft.
   test('normalizeForState: unbekannte Enum-Werte (Markup) werden ersetzt, eigene Daten nicht durch Importgrenzen abgelehnt', true, ()=>{
-    const p = newProcess('SYNTH-Norm'); p.steckbrief.kritikalitaet = '<b>x</b>';
+    const p = newProcess('SELBSTTEST-Norm'); p.steckbrief.kritikalitaet = '<b>x</b>';
     const r = normalizeForState({schemaVersion: CURRENT_SCHEMA_VERSION, processes:[p], resources:[], massnahmen:[], versions:[]});
     assertTrue(r.data && r.data.processes[0].steckbrief.kritikalitaet!=='<b>x</b>', 'Markup-Wert blieb erhalten', r.data && r.data.processes[0].steckbrief.kritikalitaet);
-    const many = []; for(let i=0;i<IMPORT_LIMITS.maxVersions+2;i++) many.push({nr:i+1, createdAt:'2026-01-01T00:00:00.000Z', bearbeiter:'SYNTH', kommentar:'', snapshot:'{"processes":[]}', checksum:null});
+    const many = []; for(let i=0;i<IMPORT_LIMITS.maxVersions+2;i++) many.push({nr:i+1, createdAt:'2026-01-01T00:00:00.000Z', bearbeiter:'SELBSTTEST', kommentar:'', snapshot:'{"processes":[]}', checksum:null});
     const own = normalizeForState({schemaVersion: CURRENT_SCHEMA_VERSION, processes:[], versions: many}, {ownData:true});
     assertTrue(!!own.data && own.data.versions.length===many.length, 'eigene Daten mit vielen Versionen abgelehnt oder gekürzt', own.error);
     assertTrue(IMPORT_LIMITS.maxVersions===100, 'Importgrenzen nach der Prüfung nicht wiederhergestellt', IMPORT_LIMITS.maxVersions);
