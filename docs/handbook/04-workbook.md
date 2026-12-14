@@ -10,15 +10,18 @@ Die Anwendungsdatei `bcm-starter-kit.html` selbst enthält **keine**
 Eingaben — sie ist nur das Programm. Ihre Daten werden getrennt davon
 gespeichert, und zwar auf eine von zwei Arten:
 
-1. **Im Browser** (Standard): Ihr Workbook liegt im lokalen Speicher
-   („LocalStorage") des Browserprofils, in dem Sie die Anwendung geöffnet
-   haben. Es wird automatisch gespeichert, sobald Sie etwas ändern — Sie
-   müssen nichts anklicken. Dieser Speicher ist an den Browser und das
-   Gerät gebunden.
+1. **Im Browser** (Standard): Ihr Workbook liegt **verschlüsselt** im
+   lokalen Speicher („LocalStorage") des Browserprofils, in dem Sie die
+   Anwendung geöffnet haben. Es wird automatisch gespeichert, sobald Sie
+   etwas ändern — Sie müssen nichts anklicken. Dieser Speicher ist an den
+   Browser und das Gerät gebunden; lesbar ist er nur mit Ihrem Passwort
+   (siehe [Kapitel 33](33-datenschutz-verschluesselung-sperre.md)).
 2. **In einer verknüpften Datei** (optional, nur Chrome/Edge/Opera/Brave):
    Sie können die Anwendung mit einer echten Datei auf Ihrem Rechner
    verknüpfen. Jede Änderung wird dann automatisch in diese Datei
    geschrieben — ähnlich wie bei einem Textverarbeitungsprogramm.
+   **Achtung:** Die verknüpfte Datei ist **unverschlüsselt**. Legen Sie sie
+   nur in einem geschützten Ordner ab.
 
 Die obere Leiste zeigt jederzeit, welcher Fall aktuell gilt: "Lokal
 gespeichert", "Nur im Browser gespeichert" oder "Verknüpft mit: …".

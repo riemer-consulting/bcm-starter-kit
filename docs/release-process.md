@@ -77,32 +77,61 @@ Before tagging a release, verify all of the following:
    `kdfIterationsForPayload()` changes: a lost password is unrecoverable by
    design, so an unreadable file is unrecoverable data.
 
-## Producing the release artifact
+## Producing the release artifacts (since 2.5.0)
 
-There is nothing to build. The release artifact **is**
-`bcm-starter-kit.html`, taken as-is from the repository at the tagged commit.
-
-Generate a checksum so downstream users can verify integrity:
+Releases are built reproducibly with a script that uses only Node.js:
 
 ```sh
-sha256sum bcm-starter-kit.html
+node tools/build/csp.mjs --check          # CSP hash matches the script
+node test/run-all.mjs --legacy <v2.4.2 html>   # all checks, identical to CI
+node tools/release/build-release.mjs --label rc1   # or without --label for the final release
 ```
 
-Include this checksum in the GitHub release notes.
+Output in `dist/bcm-starter-kit-vX.Y.Z[-label]/`:
+
+| File | Purpose |
+|---|---|
+| `bcm-starter-kit-vX.Y.Z.zip` | the distribution package — only allowlisted files (app, licence, docs, demo data); never `audit/`, `test/`, `tools/`, `tabletop-regie/` |
+| `bcm-starter-kit.html` | the application on its own (byte-identical to the copy in the ZIP) |
+| `release-manifest.json` | version, source commit, working-tree state, every file with size and SHA-256, CSP hash, build tool versions |
+| `sbom.cdx.json` | CycloneDX 1.5 SBOM — the application has no runtime dependencies |
+| `SHA256SUMS` | checksums of all of the above (`sha256sum -c SHA256SUMS`) |
+| `SHA256SUMS.sig` | optional SSH signature (`--sign <private key>`), see below |
+
+The ZIP is written with fixed timestamps and without compression, so two
+builds of the same commit are **bit-identical**; `--verify` builds twice,
+compares, validates every checksum against the manifest and scans the
+package for forbidden paths, secrets, test markers and real e-mail
+addresses. CI runs `--verify` on every push (without publishing anything).
+
+### Signing (authenticity)
+
+Checksums prove integrity, not origin. To prove origin, the maintainer signs
+`SHA256SUMS` with an SSH key that is registered on their GitHub account:
+
+```sh
+node tools/release/build-release.mjs --sign ~/.ssh/id_ed25519
+# users verify with the maintainer's public key published in the repository/README:
+ssh-keygen -Y verify -f allowed_signers -I maintainer -n file -s SHA256SUMS.sig < SHA256SUMS
+```
+
+Alternatively, GitHub artifact attestations can be added to a manually
+triggered release workflow once the maintainer approves that change.
 
 ## Tagging and publishing
 
-1. Commit the version bump and changelog entry.
-2. Tag the commit: `git tag -a vX.Y.Z -m "vX.Y.Z"` (match the tag to
-   `APP_VERSION`, prefixed with `v`).
-3. Push the tag: `git push origin vX.Y.Z`.
-4. Create a GitHub Release from the tag, using the corresponding
-   `CHANGELOG.md` section as the release notes body, and attach:
-   - `bcm-starter-kit.html`
-   - the SHA-256 checksum (as text in the release notes, and/or as a
-     `.sha256` file attachment)
-   - `LICENSE` and `NOTICE` (for convenience; they're also in the
-     repository)
+Publishing is a **manual, explicit step by the maintainer** — the pipeline
+never publishes on its own.
+
+1. Commit the version bump and changelog entry; ensure CI is green.
+2. Build the artifacts as above from a clean working tree
+   (`release-manifest.json` must show `"workingTreeClean": true`).
+3. Tag the commit: `git tag -a vX.Y.Z -m "vX.Y.Z"` and push the tag.
+4. Create a GitHub Release from the tag, with the `CHANGELOG.md` section as
+   notes, and attach **all** files from the `dist/` folder. Paste the content
+   of `SHA256SUMS` into the release notes.
+5. Download the attached ZIP once from the release page and run
+   `sha256sum -c SHA256SUMS` to confirm the published files match.
 
 ## Post-release
 

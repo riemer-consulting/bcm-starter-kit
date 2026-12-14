@@ -23,7 +23,11 @@ Das Starter Kit legt automatisch eine Sicherung an, bevor:
 - ein Konflikt zwischen mehreren offenen Tabs aufgelöst wird.
 
 Es werden bis zu 5 Sicherungen rotierend vorgehalten — die älteste wird
-verdrängt, sobald eine neue hinzukommt. Zu jeder Sicherung sehen Sie
+verdrängt, sobald eine neue hinzukommt. Seit Version 2.5.0 liegen alle
+Sicherungen und Wiederherstellungsdaten **verschlüsselt** im Browser (siehe
+[Kapitel 33](33-datenschutz-verschluesselung-sperre.md)). Heruntergeladene
+Sicherungen und Rohdaten sind dagegen **unverschlüsselt** und im
+Dateinamen entsprechend gekennzeichnet. Zu jeder Sicherung sehen Sie
 Zeitpunkt, Grund und den betroffenen Workbook-Namen, und können sie
 **wiederherstellen**, als **JSON herunterladen** oder **löschen**.
 
@@ -101,3 +105,12 @@ Sicherung direkt wiederherstellen.
 - [Versionierung und Versionshistorie](23-versionierung.md)
 - [Import, Export und Verschlüsselung](25-import-export-verschluesselung.md)
 - [Einstellungen](28-einstellungen.md)
+
+## Einträge in Quarantäne (seit 2.5.0)
+
+Lässt sich ein verschlüsselter Eintrag beim Entsperren nicht prüfen (z. B.
+weil er verändert wurde), wird er nicht geladen, sondern unverändert in die
+**Quarantäne** verschoben. Sie finden diese Einträge unter
+**Einstellungen → Datenschutz und Sperre** und können sie dort löschen.
+Ist der Arbeitsstand betroffen, stellen Sie eine intakte automatische
+Sicherung wieder her oder importieren Sie einen Export.

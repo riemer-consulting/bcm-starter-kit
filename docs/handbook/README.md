@@ -1,4 +1,4 @@
-# BCM Starter Kit — Benutzerhandbuch (Version 2.4.2)
+# BCM Starter Kit — Benutzerhandbuch (Version 2.5.0)
 
 Dieses Handbuch erklärt das **gesamte** BCM Starter Kit — nicht nur die mit
 Version 2.4.0 hinzugekommenen Funktionen — für alle, die damit arbeiten:
@@ -73,6 +73,11 @@ Für den schnellen Einstieg siehe außerdem [Quickstart](../quickstart.md).
 31. [Häufige Fragen und Troubleshooting](31-faq-troubleshooting.md)
 32. [Glossar](32-glossar.md)
 
+### Datenschutz und Sicherheit
+
+33. [Datenschutz: Verschlüsselung und Sperre](33-datenschutz-verschluesselung-sperre.md)
+34. [Sicherer Umgang mit vertraulichen BCM-Daten](34-sicherer-umgang.md)
+
 ## Hinweis zur In-App-Hilfe
 
 An vielen erklärungsbedürftigen Stellen der Anwendung öffnet ein kleines
@@ -101,3 +106,8 @@ braucht keine Internetverbindung.
   entfernt jetzt auch automatische Sicherungen
   ([Kapitel 28](28-einstellungen.md)); externe Logo-URLs werden beim Import
   nicht mehr übernommen; der CSV-Export neutralisiert Formeln.
+- **Security & Privacy Hardened Release** (Version 2.5.0): neue Kapitel
+  [33](33-datenschutz-verschluesselung-sperre.md) (verschlüsselte
+  Speicherung, Passwort, Sperre, Migration) und
+  [34](34-sicherer-umgang.md) (sicherer Umgang mit vertraulichen Daten,
+  Prüfsummen); angepasst wurden die Kapitel 2, 4, 25, 26, 28 und 31.

@@ -10,15 +10,19 @@ verschlüsselt.
 
 ## Wo finde ich diese Funktionen?
 
-In der Topleiste: **Import JSON** und **Daten exportieren**. In den
+In der Topleiste: **Import JSON** und **Export (unverschlüsselt)**. In den
 Einstellungen, Karte "Daten & Bedienbarkeit": zusätzlich
 **Verschlüsselter Export** und **Verschlüsselter Import**.
 
 ## JSON-Export
 
-Erstellt eine vollständige, unverschlüsselte JSON-Datei des gesamten
+Erstellt eine vollständige, **unverschlüsselte** JSON-Datei des gesamten
 aktuellen Stands — geeignet für Weitergabe innerhalb vertrauenswürdiger
-Kanäle oder als einfache Sicherung.
+Kanäle oder als einfache Sicherung. Seit Version 2.5.0 ist das eindeutig
+erkennbar: Der Dateiname endet auf `_UNVERSCHLUESSELT.json`, und die
+Meldung nach dem Export weist darauf hin. Für die Weitergabe an Dritte
+nutzen Sie bitte den verschlüsselten Export. Bei gesperrter Anwendung ist
+kein Export möglich.
 
 ## JSON-Import: Drei Strategien
 

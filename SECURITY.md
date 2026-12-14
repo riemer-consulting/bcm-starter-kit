@@ -4,10 +4,11 @@
 
 | Version | Supported |
 |---|---|
-| 2.x | ✅ |
-| < 2.0 | ❌ |
+| 2.5.x | ✅ |
+| 2.4.x | ⚠️ Security fixes only until 2.5.0 is published — please upgrade (2.4.1 and older contain a known stored-XSS issue, fixed in 2.4.2) |
+| < 2.4 | ❌ |
 
-Only the latest 2.x release is actively maintained. If you are running an
+Only the latest release is actively maintained. If you are running an
 older version, please upgrade before reporting an issue — it may already be
 fixed.
 
@@ -93,18 +94,23 @@ not protect against:
 
 ### What is explicitly out of scope
 
-- **The browser's local storage is not encrypted at rest.** Anyone with
-  access to the device and browser profile can potentially read an
-  unencrypted workbook. If that is a concern for your environment, use the
-  encrypted export feature and avoid leaving sensitive data in an
-  unencrypted, linked file on a shared or unmanaged device.
+- **Encryption at rest protects stored data, not a running, unlocked app.**
+  Since 2.5.0 everything kept in browser storage is encrypted (AES-256-GCM,
+  data key wrapped by a PBKDF2-SHA-256 key with 600,000 iterations, key only
+  in memory while unlocked). This protects against reading the storage —
+  including by other local HTML files that share the `file://` origin — and
+  detects tampering. It does **not** protect against someone using the
+  unlocked application, malware, a compromised browser or OS, malicious
+  browser extensions, or an attacker who can run code in the page while it
+  is unlocked. A **rollback** to an older, genuine ciphertext by someone with
+  write access to the storage is not detected. The password cannot be
+  recovered by design.
 - **Local storage is shared by every tab and by any other page on the same
-  origin.** The application detects when another tab overwrites the workbook
-  and lets you choose which version to keep (2.2.0), but this is a
-  data-integrity aid, not a security boundary: it does not and cannot protect
-  against other code running in the same browser profile. Opening the file
-  from a location where untrusted scripts share the origin is outside the
-  threat model.
+  origin.** Other pages cannot read the encrypted data, but they can delete
+  or overwrite it (availability/integrity: tampering is detected, deletion
+  cannot be prevented). Keep encrypted exports as backups.
+- **The linked file on disk is not encrypted.** Use the encrypted export for
+  anything leaving a protected location.
 - **No integrity protection for unencrypted files.** An unencrypted JSON
   export or a linked file on disk can be modified by anyone who can write to
   it. Import validation is built to keep a tampered file from harming the
@@ -128,5 +134,15 @@ not protect against:
   not attempt to compensate for a compromised browser or device.
 
 If you are evaluating this application for use with genuinely sensitive or
-regulated data, review [`docs/data-storage-and-privacy.md`](docs/data-storage-and-privacy.md)
-and the source code directly before relying on it.
+regulated data, review [`docs/data-storage-and-privacy.md`](docs/data-storage-and-privacy.md),
+the handbook chapters 33/34 and the audit documents in [`audit/`](audit/)
+(in particular `18`–`27`) before relying on it.
+
+## Verifying a download
+
+Every release ships `SHA256SUMS`, `release-manifest.json` and an SBOM. Verify
+with `sha256sum -c SHA256SUMS` (or `Get-FileHash` on Windows). If the
+application shows "konnte nicht gestartet werden", the file was most likely
+modified (the Content-Security-Policy then refuses to run the script) —
+download it again from the official source. See
+[`docs/release-process.md`](docs/release-process.md).

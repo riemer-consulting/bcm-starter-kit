@@ -14,6 +14,12 @@ Beim ersten Start erscheint ein Startbildschirm mit einem kurzen
 Lizenzhinweis. Bestätigen Sie mit **"Verstanden – Software nutzen"**. Das
 sehen Sie danach nicht mehr (siehe [Kapitel 3](03-navigation.md)).
 
+Anschließend richten Sie einmalig den **Datenschutz** ein: Vergeben Sie ein
+Passwort mit mindestens 12 Zeichen. Ihre Daten werden damit verschlüsselt
+im Browser gespeichert. Bei jedem weiteren Öffnen entsperren Sie mit diesem
+Passwort. **Das Passwort kann nicht zurückgesetzt werden**; legen Sie es in
+einem Passwort-Manager ab (siehe [Kapitel 33](33-datenschutz-verschluesselung-sperre.md)).
+
 ## 2. Mit Beispieldaten erkunden — oder direkt loslegen (30 Sekunden)
 
 - **Erst ausprobieren:** Klicken Sie auf **Beispieldaten laden** auf dem
@@ -59,8 +65,8 @@ Risiken) und alles, was eine Managemententscheidung braucht (siehe
 
 ## 5. Ihre Arbeit sichern (1 Minute)
 
-Ihr Workbook wird standardmäßig automatisch im lokalen Speicher Ihres
-Browsers gesichert — Sie müssen dafür nichts anklicken. Für alles, was Sie
+Ihr Workbook wird standardmäßig automatisch und **verschlüsselt** im lokalen
+Speicher Ihres Browsers gesichert — Sie müssen dafür nichts anklicken. Für alles, was Sie
 zusätzlich außerhalb des Browsers sichern möchten (siehe
 [Kapitel 4](04-workbook.md)):
 
@@ -68,9 +74,10 @@ zusätzlich außerhalb des Browsers sichern möchten (siehe
   **Einstellungen → Datei-Verknüpfung** eine echte Datei auf Ihrem
   Rechner. Jede Änderung wird ab dann automatisch dorthin geschrieben.
   **Speichern unter…** in der oberen Leiste macht dasselbe.
-- **Jeder Browser:** nutzen Sie **Daten exportieren** in der oberen
-  Leiste oder in den Einstellungen, um jederzeit eine JSON-Datei
-  herunterzuladen.
+- **Jeder Browser:** nutzen Sie **Export (unverschlüsselt)** in der oberen
+  Leiste oder den **verschlüsselten Export** in den Einstellungen, um
+  jederzeit eine Sicherungsdatei herunterzuladen. Für Sicherungen und die
+  Weitergabe ist der verschlüsselte Export die bessere Wahl.
 
 ## 6. Ein PDF erzeugen (30 Sekunden)
 

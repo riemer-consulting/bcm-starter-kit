@@ -12,6 +12,12 @@ On first launch you'll see a startup screen with a short license notice.
 Click **"Verstanden – Software nutzen"** ("Understood – use the software")
 to continue. You only see this once per browser.
 
+Since version 2.5.0 you then set a **password** once ("Datenschutz
+einrichten", at least 12 characters). Your data is stored **encrypted** in
+the browser; each time you open the file you unlock it with this password.
+The password cannot be reset — keep it in a password manager. Upgrading
+from 2.4.x? See [Migration to 2.5.0](migration-v2.5.md).
+
 ## 2. Load the demo data — or start fresh (30 seconds)
 
 You have two options:
@@ -63,8 +69,11 @@ keep safe outside the browser:
   now") under **Settings → Datei-Verknüpfung** to link a real file on disk.
   Every change is written there automatically from then on, like a word
   processor. **Speichern unter…** in the top bar does the same thing.
-- **Any browser:** use **Settings → Export JSON**, or **Export JSON** in the
-  top bar, to download a snapshot at any time.
+- **Any browser:** use the **encrypted export** under Settings (recommended),
+  or **Export (unverschlüsselt)** in the top bar, to download a snapshot at
+  any time. Unencrypted exports are marked `_UNVERSCHLUESSELT.json`.
+- **Leaving your desk:** click **Sperren** (lock) in the top bar. The app
+  also locks itself after a configurable idle time.
 
 If you have the same workbook open in two browser tabs, be aware that both
 write to the same browser storage. Since version 2.2.0 the application detects

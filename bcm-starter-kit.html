@@ -37,7 +37,7 @@
      (style-Attribute), siehe audit/22_CSP_VALIDATION.md.
      Der Wert wird ausschließlich von tools/build/csp.mjs erzeugt — nach
      jeder Skriptänderung: node tools/build/csp.mjs --write -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y8h23Y23gA4nPwlde62QirxkcBBu5WxjXSMMXSvc3J4='; style-src 'unsafe-inline'; img-src data: https:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/MCNZsRkEvHthY9MOpaDU0e+cRTlGQJmORgvdIDma6E='; style-src 'unsafe-inline'; img-src data: https:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BCM Starter Kit — Open Source Edition</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
@@ -200,7 +200,7 @@ nav.navlist{padding:14px 12px;flex:1;}
 .field label,.field .field-label{display:block;font-size:12.2px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;}
 .field label .req,.field .field-label .req{color:var(--bad);margin-left:2px;}
 .field .hint{font-size:11px;color:var(--ink-faint);margin-top:4px;}
-input[type=text],input[type=number],input[type=date],input[type=url],textarea,select{
+input[type=text],input[type=number],input[type=date],input[type=url],input[type=password],textarea,select{
   width:100%;border:1px solid var(--line-strong);border-radius:7px;padding:8px 10px;font-size:13.3px;
   font-family:inherit;color:var(--ink);background:var(--surface);
 }
@@ -327,7 +327,9 @@ button.rowcard:hover{border-color:var(--line-strong);}
 .spread{display:flex;align-items:center;justify-content:space-between;}
 .hr{height:1px;background:var(--line);margin:18px 0;border:none;}
 .kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;}
-.searchbox{position:relative;flex:1;max-width:340px;}
+.searchbox{position:relative;flex:1;max-width:340px;min-width:180px;}
+/* v2.5.0: zusätzlicher Sperren-Knopf — Knopfleiste darf umbrechen statt das Suchfeld zu stauchen */
+#topbar > .flexrow{flex-wrap:wrap;justify-content:flex-end;row-gap:6px;}
 .searchbox input{padding-left:30px;}
 .searchbox .ic{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--ink-faint);font-size:13px;}
 /* v2.2.0: Treffer sind <button> — die Zurücksetzungen halten das Aussehen bei. */
@@ -440,6 +442,24 @@ button.rowcard:hover{border-color:var(--line-strong);}
 
    CHANGELOG
    ---------
+   Version 2.5.0 — Security & Privacy Hardened Release (Release Candidate):
+   - AP1: Keine Inline-Event-Handler mehr (264 Vorkommen). Bedienelemente
+     tragen JSON-Datenattribute (act/actSeq), eine einmalig registrierte
+     Ereignisbehandlung prüft gegen eine Positivliste (resolveAction).
+     safeJsString entfällt.
+   - AP1: Strikte CSP — script-src nur über den SHA-256-Hash dieses Skripts,
+     kein 'unsafe-inline'/'unsafe-eval'; img-src nur data:/https:.
+     Erzeugung/Prüfung: tools/build/csp.mjs. Startfehler-Hinweis (#boot-fail).
+   - AP2: Verschlüsselte Speicherung aller Browserdaten (SecureStore,
+     Tresor bcm_vault_v1): AES-256-GCM je Eintrag, DEK nicht exportierbar
+     und nur im Arbeitsspeicher, umhüllt per PBKDF2-SHA256 600.000 Runden.
+     Einrichtung, Entsperren, Sperren (alle Tabs), automatische Sperre,
+     Passwortwechsel, Quarantäne manipulierter Einträge, kontrollierte
+     Migration aus v2.4.x mit Prüfung und Fortsetzung nach Abbruch,
+     Platzhalter für ältere Versionen, Übernahme paralleler Klartextdaten.
+   - Gesperrter Zustand: nur Tresor-/Lizenzaktionen; keine Exporte.
+   - Logo-URLs nur noch über https; unverschlüsselte Exporte gekennzeichnet.
+   - Demo-Workbook mit eindeutig fiktiven Personen; Selbsttests: 140.
    Version 2.4.2 — Security-Audit-Fixes (audit/11_FINDINGS_REGISTER.md):
    - SEC-XSS-01: safeJsString() kodiert & < > " ' ` = jetzt als \xNN. Bisher
      brachen Zeichenreferenzen (&#39; / &apos;) aus Ressourcen-/Prozessnamen
@@ -857,7 +877,7 @@ button.rowcard:hover{border-color:var(--line-strong);}
 /* ---------------------------------------------------------------------
    1) KONSTANTEN / FACHLICHE REFERENZDATEN
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.4.2';
+const APP_VERSION = '2.5.0';
 
 /* Lizenz — Version/Datum getrennt von APP_VERSION versioniert, damit eine
    künftige inhaltliche Änderung gezielt eine erneute Bestätigung erzwingen
@@ -9806,7 +9826,7 @@ function viewSettings(){
     html += '<div class="spread"><div><b>Verknüpft mit:</b> '+escapeHtml(currentFileName)+'<div class="small muted">Änderungen werden automatisch in diese Datei geschrieben.</div></div>'+
       '<button class="btn btn-sm" '+act('click','App.disconnectFile')+'>Verknüpfung lösen</button></div>';
   } else {
-    html += '<div class="small muted" style="margin-bottom:10px;">Aktuell keine Datei verknüpft — Änderungen liegen nur im Browser (localStorage). Über „Speichern unter" oben in der Kopfleiste lässt sich eine Datei auf der Festplatte oder einem Netzlaufwerk verknüpfen, danach schreibt jede Änderung automatisch dort hinein — ähnlich wie bei Word oder Excel.</div>'+
+    html += '<div class="small muted" style="margin-bottom:10px;">Aktuell keine Datei verknüpft — Änderungen liegen nur im Browser (verschlüsselt). Hinweis: Eine verknüpfte Datei wird unverschlüsselt gespeichert. Über „Speichern unter" oben in der Kopfleiste lässt sich eine Datei auf der Festplatte oder einem Netzlaufwerk verknüpfen, danach schreibt jede Änderung automatisch dort hinein — ähnlich wie bei Word oder Excel.</div>'+
       '<button class="btn btn-sm btn-primary" '+act('click','App.saveAsNewFile')+'>Jetzt Datei verknüpfen</button>';
   }
   html += '</div>';

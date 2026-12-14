@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-2.4.2-informational">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.5.0-informational">
   <img alt="No build step" src="https://img.shields.io/badge/build-none%20required-brightgreen">
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-brightgreen">
 </p>
@@ -42,8 +42,10 @@ Most Business Continuity Management tooling falls into one of two categories: ex
 - **Release governance** — a configurable readiness check with hard blockers and acknowledgeable warnings before a workbook can be marked "Approved"; approval automatically snapshots an immutable version.
 - **Versioning built in** — every saved version is checksummed and comparable against any other, without needing external version control.
 - **PDF reporting** — a genuinely short executive summary and a full detailed report, both generated entirely client-side via the browser's print function.
-- **Encryption where you need it** — optional password-protected export (AES-GCM with a PBKDF2-derived key, 600,000 iterations, via the Web Crypto API) for sharing over channels you don't fully trust. Files written by earlier versions remain readable.
-- **126 built-in self-tests** — a hidden self-check suite validates core logic using synthetic data only, without ever touching your workbook.
+- **Encrypted at rest** *(2.5.0)* — everything the app keeps in the browser (workbook, version history, automatic backups, recovery data) is encrypted with AES-256-GCM under a random data key that is itself protected by your password (PBKDF2-SHA-256, 600,000 iterations). Lock button, automatic lock after inactivity, password change; tampered entries are detected and quarantined. Other local HTML files can no longer read your BCM data from the shared browser storage.
+- **Strict Content-Security-Policy** *(2.5.0)* — no inline JavaScript at all: scripts run only via the SHA-256 hash of the single application script (no `'unsafe-inline'`, no `'unsafe-eval'`), no script-initiated network access, no frames, plugins or form targets. Imported data can never become executable code.
+- **Encrypted export for sharing** — password-protected export (AES-GCM, PBKDF2 600,000 iterations, Web Crypto API) for channels you don't fully trust; unencrypted exports are clearly marked `_UNVERSCHLUESSELT`.
+- **140 built-in self-tests** plus an automated test suite (static checks, 25 browser scenarios in Chromium and WebKitGTK) — see [`test/README.md`](test/README.md).
 - **Review Center** *(2.4.0)* — plans, tracks and prioritizes recurring reviews (process, BIA, emergency operations, resources) per process, with deterministically computed overdue/upcoming flags and no opaque scoring. Each review type can have its own optional review-cycle policy (3/6/12/24 months, custom, or event-driven) — no due date is ever invented when no policy is set.
 - **Measures management 2.0** *(2.4.0)* — measures now track where they came from (review, parking lot, quality finding, resilience check, or manual), a six-value status model (open/planned/in progress/blocked/done/discarded — "done" still never implies "effective"), and plausibility hints (blocked without a reason, done without effectiveness proof).
 - **BCM Timeline** *(2.4.0)* — a filterable, chronological view of business-relevant BCM events (process created, reviews planned/started/completed, measures created/completed, effectiveness checked, criticality/MTA/RTO/RPO/emergency-operations changes, versions and releases), derived entirely from existing timestamped data rather than a separate audit log.
@@ -70,23 +72,23 @@ To start either tool, run `start.sh` (macOS/Linux) or `start.bat` (Windows) in t
 
 ## Offline by design
 
-BCM Starter Kit makes no network requests of its own once loaded, and does not embed any analytics, telemetry, or third-party scripts. There is no server component — everything runs in your browser. See [`docs/data-storage-and-privacy.md`](docs/data-storage-and-privacy.md) for the full picture, including exactly what is stored where and what you are responsible for when sharing exported files.
+BCM Starter Kit makes no network requests of its own once loaded — enforced by its Content-Security-Policy — and does not embed any analytics, telemetry, or third-party scripts. The only exception is a customer logo you deliberately configure by `https:` address. There is no server component — everything runs in your browser. See [`docs/data-storage-and-privacy.md`](docs/data-storage-and-privacy.md) for the full picture, including exactly what is stored where and what you are responsible for when sharing exported files.
 
 ## Where your data lives
 
-By default, your workbook is kept in the browser's local storage on the device you're using. On Chromium-based browsers (Chrome, Edge, Opera, Brave) you can additionally link the app to a real file on disk via the File System Access API — every change is then written straight to that file, similar to a desktop word processor. On other browsers, use the built-in JSON export/import instead. Nothing is ever sent anywhere automatically.
+By default, your workbook is kept **encrypted** in the browser's local storage on the device you're using; you unlock it with your password (since 2.5.0 — upgrading from 2.4.x is guided, see [`docs/migration-v2.5.md`](docs/migration-v2.5.md)). The password cannot be reset — keep encrypted exports as backups. On Chromium-based browsers (Chrome, Edge, Opera, Brave) you can additionally link the app to a real file on disk via the File System Access API — every change is then written straight to that file, similar to a desktop word processor. On other browsers, use the built-in JSON export/import instead. Nothing is ever sent anywhere automatically.
 
 ## Browser compatibility
 
 | Feature | Chrome / Edge / Opera / Brave | Firefox | Safari |
 |---|---|---|---|
 | Core application | ✅ | ✅ | ✅ |
-| Local storage autosave | ✅ | ✅ | ✅ |
+| Local storage autosave (encrypted, 2.5.0) | ✅ | ✅ (not tested automatically, see below) | ✅ (tested with WebKitGTK, not Safari) |
 | Direct file linking (File System Access API) | ✅ | ❌ (use JSON export/import) | ❌ (use JSON export/import) |
 | PDF export (via browser print) | ✅ | ✅ | ✅ |
 | Encrypted export/import (Web Crypto API) | ✅ | ✅ | ✅ |
 
-A recent desktop browser is recommended; the interface is not optimized for small mobile screens.
+A recent desktop browser is recommended; the interface is not optimized for small mobile screens. Automated tests for 2.5.0 ran in Chromium and in WebKitGTK (the WebKit engine, not Apple Safari); Firefox and Safari could not be tested automatically in the build environment — see [`audit/23_BROWSER_COMPATIBILITY.md`](audit/23_BROWSER_COMPATIBILITY.md).
 
 ## License
 
@@ -127,12 +129,15 @@ See [SECURITY.md](SECURITY.md) for how to report a vulnerability and [SUPPORT.md
 
 - [Quickstart](docs/quickstart.md) — first ten minutes
 - [User Guide](docs/user-guide.md) — complete English reference
-- [Benutzerhandbuch (German, 32 chapters)](docs/handbook/README.md) — complete, task-oriented user handbook for the entire application, not just the 2.4.0 additions
+- [Benutzerhandbuch (German, 34 chapters)](docs/handbook/README.md) — complete, task-oriented user handbook, including data protection (chapter 33) and safe handling of confidential BCM data (chapter 34)
+- [Migration to 2.5.0](docs/migration-v2.5.md) — what happens to existing (unencrypted) data
 - [Benutzerhandbuch (PDF, German)](docs/BCM-Starter-Kit_Benutzerhandbuch.pdf) — PDF export of the handbook above
 - [Technical Reference (German)](docs/technical/README.md) — internal data model and calculation logic, kept separate from the user handbook
 - [Architecture](docs/architecture.md) — how the application is built
 - [Data Storage & Privacy](docs/data-storage-and-privacy.md)
-- [Release Process](docs/release-process.md)
+- [Release Process](docs/release-process.md) — reproducible build, checksums, SBOM, verification
+- [Tests](test/README.md) — how to run all checks locally (identical to CI)
+- [Audit documents](audit/00_EXECUTIVE_SUMMARY.md) — security/privacy audit and the v2.5.0 hardening (from [`audit/18_SECURITY_HARDENING_CONCEPT.md`](audit/18_SECURITY_HARDENING_CONCEPT.md))
 - [FAQ](docs/faq.md)
 
 ## Screenshots

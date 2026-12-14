@@ -30,6 +30,23 @@ Chromium-Browsern verfügbar ist. In anderen Browsern funktionieren
 Export/Import als JSON-Datei vollständig und unverändert — nutzen Sie
 diese als Alternative (siehe [Kapitel 4](04-workbook.md)).
 
+## "Ich habe mein Passwort zum Entsperren vergessen"
+
+Das Passwort, mit dem Sie das Starter Kit entsperren, wird an keiner Stelle
+gespeichert und kann nicht zurückgesetzt werden. Ohne das Passwort lassen
+sich die im Browser gespeicherten Daten nicht mehr öffnen. Über
+**„Passwort vergessen?“** auf dem Sperrbildschirm können Sie alle lokalen
+Daten löschen und neu beginnen. Haben Sie einen verschlüsselten Export oder
+eine JSON-Sicherung, importieren Sie diese anschließend (siehe
+[Kapitel 33](33-datenschutz-verschluesselung-sperre.md)).
+
+## "Die Anwendung zeigt nur ‚konnte nicht gestartet werden‘"
+
+Die Datei startet nicht, wenn JavaScript deaktiviert ist oder die Datei
+verändert wurde (die eingebaute Sicherheitsrichtlinie blockiert dann das
+Programm). Laden Sie die Datei erneut aus der offiziellen Quelle und prüfen
+Sie die Prüfsumme (siehe [Kapitel 34](34-sicherer-umgang.md)).
+
 ## "Ich habe mein Verschlüsselungspasswort vergessen"
 
 Das Passwort eines verschlüsselten Exports wird an keiner Stelle

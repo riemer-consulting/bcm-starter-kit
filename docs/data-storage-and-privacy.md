@@ -21,35 +21,54 @@ Content-Security-Policy blocks script-initiated network requests altogether.
 
 ## Where your workbook lives
 
-### 1. Browser local storage (always on)
+### 1. Browser local storage (always on, encrypted since 2.5.0)
 
 By default, your workbook is saved automatically to the browser's
 `localStorage` on the device and browser profile you're using, via a
-debounced autosave. This is private to that browser profile on that device —
-it is not synced anywhere by the application itself (though your browser's
-own sync feature, if you have one enabled, may behave differently; that is
-outside this application's control).
+debounced autosave. It is not synced anywhere by the application itself
+(your browser's own sync feature, if enabled, is outside the application's
+control).
 
-**Local storage is not encrypted at rest.** Anyone with access to your
-device and browser profile can potentially read it. If that's a concern —
-a shared or unmanaged device, for instance — prefer the encrypted export
-feature described below, and avoid leaving sensitive data sitting only in
-local storage on such a device.
+**Since version 2.5.0 everything stored there is encrypted**: the workbook
+including its version history, up to five automatic backups, recovery data
+and settings. Each entry is encrypted with AES-256-GCM under a random 256-bit
+data key. That key is stored only *wrapped* by a key derived from your
+password (PBKDF2-SHA-256, 600,000 iterations, random salt) and exists in
+plain form only in memory while the application is unlocked. Locking — via
+the **Sperren** button, automatically after a period of inactivity, or by
+closing the tab — discards it. What remains in storage without your password:
+
+| Entry | Content without the password |
+|---|---|
+| `bcm_vault_v1` | wrapped data key, salt, KDF parameters, creation date |
+| `bcm_enc_*` | ciphertext only; the entry *names* (`workbook`, `autobackup_1`, `recovery_<timestamp>`, `settings`) and approximate sizes are visible |
+| `bcm_workbook_v1` | a fixed placeholder telling older versions that the data is encrypted |
+| `bcm_terms_ack_v…` | the licence acknowledgement flag |
+| IndexedDB `bcm_workbook_handles` | the browser's handle to a linked file (shows its file name) |
 
 **Files opened via `file://` share one storage area.** Chromium-based
 browsers give every HTML file opened directly from disk the same storage
-origin. Any other local HTML file you open in the same browser profile can
-therefore read what the Starter Kit has stored. Do not open HTML files of
-unknown origin in the profile you use for BCM work — or serve the Starter
-Kit from a small local web server, which gives it an origin of its own.
+origin. Before 2.5.0 any other local HTML file could read the workbook in
+clear text; with 2.5.0 it only sees ciphertext. It could still *delete* or
+*overwrite* entries — tampering is detected and reported, deletion cannot be
+prevented — so keep encrypted exports as backups and don't open HTML files of
+unknown origin in the profile you use for BCM work.
 
-Because this storage belongs to the browser profile rather than to a tab, two
-tabs with the same workbook open write to the same place. Since version 2.2.0
-the application notices when another tab has saved and asks which version you
-want to keep, backing up the other one automatically either way. Keeping the
-workbook open in a single tab avoids the question entirely.
+**Forgotten password = no access.** There is no recovery key and no reset by
+design. Keep the password in a password manager and make regular encrypted
+exports.
 
-### 2. A linked file on disk (optional, Chromium browsers only)
+Upgrading from 2.4.x: existing unencrypted data is encrypted on first start
+after you set a password; plaintext copies are removed only after the
+encrypted copies have been verified. See [Migration to 2.5.0](migration-v2.5.md),
+including the limits regarding physically deleted data.
+
+Two tabs with the same workbook still write to the same place. The
+application notices when another tab has saved and asks which version you
+want to keep, backing up the other one automatically either way. Locking and
+"Für Weitergabe bereinigen" apply to all open tabs.
+
+### 2. A linked file on disk (optional, Chromium browsers only, **not encrypted**)
 
 On Chrome, Edge, Opera, and other Chromium-based browsers, you can link the
 application to a real file on your file system via the File System Access
@@ -60,7 +79,7 @@ by your operating system's file permissions, not by the application.
 
 Firefox and Safari do not support this API; use JSON export/import instead.
 
-### 3. JSON export (any browser)
+### 3. JSON export (any browser, **not encrypted**, file name ends in `_UNVERSCHLUESSELT.json`)
 
 **Export JSON** — available both in the top bar and under **Settings → Daten &
 Bedienbarkeit** — downloads a complete snapshot as a plain, human-readable JSON

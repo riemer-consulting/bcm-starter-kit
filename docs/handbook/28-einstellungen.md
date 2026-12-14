@@ -40,6 +40,9 @@ Siehe [Kapitel 26](26-datensicherung-recovery.md).
 
 - **Beispieldaten laden** — siehe [Kapitel 29](29-demo-daten.md).
 - **Daten exportieren (JSON)** — siehe [Kapitel 25](25-import-export-verschluesselung.md).
+- **Datenschutz und Sperre** (seit 2.5.0) — Status der Verschlüsselung,
+  „Jetzt sperren“, „Passwort ändern“, Zeit bis zur automatischen Sperre und
+  ggf. Einträge in Quarantäne (siehe [Kapitel 33](33-datenschutz-verschluesselung-sperre.md)).
 - **Für Weitergabe bereinigen** — entfernt vor der Weitergabe der Datei
   persönliche/technische Spuren; siehe unten.
 - **Verschlüsselter Export/Import** — siehe [Kapitel 25](25-import-export-verschluesselung.md).
@@ -66,7 +69,10 @@ relevante Spuren entfernen. Sie haben zwei Optionen:
   entfernt den gespeicherten Stand, die Versionshistorie, **alle
   automatischen Sicherungen**, gespeicherte Wiederherstellungsdaten und die
   Dateiverknüpfung dieses Browsers vollständig (seit Version 2.4.2; zuvor
-  blieb eine automatische Sicherung zurück).
+  blieb eine automatische Sicherung zurück). Seit Version 2.5.0 werden
+  auch die **Schlüsseldaten** gelöscht; danach erscheint wieder
+  „Datenschutz einrichten“. Andere geöffnete Tabs werden neu geladen und
+  können gelöschte Daten nicht zurückschreiben.
 
 ## Was ich selbst entscheiden muss
 

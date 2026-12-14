@@ -5,6 +5,82 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] — Security & Privacy Hardened Release (Release Candidate 1, unveröffentlicht)
+
+> Ergebnis des Entwicklungsauftrags „v2.5.0 – Security & Privacy Hardened
+> Release“ (Unterlagen `audit/18`–`27`). Datenmodell unverändert (Schema 15).
+> Bestehende Workbook-Dateien bleiben importierbar; im Browser gespeicherte
+> Daten aus 2.4.x werden beim ersten Start kontrolliert verschlüsselt.
+
+### Security
+- **Keine Inline-JavaScript-Event-Handler mehr.** Alle 264 Vorkommen
+  (`onclick`, `onchange`, `oninput`, `onblur`, `onerror`) wurden durch
+  JSON-Datenattribute und eine zentrale, einmalig registrierte
+  Ereignisbehandlung mit Positivliste ersetzt. Nutzdaten können nie mehr zu
+  ausführbarem Code werden. `safeJsString()` entfällt.
+- **Strikte Content-Security-Policy:** `script-src` nur über den SHA-256-Hash
+  des Anwendungsskripts, ohne `'unsafe-inline'` und `'unsafe-eval'`;
+  `default-src`, `connect-src`, `object-src`, `frame-src`, `worker-src`,
+  `base-uri` und `form-action` sind `'none'`, Bilder nur `data:`/`https:`.
+  Werkzeug: `tools/build/csp.mjs`.
+- **Gesperrter Zustand:** Nur Tresor- und Lizenzaktionen sind ausführbar;
+  Export, CSV und PDF sind gesperrt.
+- **Logo per URL nur noch über `https:`.** `http:`-Adressen werden nicht
+  geladen, es erscheint ein Hinweis.
+
+### Privacy
+- **Verschlüsselte Speicherung im Browser** (Arbeitsstand, Versionen,
+  automatische Sicherungen, Recovery-Daten, Einstellungen):
+  - AES-256-GCM je Eintrag;
+  - zufälliger 256-Bit-Datenschlüssel, nicht exportierbar und nur im
+    Arbeitsspeicher;
+  - umhüllt mit einem per PBKDF2-SHA-256 (600.000 Runden) aus dem Passwort
+    abgeleiteten Schlüssel;
+  - Manipulation und Vertauschung werden erkannt, betroffene Einträge
+    kommen in die Quarantäne.
+- **Bedienung:**
+  - Ersteinrichtung und Entsperren, mit Verzögerung nach Fehlversuchen;
+  - Sperren, das in allen Tabs wirkt, sowie automatische Sperre;
+  - Passwortwechsel;
+  - „Passwort vergessen“ ohne unsichere Hintertür.
+- **Migration aus 2.4.x:** verschlüsseln, unabhängig prüfen, erst dann
+  Klartext entfernen; Fortsetzung nach Abbruch; Platzhalter für ältere
+  Versionen; von parallel geöffneten Altversionen geschriebener Klartext wird
+  verschlüsselt übernommen.
+- **„Für Weitergabe bereinigen“** löscht zusätzlich die Schlüsseldaten.
+- **Unverschlüsselte Exporte** sind im Dateinamen (`_UNVERSCHLUESSELT`) und in
+  den Meldungen gekennzeichnet.
+- **Demo-Workbook:** eindeutig fiktive Personenangaben, als synthetisch
+  gekennzeichnet.
+
+### Quality / Supply Chain
+- Testsuite `test/e2e/suite.mjs` mit 25 Szenarien; sie läuft in Chromium
+  (Playwright) und WebKitGTK (WebDriver). Dazu kommen statische Prüfungen
+  (`test/static/checks.mjs`) und ein Gesamt-Runner (`test/run-all.mjs`).
+- Testwerkzeuge sind gepinnt (`test/package.json` mit `package-lock.json`,
+  Playwright 1.63.0).
+- CI-Workflow `.github/workflows/ci.yml`:
+  - nur Leserechte;
+  - keine Fremd-Actions;
+  - keine Uploads;
+  - keine Veröffentlichung.
+- Reproduzierbarer Release-Build `tools/release/build-release.mjs`:
+  - ZIP nach Positivliste;
+  - `SHA256SUMS`, Manifest und CycloneDX-SBOM;
+  - Inhaltsprüfung;
+  - optionale SSH-Signatur.
+
+### Documentation
+- Handbuch:
+  - neue Kapitel 33 (Datenschutz: Verschlüsselung und Sperre) und
+    34 (Sicherer Umgang mit vertraulichen BCM-Daten);
+  - angepasst wurden die Kapitel 2, 4, 25, 26, 28 und 31;
+  - das PDF wurde neu erzeugt.
+- Neu sind die Migrationsanleitung `docs/migration-v2.5.md` und die
+  Testanleitung `test/README.md`.
+- Aktualisiert wurden der Release-Prozess, die Architektur, Datenschutz und
+  SECURITY.md.
+
 ## [2.4.2] — Security-Audit-Fixes
 
 > Ergebnis des Sicherheits- und Datenschutz-Audits vom Dezember 2026
