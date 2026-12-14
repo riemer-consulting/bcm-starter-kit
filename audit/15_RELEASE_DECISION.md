@@ -6,6 +6,7 @@
 |---|---|---|
 | **v2.4.1** (öffentlich bis zu diesem Commit) | **NO GO** | offener P1 (SEC-XSS-01, CONFIRMED, ausnutzbar über eine geteilte Datei) |
 | **v2.4.2** | **CONDITIONAL GO** | Kein offener P0, P1 oder P2. Alle Korrekturen sind gegen alten und neuen Stand verifiziert (13_TEST_EVIDENCE E-10). Offene P3 und P4 haben einen Maßnahmenplan. |
+| **v2.5.0 RC1** (lokal, unveröffentlicht) | **CONDITIONAL GO** | Kein offener P0, P1 oder P2 nach zwei unabhängigen Prüfrunden (26); alle Korrekturen durch automatisierte Tests abgesichert; Gates in 27. Bedingungen: CI-Lauf auf GitHub grün (F-1), Meldeweg aktiv (F-3), Firefox-/Safari-Checkliste bestanden (F-5). |
 
 ### Bedingungen für v2.4.2
 

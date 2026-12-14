@@ -18,7 +18,29 @@ __ARTEFAKTE__
 
 ## 3. Freigabe-Gates (Abschnitt 14 des Auftrags)
 
-__GATES__
+| Gate | Kriterium | Status | Nachweis |
+|---|---|---|---|
+| G-01 | Keine offenen P0-, P1- oder P2-Befunde | **erfüllt** | 11, 12, 26 (zwei Prüfrunden, alle P0–P2 behoben) |
+| G-02 | Keine Inline-Handler; CSP ohne `'unsafe-inline'`/`'unsafe-eval'` in `script-src` | **erfüllt** | S-01–S-03, T-15, T-37, 22 |
+| G-03 | Keine sensiblen Daten im Klartext im Browserspeicher; Fremddatei kann nicht lesen | **erfüllt** | T-03, T-04, T-26, 19 |
+| G-04 | Manipulation, Vertauschung und Löschung werden erkannt bzw. gemeldet; Rückspiel als Restrisiko dokumentiert | **erfüllt** (mit dokumentierter Grenze) | T-07, T-29, T-38, T-39, 19 |
+| G-05 | Kontrollierte Migration ohne Datenverlust, Abbruch nie als Erfolg | **erfüllt** | T-08, T-09, T-25, T-30, T-38 |
+| G-06 | Sperre, automatische Sperre, Passwortwechsel mit Rotation, „Passwort vergessen“ ohne Hintertür | **erfüllt** | T-05, T-06, T-10, T-28, T-31, T-32, T-35, T-40 |
+| G-07 | Funktionsgleichheit gegenüber 2.4.2 (außer dokumentierter Änderung Logo-URL) | **erfüllt** | T-16, R-07, Selbsttests |
+| G-08 | Automatisierte Tests grün: Chromium, WebKitGTK, statisch, Startup, Selbsttests | **erfüllt** (lokal) | Abschnitt 1 |
+| G-09 | CI-Workflow auf GitHub grün | **offen** (F-1) | erfordert Push-Freigabe |
+| G-10 | Firefox und Safari geprüft | **offen** (F-5) | Checkliste Abschnitt 4 |
+| G-11 | Reproduzierbare Artefakte mit `SHA256SUMS`, Manifest, SBOM, Inhaltsprüfung, Lizenzdateien | **erfüllt** | Abschnitt 2, 25 |
+| G-12 | Signatur der Artefakte | **offen** (F-4) | Werkzeug vorhanden, Schlüssel nicht veröffentlicht |
+| G-13 | Dokumentation vollständig und aktuell, PDF neu erzeugt und geprüft | **erfüllt** | S-07, S-10, CHANGELOG, Handbuch 33/34, PDF 92 Seiten |
+| G-14 | Unabhängiger Review mit dokumentiertem Unabhängigkeitsgrad | **erfüllt** (Unabhängigkeit mittel) | 26 |
+| G-15 | Meldeweg für Sicherheitslücken aktiv | **offen** (F-3) | Repository-Einstellung |
+| G-16 | Keine Veröffentlichung ohne Freigabe | **eingehalten** | kein Push, kein Tag-Push, kein Release, keine Einstellungsänderung |
+
+**Ergebnis:** 12 Gates erfüllt, 4 offen (G-09, G-10, G-12, G-15). Alle
+offenen Gates sind organisatorisch und können nur durch den Maintainer
+geschlossen werden; keines erfordert eine weitere Codeänderung nach
+heutigem Kenntnisstand.
 
 ## 4. Manuelle Prüfung in Firefox und Safari (vor Veröffentlichung)
 
@@ -74,4 +96,23 @@ Bekannte Besonderheiten:
 
 ## 6. Empfehlung
 
-__EMPFEHLUNG__
+**CONDITIONAL GO für v2.5.0.** Technisch ist der Release Candidate nach
+zwei unabhängigen Prüfrunden und vollständiger Regression ohne offene P0–P2
+freigabefähig. Vor der Veröffentlichung müssen erfüllt sein:
+
+1. **F-1:** Branch pushen und CI auf GitHub grün (G-09). Ohne diesen Schritt
+   ist nicht nachgewiesen, dass der Workflow auf den GitHub-Runnern wie lokal
+   läuft.
+2. **F-3:** Private Vulnerability Reporting aktivieren (G-15), weil
+   `SECURITY.md` auf diesen Meldeweg verweist.
+3. **F-5:** Checkliste Firefox und Safari (G-10).
+
+Empfohlen, aber keine Bedingung: F-4 (Signatur) und F-7 (externer
+menschlicher Review). Für Einsätze mit hohem Schutzbedarf sollte F-7 vor
+der Freigabe erfolgen, weil beide Prüfrunden Schwächen in der Tresorlogik
+gefunden haben und die Prüfer nicht organisatorisch unabhängig waren.
+
+**Hinweis für die einsetzende Organisation:** Diese Unterlagen sind eine
+technische Bewertung. Sie ersetzen keine datenschutzrechtliche Prüfung. Die
+Einordnung (z. B. Verarbeitung personenbezogener Kontaktdaten in
+BCM-Workbooks) sollte mit den zuständigen Fachstellen abgestimmt werden.

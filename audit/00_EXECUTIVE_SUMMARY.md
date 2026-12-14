@@ -1,5 +1,84 @@
 # 00 — Executive Summary: Security- und Privacy-Audit BCM Starter Kit
 
+> **Aktueller Stand: v2.5.0 Release Candidate 1** (Abschnitt A). Der
+> ursprüngliche Bericht zu v2.4.1/v2.4.2 folgt unverändert ab Abschnitt B.
+
+## A. Management Summary v2.5.0 — Security & Privacy Hardened Release (RC1)
+
+**Ausgangssituation.** v2.4.2 (CONDITIONAL GO, Health Score 76) speicherte
+alle BCM-Daten im Klartext im Browser. In Chromium teilen sich alle lokal
+geöffneten HTML-Dateien diesen Speicher; jede andere Datei konnte die Daten
+lesen. Die Sicherheitsrichtlinie musste wegen rund 260 Inline-Handlern
+`'unsafe-inline'` erlauben. Es gab keine CI, keine Prüfsummen und kein SBOM.
+
+**Wesentliche Änderungen.**
+- Keine Inline-Handler mehr; strikte CSP nur mit Hashes (Skript und
+  Stylesheet), keine Netzabrufe, auch keine Bilder.
+- Verschlüsselte Speicherung (AES-256-GCM, PBKDF2-SHA-256 mit 600.000 Runden,
+  Datenschlüssel nur im Arbeitsspeicher) mit Einrichtung, Entsperren,
+  Sperren in allen Tabs, automatischer Sperre, Passwortwechsel mit
+  Schlüsselrotation und „Passwort vergessen“ ohne Hintertür.
+- Kontrollierte Migration aus 2.4.x: verschlüsseln, prüfen, erst dann
+  Klartext löschen; abbruchsicher; nie Fehler als Erfolg.
+- CI-Workflow (Chromium und WebKitGTK), reproduzierbares Release mit
+  `SHA256SUMS`, Manifest, SBOM und Inhaltsprüfung; optionale Signatur.
+- Handbuch-Kapitel 33/34, Migrationsanleitung, Audit-Unterlagen 18–27.
+
+**Behobene Risiken.** PRIV-03 (Klartext im Browser), SEC-INL-01
+(`unsafe-inline`), SEC-URL-01 (Logo-Abruf), OPS-02 (CI), SUP-01/02, DOC-01,
+PRIV-04. Dazu **alle Befunde zweier unabhängiger Prüfrunden**: in Runde 1
+ein P0 (eine fremde Datei konnte über ein nicht authentifiziertes Feld den
+Arbeitsstand ersetzen und über unmaskierte Werte das Passwort abgreifen),
+fünf P1 und 13 P2; in Runde 2 ein P1 und drei P2 in der Tresorlogik. Details:
+[26](26_INDEPENDENT_REVIEW_V250.md).
+
+**Was ändert sich für Anwenderinnen und Anwender?**
+- Beim ersten Start wird ein Passwort vergeben (mindestens 12 Zeichen). Es ist
+  **nicht wiederherstellbar** — regelmäßige verschlüsselte Exporte sind Pflicht.
+- Nach jedem Öffnen, Neuladen und nach Inaktivität muss entsperrt werden.
+- Vorhandene Daten aus 2.4.x werden beim ersten Start umgestellt.
+- Logos werden nur noch hochgeladen, nicht mehr per Internetadresse geladen.
+- Ältere Kopien der Programmdatei sollten gelöscht werden.
+
+**Testergebnisse** (lokal, Commit des RC, siehe [27](27_RELEASE_CANDIDATE_V250.md)):
+40/40 Szenarien in Chromium, 28/28 in WebKitGTK, 10/10 statische Prüfungen,
+6/6 Startszenarien inkl. Neustart aus verschlüsseltem Bestand, 142/142
+integrierte Selbsttests, Release reproduzierbar. Alle Testdaten synthetisch.
+
+**Browserkompatibilität.** Chromium (stellvertretend für Chrome/Edge) und
+die WebKit-Engine (WebKitGTK) automatisiert geprüft. **Firefox und echtes
+Safari nicht geprüft** (in der Prüfumgebung nicht installierbar) — manuelle
+Checkliste in 27. WebKitGTK ist nicht gleich Safari.
+
+**Score vorher/nachher** (gleiche Gewichte, [15](15_RELEASE_DECISION.md)):
+v2.4.1 **65** → v2.4.2 **76** → v2.5.0 RC1 **≈ 84**. Das Ziel 90 ist
+**nicht** erreicht; die Gründe (Einzeldatei-Architektur, CI noch nicht auf
+GitHub gelaufen, kein externer Review, Firefox/Safari ungeprüft) sind in 15
+belegt.
+
+**Restrisiken.** Eine entsperrte Anwendung ist ungeschützt; Rückspiel älterer
+echter Chiffretexte wird nicht erkannt; andere Dateien können Daten löschen
+oder den Speicher füllen (gemeldet, nicht verhindert); verknüpfte Datei und
+Exporte sind unverschlüsselt; `style`-Attribute bleiben erlaubt; der Review
+stammt von derselben Modellfamilie (Unabhängigkeit „mittel“).
+
+**Offene organisatorische Maßnahmen** (nur durch den Maintainer, siehe 27 F-1
+bis F-7): Push und CI-Lauf auf GitHub, Merge nach `main`, Private
+Vulnerability Reporting und Branch-Schutz aktivieren, Signaturschlüssel
+veröffentlichen, Firefox/Safari-Checkliste, Veröffentlichung, optional
+externer Sicherheitsreview. Für den Einsatz mit personenbezogenen Daten ist
+zusätzlich die Datenschutz-Einordnung durch die einsetzende Organisation
+nötig (diese Unterlagen ersetzen keine Rechtsberatung).
+
+**Freigabeempfehlung: CONDITIONAL GO für v2.5.0** nach Erfüllung von F-1
+(CI auf GitHub grün), F-3 (Meldeweg) und F-5 (Firefox/Safari-Checkliste).
+Bis dahin bleibt der Stand ein lokaler Release Candidate. Begründung und
+Gates: [27](27_RELEASE_CANDIDATE_V250.md).
+
+---
+
+## B. Bericht v2.4.1 / v2.4.2 (historisch)
+
 **Prüfgegenstand:** BCM Starter Kit (`bcm-starter-kit.html`, Ausgangsstand
 v2.4.1, Commit `2ba9cb8`). Mitgeprüft wurden die Dokumentation, das
 Beispiel-Workbook, die Tests und die Startskripte im öffentlichen Repository.
