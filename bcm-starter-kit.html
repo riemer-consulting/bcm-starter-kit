@@ -37,7 +37,7 @@
      (style-Attribute), siehe audit/22_CSP_VALIDATION.md.
      Der Wert wird ausschließlich von tools/build/csp.mjs erzeugt — nach
      jeder Skriptänderung: node tools/build/csp.mjs --write -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KyMkTkd2lZrfz8pbkBrmjHVcs3GJa7YmWbdwbM13v3Y='; style-src 'unsafe-inline'; img-src data: https:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZFLGvk82c4v2lVx4pLZQFsTkc1QEILa3vYGqlE7Vp58='; style-src 'unsafe-inline'; img-src data: https:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BCM Starter Kit — Open Source Edition</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAACACAYAAAB6BiXGAAABzElEQVR42u3bMYoUQRSA4fe6axEG40kUEU+wsMHmRioGJn0Or+IxhA48wR5kAwPBSQazwYF1pvsZmJg7aLd8/wmqP6ro19CV17evPocuVGZEHFtm/wLGxVBjrunUquaCcTnUjHhoEZEwLivbMbh8UKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqn6rVcV5vcuvzMx+caitXbUVo8Y0LW9PtPP59HG1phktot5kdJuIqljIz3ar/+Pv+vb1l8zuWdU8//t3REZEfW/DMPRrg9zv97ndbmu3e9gcp1O3vAO01oMfUTc3bzdTm+4zu6dL2qlGKnMqVKiCChWq/vwztRY1/A8RMUaO47Rq1GU9wPh/7NTdy/fvlvGNlNV32Z3nOjy5+3CXEau93tke948+LWEhc1Vs+qv4Nh2/xjA8j3Gc6te15NXhtsP5x1KO/zxVdVVxWP3xz4xFvKiqKjOjy1z/RGKkggoVqqBChSqoUKEKKlSoggoVqqBChSqoUKEKKlSoggoVqqBChQpVUKFCFVSoUAUVKlRBhQpVUKFCFVSoUAUVKlRBhQpVUKFChSqoUKEKKlSoggoVqqBChSqoUKEKKlSogvoX+wkaomVCu+zh/gAAAABJRU5ErkJggg==">
@@ -1610,16 +1610,288 @@ let SAVE_TIMER = null;
 let DIRTY = false;
 const AUTOBACKUP_PREFIX = 'bcm_autobackup_'; // createAutoBackup() liest dies; wird von loadState() bei Migration/Bereinigung aufgerufen
 const AUTOBACKUP_SLOTS = 5;
-let STATE = loadState();
+// v2.5.0 (AP2): Beim Start sind KEINE Daten geladen. Der Arbeitsstand wird
+// erst nach dem Entsperren (finishUnlock) aus dem verschlüsselten Speicher
+// gelesen. Bis dahin ist STATE ein leerer Platzhalter, der nie gespeichert wird.
+let STATE = defaultState();
 
-/** Lädt STATE beim Start aus localStorage: parst, migriert (migrateWorkbook), bereinigt aufgeblähte Legacy-Versionssnapshots und stößt bei Fehlern die P3-Wiederherstellung an. @returns {object} */
-function loadState(){
-  let raw;
-  try{
-    raw = localStorage.getItem(STORAGE_KEY);
-  }catch(e){
-    return defaultState(); // Storage nicht lesbar (z. B. blockiert) — nichts zu retten
+/* =====================================================================
+   v2.5.0 (AP2) — VERSCHLÜSSELTE LOKALE DATENSPEICHERUNG
+   ---------------------------------------------------------------------
+   Problem (Audit PRIV-03): Arbeitsstand, Versionen, Sicherungen und
+   Recovery-Daten lagen im Klartext im localStorage. Chromium teilt diesen
+   Speicher zwischen ALLEN per file:// geöffneten HTML-Dateien.
+
+   Konzept (Details: audit/19_ENCRYPTION_ARCHITECTURE.md, 20_KEY_MANAGEMENT.md):
+   - Datenschlüssel (DEK): 256 Bit Zufall (crypto.getRandomValues), zur
+     Laufzeit als NICHT exportierbarer CryptoKey nur im Arbeitsspeicher.
+   - Schlüsselumhüllung: der DEK wird mit einem aus dem Passwort
+     abgeleiteten Schlüssel (PBKDF2-HMAC-SHA256, PBKDF2_ITERATIONS Runden,
+     16 Byte Zufallssalz) per AES-256-GCM verschlüsselt und nur so
+     gespeichert (bcm_vault_v1). Ohne Passwort ist der DEK nicht zugänglich;
+     es gibt keinen Generalschlüssel und keinen im Code hinterlegten Schlüssel.
+   - Jeder Speichereintrag (Arbeitsstand, Auto-Backups, Recovery-Daten,
+     Einstellungen) wird einzeln mit AES-256-GCM (12 Byte Zufalls-IV je
+     Schreibvorgang) verschlüsselt. Die Zusatzdaten (AAD) binden den
+     Chiffretext an Tresor-ID, Eintragsname und Kompressionskennzeichen —
+     Vertauschen oder Verändern wird beim Entschlüsseln erkannt.
+   - Klartext existiert nur im Arbeitsspeicher (SecureStore.cache) und nur
+     im entsperrten Zustand. Sperren verwirft DEK und Klartext.
+   - Ältere Versionen (≤ 2.4.x) sehen unter bcm_workbook_v1 nur noch einen
+     Platzhalter mit unbekanntem Schema und öffnen dadurch nicht stillschweigend
+     ein leeres Workbook (Details: 21_DATA_MIGRATION.md).
+   ===================================================================== */
+const VAULT_KEY = 'bcm_vault_v1';
+const ENC_PREFIX = 'bcm_enc_';
+const QUARANTINE_PREFIX = 'bcm_quarantine_';
+const LOCK_SIGNAL_KEY = 'bcm_lock_signal';
+const VAULT_FORMAT = 'bcm-vault';
+const ENVELOPE_FORMAT = 'bcm-enc';
+const AUTOLOCK_DEFAULT_MIN = 15;
+const AUTOLOCK_CHOICES = [5, 15, 30, 60, 240];
+
+/** Platzhalter für bcm_workbook_v1 nach der Migration (für ältere Versionen ein "zu neues Schema"). @returns {string} */
+function legacySentinelText(){
+  return JSON.stringify({schemaVersion: 999999, bcmEncryptedStore: true,
+    hinweis: 'Die Daten dieses BCM Starter Kits liegen seit Version 2.5.0 verschlüsselt vor. Bitte Version 2.5.0 oder neuer verwenden.'});
+}
+/** @param {*} raw @returns {boolean} true, wenn raw der Migrations-Platzhalter ist. */
+function isLegacySentinel(raw){
+  if(typeof raw!=='string') return false;
+  try{ const o = JSON.parse(raw); return !!(o && o.bcmEncryptedStore===true); }catch(e){ return false; }
+}
+/** Zusatzdaten (AAD) eines Speichereintrags. @returns {Uint8Array} */
+function envelopeAad(vaultId, logicalKey, z){
+  return new TextEncoder().encode('bcm-enc|v1|'+vaultId+'|'+logicalKey+'|z'+z);
+}
+/** Zusatzdaten (AAD) des umhüllten Datenschlüssels. @returns {Uint8Array} */
+function vaultAad(id){ return new TextEncoder().encode('bcm-vault|v1|'+id); }
+/** gzip über die native CompressionStream-API. @param {Uint8Array} bytes @returns {Promise<Uint8Array>} */
+async function gzipBytes(bytes){
+  const out = new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip')));
+  return new Uint8Array(await out.arrayBuffer());
+}
+/** @param {Uint8Array} bytes @returns {Promise<Uint8Array>} */
+async function gunzipBytes(bytes){
+  const out = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
+  return new Uint8Array(await out.arrayBuffer());
+}
+/** Verschlüsselt einen Speichereintrag. Reine Funktion. @param {CryptoKey} dek @param {string} vaultId @param {string} logicalKey @param {string} plaintext @returns {Promise<string>} Umschlag (JSON) */
+async function sealEnvelope(dek, vaultId, logicalKey, plaintext){
+  const raw = new TextEncoder().encode(plaintext);
+  let bytes = raw, z = 0;
+  if(typeof CompressionStream==='function' && typeof DecompressionStream==='function'){
+    try{ bytes = await gzipBytes(raw); z = 1; }catch(e){ bytes = raw; z = 0; }
   }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData: envelopeAad(vaultId, logicalKey, z)}, dek, bytes);
+  return JSON.stringify({f: ENVELOPE_FORMAT, v: 1, k: logicalKey, z, iv: bufToBase64(iv), ct: bufToBase64(ct)});
+}
+/** Entschlüsselt und authentifiziert einen Speichereintrag; wirft bei Manipulation, Vertauschung oder falschem Schlüssel. @returns {Promise<string>} */
+async function openEnvelope(dek, vaultId, logicalKey, text){
+  const env = JSON.parse(text);
+  if(!env || env.f!==ENVELOPE_FORMAT || env.v!==1 || env.k!==logicalKey || (env.z!==0 && env.z!==1)) throw new Error('Unbekanntes oder verändertes Speicherformat.');
+  const iv = new Uint8Array(base64ToBuf(env.iv));
+  if(iv.length!==12) throw new Error('Ungültige IV-Länge.');
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv, additionalData: envelopeAad(vaultId, logicalKey, env.z)}, dek, base64ToBuf(env.ct));
+  let bytes = new Uint8Array(pt);
+  if(env.z===1) bytes = await gunzipBytes(bytes);
+  return new TextDecoder().decode(bytes);
+}
+
+/** Verschlüsselter Schlüssel-Wert-Speicher mit Klartext-Spiegel ausschließlich im Arbeitsspeicher. */
+const SecureStore = {
+  dek: null,            // nicht exportierbarer CryptoKey (nur im entsperrten Zustand)
+  vaultId: null,
+  cache: new Map(),     // logischer Schlüssel -> Klartext
+  queue: Promise.resolve(),
+  lastError: null,
+  /** @returns {boolean} */
+  isUnlocked(){ return !!this.dek; },
+  /** @param {string} k @returns {string|null} */
+  get(k){ return this.cache.has(k) ? this.cache.get(k) : null; },
+  /** @param {string} k @returns {boolean} */
+  has(k){ return this.cache.has(k); },
+  /** @param {string} [prefix] @returns {string[]} */
+  keys(prefix){ return Array.from(this.cache.keys()).filter(k=>!prefix || k.indexOf(prefix)===0); },
+  /** Schreibt verschlüsselt (geordnete Warteschlange). Der Klartext-Spiegel wird sofort aktualisiert. @param {string} k @param {string} value @returns {Promise<void>} */
+  set(k, value){
+    if(!this.dek) return Promise.reject(new Error('Der Datenspeicher ist gesperrt.'));
+    const v = String(value), dek = this.dek, vaultId = this.vaultId;
+    this.cache.set(k, v);
+    const p = this.queue.then(async ()=>{
+      const env = await sealEnvelope(dek, vaultId, k, v);
+      localStorage.setItem(ENC_PREFIX+k, env);
+    });
+    this.queue = p.catch(e=>{ this.lastError = e; });
+    return p;
+  },
+  /** @param {string} k @returns {Promise<void>} */
+  remove(k){
+    this.cache.delete(k);
+    const p = this.queue.then(()=>{ localStorage.removeItem(ENC_PREFIX+k); });
+    this.queue = p.catch(e=>{ this.lastError = e; });
+    return p;
+  },
+  /** Wartet, bis alle ausstehenden Schreibvorgänge abgeschlossen sind. @returns {Promise<void>} */
+  flush(){ return this.queue; },
+  /** Verwirft Schlüssel und Klartext (Sperren). @returns {void} */
+  lock(){ this.dek = null; this.vaultId = null; this.cache = new Map(); }
+};
+
+/** Liest den Tresor-Datensatz. @returns {{state:'none'|'ok'|'corrupt'|'unavailable', record?:object}} */
+function readVaultRecord(){
+  let raw;
+  try{ raw = localStorage.getItem(VAULT_KEY); }catch(e){ return {state:'unavailable'}; }
+  if(raw===null) return {state:'none'};
+  try{
+    const v = JSON.parse(raw);
+    const it = Number(v && v.kdf && v.kdf.iterations);
+    if(!v || v.f!==VAULT_FORMAT || v.v!==1 || typeof v.id!=='string' || !/^[0-9a-f]{32}$/.test(v.id) ||
+       !v.kdf || v.kdf.name!=='PBKDF2' || String(v.kdf.hash).toUpperCase()!=='SHA-256' ||
+       !Number.isFinite(it) || it<PBKDF2_ITERATIONS_MIN || it>PBKDF2_ITERATIONS_MAX ||
+       !v.wrap || v.wrap.alg!=='AES-GCM' || typeof v.wrap.iv!=='string' || typeof v.wrap.data!=='string' || typeof v.kdf.salt!=='string'){
+      return {state:'corrupt'};
+    }
+    return {state:'ok', record: v};
+  }catch(e){ return {state:'corrupt'}; }
+}
+/** @param {object} record @returns {void} */
+function writeVaultRecord(record){ localStorage.setItem(VAULT_KEY, JSON.stringify(record)); }
+/** Umhüllt rohe DEK-Bytes mit einem passwortabgeleiteten Schlüssel (neues Salz, neuer IV). @returns {Promise<{kdf:object, wrap:object}>} */
+async function wrapDekRaw(rawDek, password, id){
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const kek = await deriveAesKey(password, salt, PBKDF2_ITERATIONS);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData: vaultAad(id)}, kek, rawDek);
+  return {
+    kdf: {name:'PBKDF2', hash:'SHA-256', iterations: PBKDF2_ITERATIONS, salt: bufToBase64(salt)},
+    wrap: {alg:'AES-GCM', iv: bufToBase64(iv), data: bufToBase64(data)}
+  };
+}
+/** Enthüllt die DEK-Bytes; wirft bei falschem Passwort oder verändertem Datensatz. @returns {Promise<Uint8Array>} */
+async function unwrapDekRaw(record, password){
+  const kek = await deriveAesKey(password, new Uint8Array(base64ToBuf(record.kdf.salt)), Math.floor(Number(record.kdf.iterations)));
+  const raw = await crypto.subtle.decrypt({name:'AES-GCM', iv: new Uint8Array(base64ToBuf(record.wrap.iv)), additionalData: vaultAad(record.id)}, kek, base64ToBuf(record.wrap.data));
+  return new Uint8Array(raw);
+}
+/** Importiert DEK-Bytes als nicht exportierbaren Schlüssel und überschreibt die Bytes. @param {Uint8Array} rawBytes @returns {Promise<CryptoKey>} */
+async function importDek(rawBytes){
+  try{ return await crypto.subtle.importKey('raw', rawBytes, {name:'AES-GCM'}, false, ['encrypt','decrypt']); }
+  finally{ rawBytes.fill(0); }
+}
+/** Legt einen neuen Tresor an (neuer DEK) und schreibt den Datensatz. @param {string} password @param {'pending'|'done'} migration @returns {Promise<{record:object, dek:CryptoKey}>} */
+async function createVault(password, migration){
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');
+  const raw = crypto.getRandomValues(new Uint8Array(32));
+  const wrapped = await wrapDekRaw(raw, password, id);
+  const record = Object.assign({f: VAULT_FORMAT, v: 1, id, createdAt: new Date().toISOString(), migration: migration||'done'}, wrapped);
+  const dek = await importDek(raw);
+  writeVaultRecord(record);
+  return {record, dek};
+}
+/** Entschlüsselt alle Einträge des Tresors. Nicht authentifizierbare Einträge werden gemeldet, nicht verworfen. @returns {Promise<{cache:Map, issues:{key:string, logical:string}[]}>} */
+async function loadEncryptedEntries(dek, vaultId){
+  const keys = [];
+  for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf(ENC_PREFIX)===0) keys.push(k); }
+  const cache = new Map(), issues = [];
+  for(const k of keys){
+    const logical = k.slice(ENC_PREFIX.length);
+    try{ cache.set(logical, await openEnvelope(dek, vaultId, logical, localStorage.getItem(k))); }
+    catch(e){ issues.push({key: k, logical}); }
+  }
+  return {cache, issues};
+}
+/** Verschiebt nicht entschlüsselbare Einträge in die Quarantäne (bleiben als Chiffretext erhalten, werden nie überschrieben). @returns {string[]} neue Schlüssel */
+function quarantineEntries(issues){
+  const moved = [];
+  issues.forEach((it, i)=>{
+    try{
+      const q = QUARANTINE_PREFIX+Date.now()+'_'+i+'_'+it.logical;
+      localStorage.setItem(q, localStorage.getItem(it.key));
+      localStorage.removeItem(it.key);
+      moved.push(q);
+    }catch(e){ /* bleibt unverändert liegen */ }
+  });
+  return moved;
+}
+/** @returns {string[]} Quarantäne-Schlüssel */
+function listQuarantine(){
+  const out = [];
+  try{ for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.indexOf(QUARANTINE_PREFIX)===0) out.push(k); } }catch(e){}
+  return out.sort();
+}
+/** Findet unverschlüsselte Daten (v2.4.x oder ältere Version in einem anderen Tab). @returns {{workbook:(string|null), backups:string[], recoveries:string[], sentinelRecoveries:string[], any:boolean}} */
+function detectLegacyPlaintext(){
+  const out = {workbook: null, backups: [], recoveries: [], sentinelRecoveries: [], any: false};
+  try{
+    const w = localStorage.getItem(STORAGE_KEY);
+    if(w!==null && !isLegacySentinel(w)) out.workbook = w;
+    for(let i=0;i<localStorage.length;i++){
+      const k = localStorage.key(i);
+      if(!k) continue;
+      if(k.indexOf(AUTOBACKUP_PREFIX)===0) out.backups.push(k);
+      else if(k.indexOf('bcm_workbook_recovery_')===0){
+        if(isLegacySentinel(localStorage.getItem(k))) out.sentinelRecoveries.push(k); else out.recoveries.push(k);
+      }
+    }
+  }catch(e){ /* Speicher nicht lesbar */ }
+  out.any = !!(out.workbook || out.backups.length || out.recoveries.length);
+  return out;
+}
+/**
+ * Übernimmt unverschlüsselte Daten verschlüsselt und entfernt den Klartext
+ * erst NACH erfolgreicher Prüfung (Entschlüsselung aus dem Speicher und
+ * Vergleich). mode 'migrate': Arbeitsstand/Backups behalten ihre Rolle.
+ * mode 'foreign': alles wird als Recovery-Eintrag übernommen (ältere
+ * Version schreibt parallel), der aktuelle Arbeitsstand bleibt unberührt.
+ * @param {object} legacy Ergebnis von detectLegacyPlaintext() @param {'migrate'|'foreign'} mode
+ * @param {{abortAfterEncrypt?:boolean}} [testOpts] nur für Tests: Abbruch vor dem Löschen simulieren
+ * @returns {Promise<{encrypted:number, removed:number}>}
+ */
+async function absorbLegacyPlaintext(legacy, mode, testOpts){
+  if(!SecureStore.isUnlocked()) throw new Error('Speicher gesperrt.');
+  const plan = [];
+  const ts = Date.now();
+  if(legacy.workbook!==null){
+    plan.push({src: STORAGE_KEY, logical: mode==='migrate' ? 'workbook' : 'recovery_'+ts+'_altversion', value: legacy.workbook, sentinel: true});
+  }
+  legacy.backups.forEach((k, i)=>{
+    const v = localStorage.getItem(k);
+    if(v===null) return;
+    if(mode==='migrate'){ plan.push({src: k, logical: 'autobackup_'+k.slice(AUTOBACKUP_PREFIX.length), value: v}); }
+    else {
+      let snap = v;
+      try{ const b = JSON.parse(v); if(b && b.snapshot) snap = JSON.stringify(b.snapshot); }catch(e){}
+      plan.push({src: k, logical: 'recovery_'+(ts+1+i)+'_altversion_sicherung', value: snap});
+    }
+  });
+  legacy.recoveries.forEach(k=>{
+    const v = localStorage.getItem(k);
+    if(v===null) return;
+    plan.push({src: k, logical: 'recovery_'+k.slice('bcm_workbook_recovery_'.length), value: v});
+  });
+  for(const item of plan){ await SecureStore.set(item.logical, item.value); }
+  await SecureStore.flush();
+  // Verifikation: unabhängig aus dem Speicher lesen und entschlüsseln.
+  for(const item of plan){
+    const stored = localStorage.getItem(ENC_PREFIX+item.logical);
+    const back = stored===null ? null : await openEnvelope(SecureStore.dek, SecureStore.vaultId, item.logical, stored);
+    if(back!==item.value) throw new Error('Prüfung der verschlüsselten Kopie fehlgeschlagen ('+item.logical+').');
+  }
+  if(testOpts && testOpts.abortAfterEncrypt) throw new Error('Testabbruch nach Verschlüsselung (simuliert).');
+  let removed = 0;
+  for(const item of plan){
+    if(item.sentinel) localStorage.setItem(STORAGE_KEY, legacySentinelText());
+    else localStorage.removeItem(item.src);
+    removed++;
+  }
+  legacy.sentinelRecoveries.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  return {encrypted: plan.length, removed};
+}
+
+/** Baut STATE aus dem (entschlüsselten) Rohtext des Arbeitsstands: parst, migriert (migrateWorkbook), bereinigt aufgeblähte Legacy-Versionssnapshots und stößt bei Fehlern die P3-Wiederherstellung an. Seit v2.5.0 ohne direkten Speicherzugriff. @param {string|null} raw @returns {object} */
+function loadStateFromRaw(raw){
   if(!raw) return defaultState();
 
   let parsed;
@@ -1660,14 +1932,11 @@ function loadState(){
 
 /** Sichert nicht ladbare Rohdaten unter einem eigenen, niemals automatisch überschriebenen Key. Bleibt erhalten, bis der Nutzer sie ausdrücklich löscht (siehe Einstellungen -> Wiederherstellung und Sicherungen). @param {string} rawText Die unveränderten, nicht parsebaren Rohdaten. @param {string} reason 'parse-error'|'future-schema' @returns {void} */
 function stashRecoverySnapshot(rawText, reason){
-  try{
-    const key = 'bcm_workbook_recovery_' + Date.now();
-    localStorage.setItem(key, rawText);
-    PENDING_RECOVERY_KEY = key;
-    PENDING_RECOVERY_REASON = reason;
-  }catch(e){
-    console.error('Recovery-Snapshot konnte nicht gesichert werden', e);
-  }
+  // v2.5.0: Recovery-Daten liegen verschlüsselt (SecureStore), nie im Klartext.
+  const key = 'recovery_' + Date.now();
+  SecureStore.set(key, rawText).catch(e=>{ console.error('Recovery-Snapshot konnte nicht gesichert werden', e); toast('Recovery-Daten konnten nicht gespeichert werden: '+e.message); });
+  PENDING_RECOVERY_KEY = key;
+  PENDING_RECOVERY_REASON = reason;
 }
 
 /** Konservativer Wiederherstellungsversuch für beschädigte/abgeschnittene JSON-Rohdaten — übernimmt ausschließlich vollständig parsebare Teilstrukturen, rät nichts. @param {string} rawText @returns {{recovered:(object|null), warnings:string[], partial:boolean}} */
@@ -1756,16 +2025,20 @@ let backupDueToChange = false;
 
 /** Legt eine automatische Sicherung in einem der 5 rotierenden Slots an (ältester wird überschrieben). Schlägt nie hörbar fehl, sondern meldet den Fehler strukturiert zurück. @param {string} reason Auslösergrund ('import'|'restore'|'cleanup'|'migration'|'interval'|'tab-conflict'). @param {object} [explicitSnapshot] Optionaler expliziter Snapshot statt persistableSnapshot(). @returns {{ok:boolean, slot?:number, createdAt?:string, error?:string}} */
 function createAutoBackup(reason, explicitSnapshot){
+  // v2.5.0 (AP2): Sicherungen liegen ausschließlich verschlüsselt vor. Der
+  // Inhalt wird hier SYNCHRON festgehalten und in die geordnete
+  // Schreibwarteschlange gestellt — vor jedem späteren Speichern des
+  // Arbeitsstands. `written` meldet den Abschluss (oder Fehler, z. B. Speicher voll).
+  if(!SecureStore.isUnlocked()) return { ok:false, error:'Datenspeicher gesperrt.' };
   try{
     let targetSlot = null;
     let oldestTime = Infinity;
     for(let i=1;i<=AUTOBACKUP_SLOTS;i++){
-      const raw = localStorage.getItem(AUTOBACKUP_PREFIX+i);
+      const raw = SecureStore.get('autobackup_'+i);
       if(!raw){ targetSlot = i; break; }
       try{
-        const b = JSON.parse(raw);
-        const t = new Date(b.createdAt).getTime();
-        if(t < oldestTime){ oldestTime = t; targetSlot = i; }
+        const t = new Date(JSON.parse(raw).createdAt).getTime();
+        if(!(t >= oldestTime)){ oldestTime = t; targetSlot = i; }
       }catch(e){ targetSlot = i; break; } // beschädigter Slot -> einfach überschreiben
     }
     const backup = {
@@ -1775,33 +2048,35 @@ function createAutoBackup(reason, explicitSnapshot){
       schemaVersion: (typeof CURRENT_SCHEMA_VERSION!=='undefined') ? CURRENT_SCHEMA_VERSION : null,
       snapshot: explicitSnapshot!==undefined ? explicitSnapshot : persistableSnapshot()
     };
-    localStorage.setItem(AUTOBACKUP_PREFIX+targetSlot, JSON.stringify(backup));
-    return { ok:true, slot: targetSlot, createdAt: backup.createdAt };
+    const written = SecureStore.set('autobackup_'+targetSlot, JSON.stringify(backup));
+    written.catch(()=>{}); // Fehler werden über backupOrConfirmDestructive/backupOrWarn gemeldet
+    return { ok:true, slot: targetSlot, createdAt: backup.createdAt, written };
   }catch(e){
     console.error('Automatisches Backup fehlgeschlagen:', e);
     return { ok:false, error: (e && e.message) || 'Backup konnte nicht erstellt werden.' };
   }
 }
-/** Erstellt ein Backup vor einer DESTRUKTIVEN Aktion; schlägt es fehl, muss der Nutzer per confirm() ausdrücklich ohne Sicherung fortfahren. @param {string} reason @param {string} actionLabel Für die Nutzermeldung. @returns {boolean} true, wenn fortgefahren werden darf. */
-function backupOrConfirmDestructive(reason, actionLabel){
+/** Erstellt ein Backup vor einer DESTRUKTIVEN Aktion und wartet auf die verschlüsselte Speicherung; schlägt sie fehl, muss der Nutzer per confirm() ausdrücklich ohne Sicherung fortfahren. @param {string} reason @param {string} actionLabel @returns {Promise<boolean>} true, wenn fortgefahren werden darf. */
+async function backupOrConfirmDestructive(reason, actionLabel){
   const result = createAutoBackup(reason);
-  if(result.ok) return true;
-  return confirm('Die automatische Sicherung vor „'+actionLabel+'" konnte nicht erstellt werden ('+result.error+'). Möchten Sie die Aktion trotzdem OHNE Sicherung fortsetzen?');
+  let error = result.ok ? null : result.error;
+  if(result.ok){ try{ await result.written; }catch(e){ error = (e && e.message) || 'Speichern fehlgeschlagen'; } }
+  if(!error) return true;
+  return confirm('Die automatische Sicherung vor „'+actionLabel+'" konnte nicht erstellt werden ('+error+'). Möchten Sie die Aktion trotzdem OHNE Sicherung fortsetzen?');
 }
-/** Erstellt ein Backup vor einer NICHT-destruktiven Aktion; schlägt es fehl, wird nur gewarnt, die Aktion läuft weiter. @param {string} reason @param {string} actionLabel Für die Nutzermeldung. @returns {{ok:boolean, slot?:number, createdAt?:string, error?:string}} */
+/** Erstellt ein Backup vor einer NICHT-destruktiven Aktion; schlägt es fehl, wird nur gewarnt. @param {string} reason @param {string} actionLabel @returns {{ok:boolean, slot?:number, createdAt?:string, error?:string}} */
 function backupOrWarn(reason, actionLabel){
   const result = createAutoBackup(reason);
-  if(!result.ok){
-    toast('Hinweis: Automatische Sicherung vor „'+actionLabel+'" konnte nicht erstellt werden ('+result.error+').');
-  }
+  if(!result.ok){ toast('Hinweis: Automatische Sicherung vor „'+actionLabel+'" konnte nicht erstellt werden ('+result.error+').'); }
+  else { result.written.catch(e=>toast('Hinweis: Automatische Sicherung vor „'+actionLabel+'" konnte nicht gespeichert werden ('+e.message+').')); }
   return result;
 }
-/** Liest alle 5 Auto-Backup-Slots aus localStorage, neueste zuerst. @returns {object[]} */
+/** Liest alle 5 Auto-Backup-Slots aus dem (entschlüsselten) Spiegel, neueste zuerst. @returns {object[]} */
 function listAutoBackups(){
   const list = [];
   for(let i=1;i<=AUTOBACKUP_SLOTS;i++){
     try{
-      const raw = localStorage.getItem(AUTOBACKUP_PREFIX+i);
+      const raw = SecureStore.get('autobackup_'+i);
       if(raw){ const b = JSON.parse(raw); b.__slot = i; list.push(b); }
     }catch(e){ /* beschädigter Slot wird einfach übersprungen */ }
   }
@@ -1810,7 +2085,8 @@ function listAutoBackups(){
 }
 /** Löscht einen einzelnen Auto-Backup-Slot. @param {number} slot @returns {boolean} */
 function deleteAutoBackup(slot){
-  try{ localStorage.removeItem(AUTOBACKUP_PREFIX+slot); return true; }catch(e){ return false; }
+  SecureStore.remove('autobackup_'+slot).catch(()=>{});
+  return true;
 }
 /** v2.4.2: Signal-Schlüssel, über den "Für Weitergabe bereinigen" andere offene Tabs informiert. @type {string} */
 const PURGE_SIGNAL_KEY = 'bcm_purge_signal';
@@ -1824,11 +2100,13 @@ function purgeAllLocalWorkbookData(){
     const keys = [];
     for(let i=0;i<localStorage.length;i++){
       const key = localStorage.key(i);
-      if(key===STORAGE_KEY || key===TERMS_ACK_KEY || (key && (key.indexOf(AUTOBACKUP_PREFIX)===0 || key.indexOf('bcm_workbook_recovery_')===0 || key.indexOf('bcm_terms_ack_v')===0))){
+      // v2.5.0: zusätzlich Tresor (Schlüsseldaten), verschlüsselte Einträge und Quarantäne
+      if(key===STORAGE_KEY || key===TERMS_ACK_KEY || key===VAULT_KEY || (key && (key.indexOf(AUTOBACKUP_PREFIX)===0 || key.indexOf('bcm_workbook_recovery_')===0 || key.indexOf('bcm_terms_ack_v')===0 || key.indexOf(ENC_PREFIX)===0 || key.indexOf(QUARANTINE_PREFIX)===0))){
         keys.push(key);
       }
     }
     keys.forEach(k=>{ localStorage.removeItem(k); removed++; });
+    SecureStore.lock();
     // Review-Befund: ein zweiter offener Tab hielte den Stand im Speicher und
     // schriebe ihn beim nächsten Autosave/Intervall-Backup zurück. Das kurze
     // Signal (sofort wieder entfernt) lässt andere Tabs neu laden.
@@ -1842,15 +2120,11 @@ function purgeAllLocalWorkbookData(){
 /* Listet alle P3-Recovery-Snapshots (beschädigte/nicht ladbare Rohdaten) */
 function listRecoverySnapshots(){
   const list = [];
-  try{
-    for(let i=0;i<localStorage.length;i++){
-      const key = localStorage.key(i);
-      if(key && key.indexOf('bcm_workbook_recovery_')===0){
-        const ts = parseInt(key.replace('bcm_workbook_recovery_',''),10);
-        list.push({ key, createdAt: isNaN(ts)?null:new Date(ts).toISOString() });
-      }
-    }
-  }catch(e){ /* Storage nicht lesbar */ }
+  // v2.5.0: Recovery-Daten liegen verschlüsselt; gelistet wird der entschlüsselte Spiegel.
+  SecureStore.keys('recovery_').forEach(key=>{
+    const ts = parseInt(key.slice('recovery_'.length),10);
+    list.push({ key, createdAt: isNaN(ts)?null:new Date(ts).toISOString(), legacy: /altversion/.test(key) });
+  });
   list.sort((a,b)=> (b.createdAt||'').localeCompare(a.createdAt||''));
   return list;
 }
@@ -1871,16 +2145,31 @@ const SAVE_STATUS = {
 
 /** Debounced Speichern (500ms): schreibt nach localStorage und, falls verknüpft, zusätzlich in die Datei; aktualisiert SAVE_STATUS getrennt für beide Ziele. @returns {void} */
 function autosave(){
+  // v2.5.0: Im gesperrten Zustand wird nie gespeichert (STATE ist dann nur ein Platzhalter).
+  if(!SecureStore.isUnlocked()) return;
   DIRTY = true;
   backupDueToChange = true;
   SAVE_STATUS.browser = 'pending';
   if(currentFileHandle) SAVE_STATUS.file = 'pending';
+  SAVE_SEQ++;
   clearTimeout(SAVE_TIMER);
-  SAVE_TIMER = setTimeout(async ()=>{
+  SAVE_TIMER = setTimeout(performSave, 500);
+}
+/** Zähler der Änderungen; verhindert, dass ein älterer, asynchron abgeschlossener Speichervorgang neuere Änderungen als gespeichert meldet. */
+let SAVE_SEQ = 0;
+/** v2.5.0: Speichert sofort, falls ein Autosave aussteht (z. B. vor dem Sperren). @returns {Promise<void>} */
+async function flushAutosaveNow(){
+  if(SAVE_TIMER && DIRTY){ clearTimeout(SAVE_TIMER); SAVE_TIMER = null; await performSave(); }
+}
+/** Führt den eigentlichen (verschlüsselten) Speichervorgang aus. @returns {Promise<void>} */
+async function performSave(){
+  SAVE_TIMER = null;
+  if(!SecureStore.isUnlocked()) return;
+  const seq = SAVE_SEQ;
+  {
     try{
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(persistableSnapshot()));
-      DIRTY = false;
-      SAVE_STATUS.browser = 'saved';
+      await SecureStore.set('workbook', JSON.stringify(persistableSnapshot()));
+      if(seq===SAVE_SEQ){ DIRTY = false; SAVE_STATUS.browser = 'saved'; }
       SAVE_STATUS.lastBrowserSaveAt = new Date();
     }catch(e){
       SAVE_STATUS.browser = 'error';
@@ -1899,7 +2188,7 @@ function autosave(){
       SAVE_STATUS.file = 'disconnected';
       flashSaveIndicator();
     }
-  }, 500);
+  }
 }
 
 /* ---------------------------------------------------------------------
@@ -1935,13 +2224,40 @@ function watchForeignTabWrites(){
       location.reload();
       return;
     }
-    // Nur der Workbook-Schlüssel ist relevant. Sicherungen und
-    // Recovery-Snapshots werden absichtlich ignoriert: sie überschreiben
-    // den Arbeitsstand nicht und wären reines Rauschen.
-    if(e.key !== STORAGE_KEY) return;
-    if(e.newValue === null) return; // Löschen ("Alle Daten löschen") wird separat behandelt
-    TAB_CONFLICT = { at: new Date(), ownChangesPending: DIRTY || SAVE_STATUS.browser==='pending' };
-    render();
+    // v2.5.0: Sperren in einem Tab sperrt alle Tabs.
+    if(e.key === LOCK_SIGNAL_KEY && e.newValue){ lockVault('signal'); return; }
+    if(!e.key) return;
+    // v2.5.0: Tresor wurde in einem anderen Tab neu eingerichtet/migriert, während dieser gesperrt ist.
+    if(e.key === VAULT_KEY && !SecureStore.isUnlocked()){ computeVaultMode(); render(); return; }
+    if(!SecureStore.isUnlocked()) return;
+    // v2.5.0: Eine ältere Version (≤ 2.4.x) schreibt im Klartext — sofort
+    // verschlüsselt übernehmen und den Klartext entfernen.
+    if((e.key === STORAGE_KEY && e.newValue!==null && !isLegacySentinel(e.newValue)) ||
+       ((e.key.indexOf(AUTOBACKUP_PREFIX)===0 || e.key.indexOf('bcm_workbook_recovery_')===0) && e.newValue!==null && !isLegacySentinel(e.newValue))){
+      const legacy = detectLegacyPlaintext();
+      if(legacy.any){
+        absorbLegacyPlaintext(legacy, 'foreign').then(()=>{ App.showLegacyWriterNotice(); render(); })
+          .catch(err=>toast('Unverschlüsselte Daten einer älteren Version konnten nicht übernommen werden: '+err.message));
+      }
+      return;
+    }
+    // v2.5.0: verschlüsselte Einträge anderer Tabs entschlüsseln und den Spiegel aktualisieren.
+    if(e.key.indexOf(ENC_PREFIX)===0){
+      const logical = e.key.slice(ENC_PREFIX.length);
+      if(e.newValue === null){ SecureStore.cache.delete(logical); if(logical!=='workbook') render(); return; }
+      const dek = SecureStore.dek, vid = SecureStore.vaultId;
+      openEnvelope(dek, vid, logical, e.newValue).then(plain=>{
+        if(SecureStore.dek!==dek) return; // inzwischen gesperrt
+        SecureStore.cache.set(logical, plain);
+        // Nur der Arbeitsstand ist ein Konflikt; Sicherungen/Recovery sind reines Rauschen.
+        if(logical==='workbook'){
+          TAB_CONFLICT = { at: new Date(), ownChangesPending: DIRTY || SAVE_STATUS.browser==='pending' };
+          render();
+        }
+      }).catch(()=>{
+        if(logical==='workbook') toast('Ein anderer Tab hat Daten geschrieben, die sich nicht authentifizieren ließen. Sie wurden ignoriert.');
+      });
+    }
   });
 }
 /** v2.2.0: Banner, das einen Schreibzugriff aus einem anderen Tab offenlegt. @returns {string} HTML */
@@ -1956,7 +2272,7 @@ function tabConflictBanner(){
     '<div style="margin-top:8px;">'+
     '<button class="btn btn-sm btn-primary" '+act('click','App.adoptForeignTabState')+'>Stand des anderen Tabs laden</button> '+
     '<button class="btn btn-sm" '+act('click','App.keepOwnTabState')+'>Diesen Stand behalten und überschreiben</button> '+
-    '<button class="btn btn-sm btn-ghost" '+act('click','App.exportJson')+'>Zur Sicherheit erst exportieren</button>'+
+    '<button class="btn btn-sm btn-ghost" '+act('click','App.exportJson')+'>Zur Sicherheit erst exportieren (unverschlüsselt)</button>'+
     '</div>'+
     '<div class="small muted" style="margin-top:6px;">Empfehlung: exportieren Sie den hier angezeigten Stand, bevor Sie eine der beiden Optionen wählen — dann ist keine der beiden Fassungen verloren. '+
     'Dauerhaft vermeiden lässt sich das, indem das Workbook nur in einem Tab geöffnet bleibt.</div>'+
@@ -2189,7 +2505,7 @@ async function refreshVersionChecksums(){
 async function restoreVersion(nr){
   const v = STATE.versions.find(v=>v.nr===nr);
   if(!v) return;
-  if(!backupOrConfirmDestructive('restore', 'Version wiederherstellen')) return;
+  if(!(await backupOrConfirmDestructive('restore', 'Version wiederherstellen'))) return;
   const data = JSON.parse(v.snapshot);
   // v2.4.2 (PRIV-02, Review-Befund): Versionssnapshots stammen ggf. aus einer
   // importierten Fremddatei und werden beim Import nicht inhaltlich geprüft —
@@ -3549,7 +3865,7 @@ const ARG_VALUE = Object.freeze({$:'value'});
 const ARG_CHECKED = Object.freeze({$:'checked'});
 const ARG_EL = Object.freeze({$:'el'});
 /** Unterstützte Ereignisse (Attributname data-on-<name>). @type {string[]} */
-const ACT_EVENTS = ['click','change','input','blur','error'];
+const ACT_EVENTS = ['click','change','input','blur','error','enter'];
 /** Wandelt einen Wert wie früher safeJsString() in einen String (null/undefined -> ''). @param {*} v @returns {string} */
 function actStr(v){ return (v===undefined||v===null) ? '' : String(v); }
 /** Erzeugt das Datenattribut für EINEN Aufruf. @param {string} evt Ereignis aus ACT_EVENTS @param {string} fn Funktionsname (z. B. 'App.deleteProcess' oder 'go') @returns {string} Attribut mit führendem Leerzeichen */
@@ -3638,6 +3954,12 @@ function bindActionDelegation(){
   document.addEventListener('error', function(ev){
     if(ev.target && ev.target.nodeType===1 && ev.target.hasAttribute('data-on-error')) dispatchAction('error', ev.target);
   }, true);
+  // v2.5.0: Enter in einem Eingabefeld (ersetzt Formular-Absenden; form-action ist per CSP gesperrt).
+  document.addEventListener('keydown', function(ev){
+    if(ev.key!=='Enter' || ev.isComposing) return;
+    const t = ev.target;
+    if(t && t.nodeType===1 && t.hasAttribute('data-on-enter')){ ev.preventDefault(); dispatchAction('enter', t); }
+  });
 }
 /** escapeHtml() plus Umwandlung von Zeilenumbrüchen in <br> — für mehrzeilige Freitextausgabe. @param {string} str @returns {string} */
 function nl2br(str){ return escapeHtml(str).replace(/\n/g,'<br>'); }
@@ -3997,10 +4319,42 @@ function updateFileLinkIndicator(){
 }
 /** Baut den kontextabhängigen Hinweistext, wo die Daten aktuell liegen (Browser vs. verknüpfte Datei). @returns {string} */
 function storageLocationNotice(){
+  // v2.5.0 (AP2): Browser-Speicher ist verschlüsselt; die verknüpfte Datei ist es nicht.
   if(currentFileName){
-    return 'Daten liegen unverschlüsselt in der verknüpften Datei „'+escapeHtml(currentFileName)+'" (Ihr gewählter Ordner) sowie zusätzlich als Sicherung im Browserprofil dieses Geräts.';
+    return 'Im Browserprofil dieses Geräts liegen die Daten verschlüsselt. Die verknüpfte Datei „'+escapeHtml(currentFileName)+'" (Ihr gewählter Ordner) ist dagegen UNVERSCHLÜSSELT.';
   }
-  return 'Daten liegen unverschlüsselt im Browserprofil dieses Geräts, solange keine Datei verknüpft ist (siehe „Speichern unter…" oben bzw. „Datei-Verknüpfung" in den Einstellungen).';
+  return 'Daten liegen verschlüsselt im Browserprofil dieses Geräts (Schlüssel nur mit Ihrem Passwort zugänglich).';
+}
+/** v2.5.0 (AP2): Karte „Datenschutz und Sperre“ in den Einstellungen. @returns {string} HTML */
+function viewVaultCard(){
+  const v = readVaultRecord();
+  const rec = v.state==='ok' ? v.record : null;
+  let html = '<div class="card"><div class="card-title" style="margin-bottom:6px;">Datenschutz und Sperre'+helpBtn('tresor')+'</div>';
+  html += '<div class="card-help">Ihre Daten liegen in diesem Browser verschlüsselt (AES-256-GCM). Der Schlüssel ist nur mit Ihrem Passwort zugänglich und wird beim Sperren aus dem Arbeitsspeicher entfernt.</div>';
+  html += '<table class="dtable"><tbody>';
+  html += '<tr><td>Status</td><td><b>Entsperrt</b> (dieser Tab)</td></tr>';
+  if(rec){
+    html += '<tr><td>Eingerichtet am</td><td>'+escapeHtml(fmtDate(rec.createdAt))+'</td></tr>';
+    if(rec.passwordChangedAt) html += '<tr><td>Passwort geändert am</td><td>'+escapeHtml(fmtDate(rec.passwordChangedAt))+'</td></tr>';
+    html += '<tr><td>Schlüsselableitung</td><td>PBKDF2-SHA-256, '+escapeHtml(Number(rec.kdf.iterations).toLocaleString('de-DE'))+' Runden</td></tr>';
+  }
+  html += '</tbody></table>';
+  html += '<div class="field" style="margin-top:12px;max-width:340px;"><label for="autolock-select">Automatisch sperren nach</label><select id="autolock-select"'+act('change','App.setAutoLockMinutes',ARG_VALUE)+'>'+
+    AUTOLOCK_CHOICES.map(mn=>'<option value="'+mn+'"'+(mn===AUTOLOCK_MINUTES?' selected':'')+'>'+mn+' Minuten ohne Eingabe</option>').join('')+'</select></div>';
+  html += '<div class="flexrow"><button class="btn btn-sm btn-primary"'+act('click','App.lockNow')+'>Jetzt sperren</button>'+
+    '<button class="btn btn-sm"'+act('click','App.openChangePassword')+'>Passwort ändern</button></div>';
+  html += '<p class="small muted" style="margin-top:10px;">Schützt die gespeicherten Daten gegen Auslesen durch andere Dateien, Programme oder Personen ohne Passwort. Schützt <b>nicht</b> gegen Zugriff auf die entsperrte Anwendung, Schadsoftware oder Browser-Erweiterungen auf diesem Gerät sowie unverschlüsselte Exporte und die verknüpfte Datei. Das Passwort kann nicht zurückgesetzt werden.</p>';
+  const q = listQuarantine();
+  if(q.length){
+    html += '<h4 style="font-size:12.5px;margin:14px 0 8px;color:var(--bad);">Nicht entschlüsselbare Einträge (Quarantäne)</h4>';
+    html += '<div class="small muted" style="margin-bottom:6px;">Diese Einträge ließen sich nicht authentifizieren (manipuliert oder beschädigt) und wurden nicht geladen.</div>';
+    q.forEach(k=>{
+      html += '<div class="rowcard"><div class="spread"><div class="small">'+escapeHtml(k)+'</div>'+
+        '<button class="btn btn-sm btn-danger"'+act('click','App.deleteQuarantineEntry',actStr(k))+'>Löschen</button></div></div>';
+    });
+  }
+  html += '</div>';
+  return html;
 }
 
 /** Liest einen Wert an einem Punktpfad aus einem verschachtelten Objekt. @param {object} obj @param {string} path @returns {*} */
@@ -5575,8 +5929,14 @@ function go(route, processId, processTab){
 
 /** Zentrale Re-Render-Funktion: baut #app anhand von STATE.ui neu auf. Wird nach praktisch jeder zustandsändernden Aktion aufgerufen. @returns {void} */
 function render(){
-  applyAccentColor();
   const app = document.getElementById('app');
+  // v2.5.0 (AP2): gesperrt -> ausschließlich der Tresor-Bildschirm, keine Daten.
+  if(!SecureStore.isUnlocked()){
+    app.innerHTML = renderVaultGate();
+    focusVaultField();
+    return;
+  }
+  applyAccentColor();
   app.innerHTML = renderSidebar() + renderMain();
   associateOrphanLabels(app);
   bindGlobalListeners();
@@ -5802,13 +6162,15 @@ function renderTopbar(){
   html += '</div>';
 
   html += '<div class="flexrow">';
+  // v2.5.0 (AP2): jederzeit sperren (alle Tabs)
+  html += '<button class="btn btn-sm" title="Daten sperren — zum Weiterarbeiten ist das Passwort nötig"'+act('click','App.lockNow')+'>Sperren</button>';
   if(FS_ACCESS_SUPPORTED){
     html += '<button class="btn btn-sm" '+act('click','App.openFromFile')+'>Datei öffnen</button>';
     html += '<button class="btn btn-sm" '+act('click','App.saveToFile')+'>Speichern</button>';
     html += '<button class="btn btn-sm" '+act('click','App.saveAsNewFile')+'>Speichern unter…</button>';
   }
   html += '<button class="btn btn-sm" '+act('click','App.openImport')+'>Import JSON</button>';
-  html += '<button class="btn btn-sm" '+act('click','App.exportJson')+' title="Alle Daten als JSON-Datei exportieren">Daten exportieren</button>';
+  html += '<button class="btn btn-sm" '+act('click','App.exportJson')+' title="Alle Daten als UNVERSCHLÜSSELTE JSON-Datei exportieren">Export (unverschlüsselt)</button>';
   html += '<button class="btn btn-sm" '+act('click','App.openPdfModal')+'>PDF erzeugen</button>';
   html += '<button class="btn btn-primary btn-sm" '+act('click','App.openSaveVersion')+'>Version sichern</button>';
   html += '</div></div>';
@@ -6342,13 +6704,13 @@ const App = {
       catch(e){ toast('Öffnen fehlgeschlagen: Datei ist kein gültiges JSON.'); return; }
       const validation = validateImportData(data);
       if(!validation.valid){ toast('Öffnen fehlgeschlagen: '+validation.errors.join(' ')); return; }
-      if(!backupOrConfirmDestructive('import', 'Datei öffnen')) return;
+      if(!(await backupOrConfirmDestructive('import', 'Datei öffnen'))) return;
       currentFileHandle = handle;
       currentFileName = handle.name;
       fileLinkLostWarned = false;
       STATE = Object.assign(defaultState(), validation.normalizedData, {ui:{route:'dashboard', processId:null, processTab:'steckbrief'}});
       versionChecksumCache = {};
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(persistableSnapshot()));
+      await SecureStore.set('workbook', JSON.stringify(persistableSnapshot()));
       SAVE_STATUS.browser = 'saved'; SAVE_STATUS.lastBrowserSaveAt = new Date();
       SAVE_STATUS.file = 'saved'; SAVE_STATUS.lastFileSaveAt = new Date();
       idbSetHandle(handle);
@@ -6429,16 +6791,14 @@ const App = {
   },
   /** P3: lädt die unveränderten Rohdaten eines Recovery-Snapshots als Datei herunter. @param {string} key @returns {void} */
   downloadRecoveryRaw(key){
-    let raw;
-    try{ raw = localStorage.getItem(key); }catch(e){ toast('Rohdaten nicht lesbar.'); return; }
+    const raw = SecureStore.get(String(key));
     if(raw===null){ toast('Keine Rohdaten unter diesem Schlüssel gefunden.'); return; }
-    download(key+'.txt', raw, 'text/plain');
-    toast('Rohdaten heruntergeladen.');
+    download(String(key).replace(/[^A-Za-z0-9_-]/g,'_')+'_UNVERSCHLUESSELT.txt', raw, 'text/plain');
+    toast('Rohdaten heruntergeladen (unverschlüsselt).');
   },
   /** P3: startet den konservativen Wiederherstellungsversuch für einen Recovery-Snapshot und übernimmt das Ergebnis nach Bestätigung. @param {string} key @returns {void} */
-  attemptRecoveryAction(key){
-    let raw;
-    try{ raw = localStorage.getItem(key); }catch(e){ toast('Rohdaten nicht lesbar.'); return; }
+  async attemptRecoveryAction(key){
+    const raw = SecureStore.get(String(key));
     if(raw===null){ toast('Keine Rohdaten unter diesem Schlüssel gefunden.'); return; }
     const result = attemptRecovery(raw);
     if(!result.recovered){
@@ -6450,7 +6810,7 @@ const App = {
       toast('Wiederherstellung fehlgeschlagen: '+migration.error);
       return;
     }
-    if(!backupOrConfirmDestructive('cleanup', 'Wiederherstellungsversuch übernehmen')) return;
+    if(!(await backupOrConfirmDestructive('cleanup', 'Wiederherstellungsversuch übernehmen'))) return;
     STATE = Object.assign(defaultState(), migration.data, {ui:{route:'dashboard', processId:null, processTab:'steckbrief'}});
     autosave();
     closeModal();
@@ -6470,7 +6830,7 @@ const App = {
   /** P3: löscht einen Recovery-Snapshot endgültig (nach Bestätigung). @param {string} key @param {boolean} [closeModalAfter] @returns {void} */
   deleteRecoverySnapshot(key, closeModalAfter){
     if(!confirm('Diese Recovery-Daten endgültig löschen? Das kann nicht rückgängig gemacht werden.')) return;
-    try{ localStorage.removeItem(key); }catch(e){ /* Storage nicht verfügbar — nichts weiter zu tun, Ziel (Schlüssel weg) ist ohnehin erreicht */ }
+    SecureStore.remove(String(key)).catch(()=>{});
     if(PENDING_RECOVERY_KEY===key){ PENDING_RECOVERY_KEY=null; PENDING_RECOVERY_REASON=null; }
     if(closeModalAfter) closeModal();
     render();
@@ -6478,12 +6838,12 @@ const App = {
   },
 
   /** P4: ersetzt den aktuellen Stand durch eine automatische Sicherung (mit Sicherung des jetzigen Stands zuvor). @param {number} slot @returns {void} */
-  restoreAutoBackup(slot){
+  async restoreAutoBackup(slot){
     const backups = listAutoBackups();
     const b = backups.find(x=>x.__slot===slot);
     if(!b){ toast('Sicherung nicht gefunden.'); return; }
     if(!confirm('Aktuellen Stand durch die Sicherung vom '+fmtDate(b.createdAt)+' ('+b.reason+') ersetzen? Der jetzige Stand wird vorher selbst gesichert.')) return;
-    if(!backupOrConfirmDestructive('restore', 'Sicherung wiederherstellen')) return;
+    if(!(await backupOrConfirmDestructive('restore', 'Sicherung wiederherstellen'))) return;
     const migration = migrateWorkbook(b.snapshot);
     if(!migration.ok){ toast('Wiederherstellung fehlgeschlagen: '+migration.error); return; }
     STATE = Object.assign(defaultState(), migration.data, {ui:{route:'settings', processId:null, processTab:'steckbrief'}});
@@ -6497,8 +6857,8 @@ const App = {
     const backups = listAutoBackups();
     const b = backups.find(x=>x.__slot===slot);
     if(!b){ toast('Sicherung nicht gefunden.'); return; }
-    download('bcm-autobackup_slot'+slot+'.json', JSON.stringify(b.snapshot, null, 2), 'application/json');
-    toast('Sicherung heruntergeladen.');
+    download('bcm-autobackup_slot'+slot+'_UNVERSCHLUESSELT.json', JSON.stringify(b.snapshot, null, 2), 'application/json');
+    toast('Sicherung heruntergeladen (unverschlüsselt).');
   },
   /** P4: löscht eine automatische Sicherung (nach Bestätigung). @param {number} slot @returns {void} */
   deleteAutoBackupAction(slot){
@@ -6562,19 +6922,23 @@ const App = {
   exportJson(){
     const data = JSON.stringify(Object.assign({}, persistableSnapshot(), exportProvenanceFields()), null, 2);
     const safeName = safeFilenameBase();
-    download('bcm-workbook_'+safeName+'_v'+safeFilenameVersion()+'.json', data, 'application/json');
-    toast('JSON-Export erstellt.');
+    // v2.5.0: unverschlüsselte Exporte sind im Dateinamen und in der Meldung eindeutig gekennzeichnet.
+    download('bcm-workbook_'+safeName+'_v'+safeFilenameVersion()+'_UNVERSCHLUESSELT.json', data, 'application/json');
+    toast('Unverschlüsselter JSON-Export erstellt. Die Datei enthält alle Daten im Klartext — bitte sicher aufbewahren oder den verschlüsselten Export nutzen.');
   },
   /** v2.2.0: übernimmt den Stand, den ein anderer Tab geschrieben hat. Der hier angezeigte Stand wird vorher automatisch gesichert. @returns {void} */
-  adoptForeignTabState(){
+  async adoptForeignTabState(){
     if(!confirm('Der in diesem Tab angezeigte Stand wird durch den Stand aus dem anderen Tab ersetzt. Eine automatische Sicherung des aktuellen Stands wird vorher angelegt. Fortfahren?')) return;
     // Rotierende Sicherung des VERWORFENEN Stands — damit ist auch eine
     // Fehlentscheidung an dieser Stelle noch korrigierbar (Einstellungen ->
     // Wiederherstellung und Sicherungen). Scheitert die Sicherung, muss der
     // Verlust ausdrücklich bestätigt werden.
-    if(!backupOrConfirmDestructive('tab-conflict', 'Stand des anderen Tabs laden')) return;
+    // Wichtig: Der Spiegel enthält bereits den fremden Stand. Die Sicherung
+    // des EIGENEN Stands muss aus STATE kommen (createAutoBackup tut das).
+    const foreignRaw = SecureStore.get('workbook');
+    if(!(await backupOrConfirmDestructive('tab-conflict', 'Stand des anderen Tabs laden'))) return;
     clearTimeout(SAVE_TIMER); // ausstehendes Autosave abbrechen, sonst überschreibt es den gerade geladenen Stand
-    const loaded = loadState();
+    const loaded = loadStateFromRaw(foreignRaw);
     STATE = Object.assign(loaded, {ui: STATE.ui}); // Ansicht/Route des Nutzers beibehalten
     if(STATE.ui.processId && !getProcess(STATE.ui.processId)){
       STATE.ui = {route:'dashboard', processId:null, processTab:'steckbrief'}; // der offene Prozess existiert im anderen Stand nicht
@@ -6594,7 +6958,7 @@ const App = {
     // wird — nicht der eigene (der bleibt ohnehin erhalten). Deshalb wird der
     // Rohwert aus dem Speicher gelesen statt persistableSnapshot() verwendet.
     let foreign = null;
-    try{ foreign = JSON.parse(localStorage.getItem(STORAGE_KEY)); }catch(e){ foreign = null; }
+    try{ foreign = JSON.parse(SecureStore.get('workbook')); }catch(e){ foreign = null; }
     const backup = createAutoBackup('tab-conflict', foreign===null ? undefined : foreign);
     if(!backup.ok && !confirm('Die Sicherung des überschriebenen Stands ist fehlgeschlagen ('+backup.error+'). Trotzdem überschreiben?')) return;
     TAB_CONFLICT = null;
@@ -6815,8 +7179,8 @@ const App = {
     }
   },
   /** Führt die Import-Strategie "Vollständig ersetzen" aus (destruktiv, daher Backup-Bestätigung). @returns {void} */
-  applyReplaceImport(){
-    if(!backupOrConfirmDestructive('import', 'Vollständig ersetzen')) return;
+  async applyReplaceImport(){
+    if(!(await backupOrConfirmDestructive('import', 'Vollständig ersetzen'))) return;
     const data = PENDING_IMPORT;
     STATE = Object.assign(defaultState(), data, {ui:{route:'dashboard', processId:null, processTab:'steckbrief'}});
     versionChecksumCache = {};
@@ -6927,7 +7291,7 @@ const App = {
     openModal(
       '<h3>Für Weitergabe bereinigen</h3>'+
       '<p class="small muted"><b>Die HTML-Datei selbst enthält keine Eingaben</b> — Ihre Daten liegen im lokalen Speicher (\u201eLocalStorage\u201c) dieses Browsers'+(currentFileName?' bzw. in der verknüpften Datei „'+escapeHtml(currentFileName)+'"':'')+'. Wer die HTML-Datei von Ihnen erhält, bekommt Ihre Eingaben also grundsätzlich nicht automatisch mit. Falls Sie diesen Rechner auch anderweitig nutzen oder zusätzlich sichergehen möchten, können Sie den lokalen Stand hier sichern und/oder vollständig bereinigen (löst dabei auch die Datei-Verknüpfung). Beachten Sie: exportierte JSON- und PDF-Dateien sind eigenständige Dateien und müssen separat geschützt werden — nutzen Sie dafür bei Bedarf den verschlüsselten JSON-Export in den Branding-Einstellungen.</p>'+
-      choiceCard('Erst als JSON sichern, dann bereinigen', 'Lädt den aktuellen Stand als JSON-Datei herunter und leert anschließend den lokalen Speicher vollständig.', act('click','App.handoffExportThenClean'))+
+      choiceCard('Erst als JSON sichern, dann bereinigen', 'Lädt den aktuellen Stand als unverschlüsselte JSON-Datei herunter und leert anschließend den lokalen Speicher vollständig.', act('click','App.handoffExportThenClean'))+
       choiceCard('Nur bereinigen', 'Leert den lokalen Speicher sofort vollständig, ohne vorherige Sicherung. Nicht rückgängig zu machen.', act('click','App.handoffCleanOnly'), {danger:true})+
       '<div class="modal-actions"><button class="btn" '+act('click','closeModal')+'>Abbrechen</button></div>'
     );
@@ -6961,9 +7325,10 @@ const App = {
     currentFileHandle = null; currentFileName = null;
     idbClearHandle();
     closeModal();
+    VAULT_UI.message = ''; computeVaultMode(); // v2.5.0: Tresor ist gelöscht -> Einrichtungsbildschirm
     render();
     renderTermsGate();
-    toast('Lokaler Stand wurde vollständig bereinigt. Die Datei ist bereit zur Weitergabe.');
+    toast('Lokaler Stand wurde vollständig bereinigt (inklusive Schlüsseldaten). Die Datei ist bereit zur Weitergabe.');
   },
   /** Löst die Datei-Verknüpfung, ohne Daten zu löschen (Autosave läuft danach nur noch in den Browser). @returns {void} */
   disconnectFile(){
@@ -7620,6 +7985,13 @@ const HELP_TOPICS = {
     <p><span class="help-label">Was passiert mit meiner Eingabe?</span> Die Datei lässt sich nur mit exakt diesem Passwort wieder entschlüsseln.</p>
     <p><span class="help-label">Was sollte ich beachten?</span> Das Passwort wird nirgends gespeichert und ist bei Verlust <b>nicht wiederherstellbar</b>.</p>
     <p class="help-more">Mehr dazu: Benutzerhandbuch, Kapitel 25 „Import, Export und Verschlüsselung".</p>` },
+
+  tresor: { title:'Datenschutz: Verschlüsselung und Sperre', body: `
+    <p><span class="help-label">Was ist das?</span> Seit Version 2.5.0 speichert das Starter Kit alle Daten im Browser verschlüsselt (AES-256-GCM). Der Schlüssel wird mit Ihrem Passwort geschützt und nur im Arbeitsspeicher gehalten, solange die Anwendung entsperrt ist.</p>
+    <p><span class="help-label">Was soll ich hier tun?</span> Sperren Sie die Anwendung, wenn Sie den Platz verlassen („Sperren“ oben rechts). Wählen Sie, nach wie vielen Minuten ohne Eingabe automatisch gesperrt wird. Ändern Sie das Passwort, wenn es Dritten bekannt geworden sein könnte.</p>
+    <p><span class="help-label">Was passiert mit meiner Eingabe?</span> Beim Sperren werden ausstehende Änderungen verschlüsselt gespeichert; anschließend sind Schlüssel und Klartext aus dem Arbeitsspeicher entfernt. Sperren in einem Tab sperrt alle Tabs.</p>
+    <p><span class="help-label">Was sollte ich beachten?</span> Das Passwort ist <b>nicht wiederherstellbar</b>. Sichern Sie regelmäßig über den verschlüsselten Export. Die Verschlüsselung schützt nicht gegen Schadsoftware oder Browser-Erweiterungen auf dem Gerät, nicht gegen Personen an einer entsperrten Anwendung und nicht für unverschlüsselte Exporte oder die verknüpfte Datei.</p>
+    <p class="help-more">Mehr dazu: Benutzerhandbuch, Kapitel 33 „Datenschutz: Verschlüsselung und Sperre“.</p>` },
 
   recovery: { title:'Wiederherstellung und Sicherungen', body: `
     <p><span class="help-label">Was ist das?</span> Automatisch angelegte Sicherungen vor riskanten Vorgängen (Import, Versions-Wiederherstellung, Bereinigen, Schema-Aktualisierung).</p>
@@ -9345,13 +9717,13 @@ function viewRecoveryAndBackupsCard(){
   const backups = listAutoBackups();
   const recoveries = listRecoverySnapshots();
   let html = '<div class="card"><div class="card-title" style="margin-bottom:6px;">Wiederherstellung und Sicherungen'+helpBtn('recovery')+'</div>';
-  html += '<div class="card-help">Bis zu 5 automatische Sicherungen (rotierend) — angelegt vor Import, Versions-Wiederherstellung, Bereinigen und Schema-Aktualisierungen.</div>';
+  html += '<div class="card-help">Bis zu 5 automatische Sicherungen (rotierend, verschlüsselt) — angelegt vor Import, Versions-Wiederherstellung, Bereinigen und Schema-Aktualisierungen. Heruntergeladene Sicherungen sind unverschlüsselt.</div>';
 
   if(recoveries.length>0){
     html += '<h4 style="font-size:12.5px;margin:14px 0 8px;color:var(--bad);">Nicht ladbare Rohdaten</h4>';
     recoveries.forEach(r=>{
       html += '<div class="rowcard"><div class="spread">'+
-        '<div><b>'+(r.createdAt?fmtDate(r.createdAt):'unbekannter Zeitpunkt')+'</b><div class="small muted">'+escapeHtml(r.key)+'</div></div>'+
+        '<div><b>'+(r.createdAt?fmtDate(r.createdAt):'unbekannter Zeitpunkt')+'</b><div class="small muted">'+escapeHtml(r.key)+(r.legacy?' — unverschlüsselt von einer älteren Version geschrieben, verschlüsselt übernommen':'')+'</div></div>'+
         '<div class="flexrow">'+
         '<button class="btn btn-sm" '+act('click','App.downloadRecoveryRaw',actStr(r.key))+'>Rohdaten herunterladen</button>'+
         '<button class="btn btn-sm" '+act('click','App.attemptRecoveryAction',actStr(r.key))+'>Wiederherstellen</button>'+
@@ -9428,13 +9800,14 @@ function viewSettings(){
   }
   html += '</div>';
 
+  html += viewVaultCard();
   html += viewRecoveryAndBackupsCard();
 
   html += '<div class="card"><div class="card-head"><div class="card-title">Daten & Bedienbarkeit</div>'+
     '<div>'+helpBtn('importExport')+helpBtn('verschluesselung','Verschlüsselung')+'</div></div>';
   html += '<div class="grid grid-3">';
   html += choiceCard('Beispieldaten laden', 'Demo-Prozess zur Orientierung ergänzen.', act('click','App.loadSampleData'));
-  html += choiceCard('Daten exportieren (JSON)', 'Vollständigen Stand als Datei sichern.', act('click','App.exportJson'));
+  html += choiceCard('Daten exportieren (JSON, unverschlüsselt)', 'Vollständigen Stand als Klartext-Datei sichern. Für Weitergabe besser den verschlüsselten Export nutzen.', act('click','App.exportJson'));
   html += choiceCard('Für Weitergabe bereinigen', 'Vor dem Verschicken/Veröffentlichen der Datei: erst sichern, dann lokal bereinigen — oder direkt bereinigen.', act('click','App.openCleanForHandoff'), {danger:true});
   html += choiceCard('Verschlüsselter Export', 'JSON-Export mit selbst gewähltem Passwort (AES-GCM).', act('click','App.openExportEncrypted'));
   html += choiceCard('Verschlüsselter Import', 'Passwortgeschützte JSON-Datei entschlüsseln und einlesen.', act('click','App.openImportEncrypted'));
@@ -10554,8 +10927,9 @@ function runSelfTests(){
     const scriptEl = document.querySelector('script');
     const src = scriptEl ? scriptEl.textContent : '';
     assertTrue(src.length > 1000, 'Skriptquelltext konnte nicht gelesen werden', src.length);
-    const stateIdx = src.indexOf('let STATE = loadState();');
-    assertTrue(stateIdx > -1, '"let STATE = loadState();" wurde im Quelltext nicht gefunden');
+    // v2.5.0: STATE startet als leerer Platzhalter; geladen wird erst nach dem Entsperren.
+    const stateIdx = src.indexOf('let STATE = defaultState();');
+    assertTrue(stateIdx > -1, '"let STATE = defaultState();" wurde im Quelltext nicht gefunden');
     const requiredDeclarations = [
       'let PENDING_IMPORT = null;',
       'let PENDING_RECOVERY_KEY = null;',
@@ -10614,6 +10988,54 @@ function runSelfTests(){
     assertEqual(resolveAction('window.alert'), null, 'beliebige globale Funktionen sind keine Aktionen');
     assertTrue(!!resolveAction('App.deleteProcess') && !!resolveAction('go'), 'freigegebene Aktionen müssen auflösbar sein');
   });
+  /* ---- v2.5.0 (AP2): verschlüsselte Speicherung — rein synthetisch,
+     eigener Zufallsschlüssel, KEIN Zugriff auf den echten Speicher. ---- */
+  const vaultTests = (async ()=>{
+    const testKey = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+    const otherKey = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+    const secret = JSON.stringify({processes:[{steckbrief:{name:'SYNTH-GEHEIM-Prozess'}}], text:'ä'.repeat(500)});
+    await asyncTest('Verschlüsselte Speicherung: Roundtrip, kein Klartext im Chiffretext (AP2)', true, async ()=>{
+      const env = await sealEnvelope(testKey, 'a'.repeat(32), 'workbook', secret);
+      assertTrue(env.indexOf('SYNTH-GEHEIM')<0, 'Klartext im gespeicherten Umschlag gefunden');
+      assertEqual(await openEnvelope(testKey, 'a'.repeat(32), 'workbook', env), secret, 'Roundtrip liefert nicht den Originaltext');
+      const env2 = await sealEnvelope(testKey, 'a'.repeat(32), 'workbook', secret);
+      assertTrue(JSON.parse(env).iv!==JSON.parse(env2).iv, 'IV darf sich nicht wiederholen');
+    });
+    await asyncTest('Verschlüsselte Speicherung: Manipulation, Vertauschung und falscher Schlüssel werden erkannt (AP2)', true, async ()=>{
+      const env = JSON.parse(await sealEnvelope(testKey, 'b'.repeat(32), 'autobackup_1', secret));
+      const ct = new Uint8Array(base64ToBuf(env.ct)); ct[5] ^= 0x01;
+      const tampered = JSON.stringify(Object.assign({}, env, {ct: bufToBase64(ct)}));
+      const fails = async (fn)=>{ try{ await fn(); return false; }catch(e){ return true; } };
+      assertTrue(await fails(()=>openEnvelope(testKey, 'b'.repeat(32), 'autobackup_1', tampered)), 'veränderter Chiffretext wurde akzeptiert');
+      assertTrue(await fails(()=>openEnvelope(testKey, 'b'.repeat(32), 'workbook', JSON.stringify(Object.assign({}, env, {k:'workbook'})))), 'umbenannter (vertauschter) Eintrag wurde akzeptiert');
+      assertTrue(await fails(()=>openEnvelope(testKey, 'c'.repeat(32), 'autobackup_1', JSON.stringify(env))), 'Eintrag eines anderen Tresors wurde akzeptiert');
+      assertTrue(await fails(()=>openEnvelope(otherKey, 'b'.repeat(32), 'autobackup_1', JSON.stringify(env))), 'falscher Schlüssel wurde akzeptiert');
+      assertTrue(await fails(()=>openEnvelope(testKey, 'b'.repeat(32), 'autobackup_1', JSON.stringify(Object.assign({}, env, {z: env.z ? 0 : 1})))), 'verändertes Kompressionskennzeichen wurde akzeptiert');
+    });
+    await asyncTest('Schlüsselumhüllung: falsches Passwort scheitert, Passwortwechsel behält den Schlüssel (AP2)', true, async ()=>{
+      const id = 'd'.repeat(32);
+      const raw = crypto.getRandomValues(new Uint8Array(32)); const rawCopy = raw.slice();
+      const rec = Object.assign({id}, await wrapDekRaw(raw, 'Synthetisches-Testpasswort-1', id));
+      assertTrue(rec.kdf.iterations===PBKDF2_ITERATIONS && rec.kdf.salt.length>=20, 'KDF-Parameter fehlen');
+      let wrongFailed = false; try{ await unwrapDekRaw(rec, 'falsches-Passwort-12345'); }catch(e){ wrongFailed = true; }
+      assertTrue(wrongFailed, 'falsches Passwort lieferte einen Schlüssel');
+      const back = await unwrapDekRaw(rec, 'Synthetisches-Testpasswort-1');
+      assertEqual(Array.from(back), Array.from(rawCopy), 'Schlüssel nicht korrekt enthüllt');
+      const rec2 = Object.assign({id}, await wrapDekRaw(back, 'Neues-Testpasswort-2-xyz', id));
+      assertEqual(Array.from(await unwrapDekRaw(rec2, 'Neues-Testpasswort-2-xyz')), Array.from(rawCopy), 'nach Passwortwechsel anderer Schlüssel');
+      let oldFailed = false; try{ await unwrapDekRaw(rec2, 'Synthetisches-Testpasswort-1'); }catch(e){ oldFailed = true; }
+      assertTrue(oldFailed, 'altes Passwort öffnet den neu umhüllten Schlüssel');
+      const k = await importDek(back);
+      assertEqual(k.extractable, false, 'Datenschlüssel muss nicht exportierbar sein');
+      assertTrue(Array.from(back).every(b=>b===0), 'Rohschlüssel wurde nach dem Import nicht überschrieben');
+    });
+    await asyncTest('Migrations-Platzhalter wird erkannt; ältere Versionen sehen ein unbekanntes Schema (AP2)', true, async ()=>{
+      assertTrue(isLegacySentinel(legacySentinelText()), 'Platzhalter nicht erkannt');
+      assertTrue(!isLegacySentinel('{"schemaVersion":15,"processes":[]}'), 'echter Arbeitsstand als Platzhalter erkannt');
+      assertTrue(migrateWorkbook(JSON.parse(legacySentinelText())).ok===false, 'Platzhalter darf nicht als Workbook ladbar sein');
+    });
+  })();
+
   test('CSV-Export: Formel-Präfixe (= + - @ Tab CR) werden neutralisiert (SEC-CSV-01)', true, ()=>{
     ['=HYPERLINK("https://example.com","x")', '+1+1', '-2+3', '@SUM(A1)', '\t=1', '\r=1'].forEach(v=>{
       assertEqual(csvNeutralizeFormula(v), "'"+v, 'Formel nicht neutralisiert: '+v);
@@ -11768,7 +12190,7 @@ function runSelfTests(){
     STATE.versions = origVersions; STATE.resources = origResources;
   })();
 
-  return Promise.all([encTestPromise, saveTestPromise, legacyCryptoPromise, ap6TestPromise]).then(()=>{
+  return Promise.all([encTestPromise, saveTestPromise, legacyCryptoPromise, ap6TestPromise, vaultTests]).then(()=>{
     const total = results.length;
     const passed = results.filter(r=>r.passed).length;
     const failed = total - passed;
@@ -11843,16 +12265,388 @@ function openCommandPalette(){
   input.focus();
 }
 
+/* =====================================================================
+   v2.5.0 (AP2) — TRESOR: EINRICHTUNG, ENTSPERREN, SPERRE, MIGRATION
+   Bedienkonzept: audit/18_SECURITY_HARDENING_CONCEPT.md und Handbuch
+   Kapitel 33 „Datenschutz: Verschlüsselung und Sperre“.
+   ===================================================================== */
+/** Zustand der Tresor-Oberfläche (nur Arbeitsspeicher). */
+const VAULT_UI = { mode: 'unlock', message: '', busy: false, fails: 0, retryAt: 0, legacy: null, migrationPending: false };
+let AUTOLOCK_MINUTES = AUTOLOCK_DEFAULT_MIN;
+let LAST_ACTIVITY_AT = Date.now();
+let LEGACY_WRITER_WARNING = false;
+let INTEGRITY_NOTICE = null;
+
+/** Bestimmt anhand des Speichers, welcher Tresor-Bildschirm nötig ist. @returns {void} */
+function computeVaultMode(){
+  const v = readVaultRecord();
+  const legacy = detectLegacyPlaintext();
+  VAULT_UI.legacy = legacy;
+  VAULT_UI.migrationPending = v.state==='ok' && v.record.migration==='pending';
+  if(v.state==='unavailable') VAULT_UI.mode = 'unavailable';
+  else if(v.state==='corrupt') VAULT_UI.mode = 'corrupt';
+  else if(v.state==='none') VAULT_UI.mode = legacy.any ? 'migrate' : 'setup';
+  else VAULT_UI.mode = 'unlock';
+}
+/** Kurzbeschreibung gefundener Klartextdaten (ohne Inhalte). @returns {string} HTML */
+function legacySummaryHtml(legacy){
+  if(!legacy) return '';
+  let procs = null;
+  try{ if(legacy.workbook){ const o = JSON.parse(legacy.workbook); procs = Array.isArray(o.processes) ? o.processes.length : null; } }catch(e){}
+  const parts = [];
+  if(legacy.workbook) parts.push('Arbeitsstand'+(procs!==null ? ' ('+procs+' Prozessakte'+(procs===1?'':'n')+')' : ''));
+  if(legacy.backups.length) parts.push(legacy.backups.length+' automatische Sicherung'+(legacy.backups.length===1?'':'en'));
+  if(legacy.recoveries.length) parts.push(legacy.recoveries.length+' Wiederherstellungsdatensatz/-sätze');
+  return '<ul class="small" style="margin:6px 0 12px;padding-left:18px;">'+parts.map(p=>'<li>'+escapeHtml(p)+'</li>').join('')+'</ul>';
+}
+/** Passwortfelder für Einrichtung/Migration. @returns {string} HTML */
+function vaultPasswordFieldsHtml(submitAction){
+  return '<div class="field"><label for="vault-pw">Passwort <span class="req">*</span></label>'+
+      '<input type="password" id="vault-pw" autocomplete="new-password" placeholder="Mindestens '+PASSWORD_MIN_LENGTH+' Zeichen"'+act('input','App.vaultPasswordFeedback')+'></div>'+
+    '<div class="field"><label for="vault-pw2">Passwort wiederholen <span class="req">*</span></label>'+
+      '<input type="password" id="vault-pw2" autocomplete="new-password"'+act('input','App.vaultPasswordFeedback')+act('enter',submitAction)+'></div>'+
+    '<div id="vault-pw-feedback" class="small muted" aria-live="polite" style="margin:-4px 0 12px;">Empfehlung: eine lange Passphrase aus mehreren Wörtern, gespeichert in einem Passwort-Manager.</div>';
+}
+/** Rendert den Tresor-Bildschirm (ersetzt die App, solange gesperrt). @returns {string} HTML */
+function renderVaultGate(){
+  const m = VAULT_UI.mode;
+  const busy = VAULT_UI.busy;
+  const msg = VAULT_UI.message ? '<div class="privacy-note" role="alert" style="margin:0 0 14px;border-color:#E2C08D;background:#FFF9EE;">'+escapeHtml(VAULT_UI.message)+'</div>' : '';
+  const head = '<img src="'+escapeHtml(safeUrl(PROJECT_LOGO_DATA_URL))+'" alt="'+escapeHtml(PROJECT_NAME)+'" style="height:30px;display:block;margin-bottom:14px;">';
+  let body = '';
+  if(m==='setup'){
+    body = '<h2 id="vault-title">Datenschutz einrichten</h2>'+
+      '<p class="small">Das BCM Starter Kit speichert Ihre Angaben verschlüsselt in diesem Browser. Vergeben Sie dazu ein Passwort. Ohne dieses Passwort kann niemand die gespeicherten Daten lesen, auch keine andere Webseite oder Datei auf diesem Rechner.</p>'+
+      '<p class="small"><b>Wichtig:</b> Das Passwort wird nirgends gespeichert und kann nicht zurückgesetzt werden. Wer es vergisst, kann die Daten nicht mehr öffnen. Sichern Sie Ihren Stand deshalb regelmäßig über den verschlüsselten Export.</p>'+
+      vaultPasswordFieldsHtml('App.vaultSetup')+
+      '<div class="modal-actions"><button class="btn btn-primary" id="vault-submit"'+(busy?' disabled':'')+act('click','App.vaultSetup')+'>'+(busy?'Wird eingerichtet …':'Verschlüsselung einrichten und starten')+'</button></div>';
+  } else if(m==='migrate'){
+    body = '<h2 id="vault-title">Ihre Daten werden jetzt verschlüsselt</h2>'+
+      '<p class="small">In diesem Browser liegen Daten einer früheren Version des BCM Starter Kits <b>unverschlüsselt</b> vor:</p>'+
+      legacySummaryHtml(VAULT_UI.legacy)+
+      '<p class="small">Ab Version 2.5.0 werden sie mit einem Passwort verschlüsselt. Die unverschlüsselten Einträge werden erst gelöscht, nachdem die verschlüsselte Kopie erfolgreich geprüft wurde. Bricht der Vorgang ab, bleiben Ihre Daten unverändert erhalten.</p>'+
+      '<p class="small">Optional können Sie vorher eine Sicherung herunterladen. Diese Datei ist <b>unverschlüsselt</b>; bewahren Sie sie sicher auf oder löschen Sie sie nach erfolgreicher Umstellung.</p>'+
+      '<div style="margin-bottom:14px;"><button class="btn btn-sm"'+act('click','App.vaultDownloadLegacy')+'>Unverschlüsselte Sicherung herunterladen (JSON)</button></div>'+
+      vaultPasswordFieldsHtml('App.vaultMigrate')+
+      '<p class="small muted">Das Passwort kann nicht zurückgesetzt werden.</p>'+
+      '<div class="modal-actions"><button class="btn btn-primary" id="vault-submit"'+(busy?' disabled':'')+act('click','App.vaultMigrate')+'>'+(busy?'Wird verschlüsselt …':'Daten verschlüsseln')+'</button></div>';
+  } else if(m==='unlock'){
+    const waiting = VAULT_UI.retryAt > Date.now();
+    body = '<h2 id="vault-title">Gesperrt</h2>'+
+      '<p class="small">Die Daten in diesem Browser sind verschlüsselt. Geben Sie Ihr Passwort ein, um weiterzuarbeiten.</p>'+
+      (VAULT_UI.migrationPending ? '<p class="small"><b>Hinweis:</b> Eine begonnene Umstellung auf verschlüsselte Speicherung wurde nicht abgeschlossen. Sie wird nach dem Entsperren fortgesetzt; vorhandene Daten bleiben bis dahin unverändert.</p>' : '')+
+      '<div class="field"><label for="vault-unlock-pw">Passwort</label>'+
+        '<input type="password" id="vault-unlock-pw" autocomplete="current-password"'+act('enter','App.vaultUnlock')+'></div>'+
+      '<div class="modal-actions" style="justify-content:space-between;">'+
+        '<button class="btn btn-ghost btn-sm"'+act('click','App.vaultForgot')+'>Passwort vergessen?</button>'+
+        '<button class="btn btn-primary" id="vault-submit"'+((busy||waiting)?' disabled':'')+act('click','App.vaultUnlock')+'>'+(busy?'Wird entsperrt …':(waiting?'Bitte kurz warten …':'Entsperren'))+'</button>'+
+      '</div>';
+  } else if(m==='corrupt'){
+    body = '<h2 id="vault-title">Schlüsseldaten nicht lesbar</h2>'+
+      '<p class="small">Der Datensatz mit dem verschlüsselten Schlüssel ist beschädigt oder wurde verändert. Ohne ihn lassen sich die gespeicherten Daten nicht entschlüsseln. Es wurde nichts gelöscht.</p>'+
+      '<p class="small">Sie können die verschlüsselten Rohdaten zur späteren Analyse sichern oder alle lokalen Daten löschen und neu beginnen (zum Beispiel mit einer zuvor exportierten Datei).</p>'+
+      '<div class="modal-actions" style="justify-content:space-between;">'+
+        '<button class="btn"'+act('click','App.vaultDownloadRaw')+'>Verschlüsselte Rohdaten herunterladen</button>'+
+        '<button class="btn btn-danger"'+act('click','App.vaultResetAll')+'>Alle lokalen Daten löschen</button>'+
+      '</div>';
+  } else {
+    body = '<h2 id="vault-title">Browserspeicher nicht verfügbar</h2>'+
+      '<p class="small">Der Browser erlaubt dieser Datei keinen Zugriff auf den lokalen Speicher (zum Beispiel durch eine Richtlinie oder den privaten Modus). Ohne Speicher kann das BCM Starter Kit Ihre Daten nicht sicher ablegen.</p>';
+  }
+  return '<div class="terms-gate" id="vault-gate"><div class="terms-gate-box" role="dialog" aria-modal="true" aria-labelledby="vault-title">'+head+
+    '<div class="small muted" style="margin-bottom:12px;">'+escapeHtml(PROJECT_NAME)+' · Version '+escapeHtml(APP_VERSION)+'</div>'+msg+body+'</div></div>';
+}
+/** Setzt Fokus auf das erste Eingabefeld des Tresor-Bildschirms. @returns {void} */
+function focusVaultField(){
+  setTimeout(()=>{ const el = document.querySelector('#vault-gate input[type="password"]'); if(el && !document.getElementById('terms-gate-root')) el.focus(); }, 0);
+}
+/** Lädt nach dem Entsperren den Arbeitsstand und aktiviert die Anwendung. @returns {Promise<void>} */
+async function finishUnlock(){
+  // Einstellungen (verschlüsselt) lesen
+  try{ const st = JSON.parse(SecureStore.get('settings')||'{}'); if(AUTOLOCK_CHOICES.indexOf(st.autoLockMinutes)>-1) AUTOLOCK_MINUTES = st.autoLockMinutes; }catch(e){}
+  // Klartext einer älteren Version (paralleler Tab o. ä.) verschlüsselt übernehmen
+  const legacy = detectLegacyPlaintext();
+  const v = readVaultRecord();
+  if(v.state==='ok' && v.record.migration==='pending'){
+    if(legacy.any) await absorbLegacyPlaintext(legacy, 'migrate');
+    const rec = readVaultRecord(); if(rec.state==='ok'){ rec.record.migration = 'done'; writeVaultRecord(rec.record); }
+    toast('Die Umstellung auf verschlüsselte Speicherung wurde abgeschlossen.');
+  } else if(legacy.any){
+    await absorbLegacyPlaintext(legacy, 'foreign');
+    LEGACY_WRITER_WARNING = true;
+  } else if(legacy.sentinelRecoveries.length){
+    legacy.sentinelRecoveries.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  }
+  STATE = loadStateFromRaw(SecureStore.get('workbook'));
+  versionChecksumCache = {};
+  DIRTY = false; SAVE_STATUS.browser = 'saved';
+  LAST_ACTIVITY_AT = Date.now();
+  render();
+  App.tryReconnectFile();
+  showPostLoadNotices();
+  if(LEGACY_WRITER_WARNING) App.showLegacyWriterNotice();
+  if(INTEGRITY_NOTICE) App.showIntegrityNotice();
+}
+/** Sperrt die Anwendung: speichert ausstehende Änderungen verschlüsselt, verwirft Schlüssel und Klartext. @param {string} reason 'manual'|'auto'|'signal'|'purge' @returns {Promise<void>} */
+async function lockVault(reason){
+  if(!SecureStore.isUnlocked()) return;
+  try{ await flushAutosaveNow(); await SecureStore.flush(); }catch(e){ /* Fehler wurde bereits gemeldet */ }
+  SecureStore.lock();
+  STATE = defaultState();
+  versionChecksumCache = {};
+  PENDING_IMPORT = null; PENDING_STATUS_CHANGE = null; TAB_CONFLICT = null;
+  App._moderatorNotiz = ''; App.searchTerm = '';
+  currentFileHandle = null; currentFileName = null; pendingReconnectHandle = null; pendingReconnectName = null;
+  try{ closeModal(); }catch(e){}
+  document.querySelectorAll('.overlay, .gf-overlay, #gf-overlay, #workshop-overlay, #prio-overlay, .cp-backdrop').forEach(e=>e.remove());
+  const pr = document.getElementById('print-root'); if(pr) pr.innerHTML = '';
+  VAULT_UI.mode = 'unlock'; VAULT_UI.busy = false;
+  VAULT_UI.message = reason==='auto' ? 'Automatisch gesperrt nach '+AUTOLOCK_MINUTES+' Minuten ohne Eingabe.' : (reason==='signal' ? 'In einem anderen Tab gesperrt.' : '');
+  computeVaultMode();
+  render();
+  if(reason==='manual'){ try{ localStorage.setItem(LOCK_SIGNAL_KEY, String(Date.now())); localStorage.removeItem(LOCK_SIGNAL_KEY); }catch(e){} }
+}
+/** Registriert Aktivitätserkennung und Sperr-Timer (einmalig). @returns {void} */
+let AUTOLOCK_BOUND = false;
+function bindAutoLock(){
+  if(AUTOLOCK_BOUND) return;
+  AUTOLOCK_BOUND = true;
+  ['pointerdown','keydown','wheel','touchstart','input'].forEach(evt=>{
+    document.addEventListener(evt, ()=>{ LAST_ACTIVITY_AT = Date.now(); }, {capture:true, passive:true});
+  });
+  setInterval(()=>{
+    if(SecureStore.isUnlocked() && Date.now()-LAST_ACTIVITY_AT > AUTOLOCK_MINUTES*60000) lockVault('auto');
+    if(VAULT_UI.mode==='unlock' && !SecureStore.isUnlocked() && VAULT_UI.retryAt && VAULT_UI.retryAt<=Date.now()){ VAULT_UI.retryAt = 0; render(); focusVaultField(); }
+  }, 1000);
+}
+/** Zeigt nach dem Laden die bisherigen Startmeldungen (Migration, Bereinigung, Recovery). @returns {void} */
+function showPostLoadNotices(){
+  if(PENDING_MIGRATION_NOTICE){
+    const n = PENDING_MIGRATION_NOTICE;
+    toast('Workbook von Datenmodell Version '+n.from+' auf Version '+n.to+' aktualisiert. Vorhandene Inhalte wurden übernommen.'+(n.warnings.length? ' '+n.warnings.length+' Hinweis(e).' : ''));
+    PENDING_MIGRATION_NOTICE = null;
+  }
+  if(PENDING_BACKUP_FAILURE_NOTICE){ toast(PENDING_BACKUP_FAILURE_NOTICE); PENDING_BACKUP_FAILURE_NOTICE = null; }
+  if(PENDING_CLEANUP_NOTICE){
+    toast(PENDING_CLEANUP_NOTICE+' alte Versionssnapshot(s) enthielten unnötig die komplette Versionshistorie und wurden bereinigt. Prüfsummen werden neu berechnet.');
+    PENDING_CLEANUP_NOTICE = null;
+  }
+  if(PENDING_RECOVERY_KEY){ App.showRecoveryDialog(PENDING_RECOVERY_KEY, PENDING_RECOVERY_REASON); }
+}
+/** Liest und prüft Einrichtungs-Passwörter aus dem Formular. @returns {string|null} Passwort oder null (Meldung gesetzt) */
+function readNewVaultPassword(){
+  const a = (document.getElementById('vault-pw')||{}).value||'';
+  const b = (document.getElementById('vault-pw2')||{}).value||'';
+  const q = passwordQualityIssues(a);
+  if(q.blocking.length){ VAULT_UI.message = q.blocking.join(' '); render(); focusVaultField(); return null; }
+  if(a!==b){ VAULT_UI.message = 'Die beiden Passwörter stimmen nicht überein.'; render(); focusVaultField(); return null; }
+  return a;
+}
+
+Object.assign(App, {
+  /** Live-Rückmeldung zur Passwortqualität (Einrichtung/Migration). @returns {void} */
+  vaultPasswordFeedback(){
+    const a = document.getElementById('vault-pw'), b = document.getElementById('vault-pw2'), box = document.getElementById('vault-pw-feedback');
+    if(!a || !box) return;
+    const q = passwordQualityIssues(a.value);
+    if(q.blocking.length){ box.className='small'; box.style.color='var(--bad)'; box.textContent = q.blocking.join(' '); return; }
+    if(b && b.value && b.value!==a.value){ box.className='small'; box.style.color='var(--warn)'; box.textContent='Die Wiederholung stimmt noch nicht überein.'; return; }
+    box.className='small muted'; box.style.color=''; box.textContent = q.hints.length ? q.hints.join(' ') : 'Passwort erfüllt die Anforderungen.';
+  },
+  /** Ersteinrichtung ohne vorhandene Daten. @returns {Promise<void>} */
+  async vaultSetup(){
+    if(VAULT_UI.busy) return;
+    const pw = readNewVaultPassword(); if(pw===null) return;
+    VAULT_UI.busy = true; VAULT_UI.message = ''; render();
+    try{
+      const {record, dek} = await createVault(pw, 'done');
+      SecureStore.dek = dek; SecureStore.vaultId = record.id; SecureStore.cache = new Map();
+      VAULT_UI.busy = false;
+      await finishUnlock();
+      toast('Datenschutz eingerichtet. Ihre Daten werden ab jetzt verschlüsselt gespeichert.');
+    }catch(e){
+      SecureStore.lock(); VAULT_UI.busy = false;
+      VAULT_UI.message = 'Einrichtung fehlgeschlagen: '+((e&&e.message)||'unbekannter Fehler')+'. Es wurden keine Daten gespeichert.';
+      computeVaultMode(); render();
+    }
+  },
+  /** Migration vorhandener Klartextdaten (v2.4.x) in den verschlüsselten Speicher. @returns {Promise<void>} */
+  async vaultMigrate(testOpts){
+    if(VAULT_UI.busy) return;
+    const pw = readNewVaultPassword(); if(pw===null) return;
+    VAULT_UI.busy = true; VAULT_UI.message = ''; render();
+    try{
+      const legacy = detectLegacyPlaintext();
+      const {record, dek} = await createVault(pw, 'pending');
+      SecureStore.dek = dek; SecureStore.vaultId = record.id; SecureStore.cache = new Map();
+      const r = await absorbLegacyPlaintext(legacy, 'migrate', testOpts);
+      record.migration = 'done'; writeVaultRecord(record);
+      VAULT_UI.busy = false;
+      await finishUnlock();
+      toast('Umstellung abgeschlossen: '+r.encrypted+' Einträge verschlüsselt und geprüft, unverschlüsselte Kopien entfernt.');
+    }catch(e){
+      SecureStore.lock(); VAULT_UI.busy = false;
+      VAULT_UI.message = 'Die Umstellung wurde NICHT abgeschlossen: '+((e&&e.message)||'unbekannter Fehler')+' Ihre bisherigen Daten sind unverändert vorhanden. Beim nächsten Entsperren wird die Umstellung fortgesetzt.';
+      computeVaultMode(); render();
+    }
+  },
+  /** Entsperrt mit Passwort; verzögert nach wiederholten Fehlversuchen. @returns {Promise<void>} */
+  async vaultUnlock(){
+    if(VAULT_UI.busy || VAULT_UI.retryAt > Date.now()) return;
+    const el = document.getElementById('vault-unlock-pw');
+    const pw = el ? el.value : '';
+    if(!pw){ VAULT_UI.message = 'Bitte Passwort eingeben.'; render(); focusVaultField(); return; }
+    const v = readVaultRecord();
+    if(v.state!=='ok'){ computeVaultMode(); render(); return; }
+    VAULT_UI.busy = true; VAULT_UI.message = ''; render();
+    let dek;
+    try{ dek = await importDek(await unwrapDekRaw(v.record, pw)); }
+    catch(e){
+      VAULT_UI.busy = false; VAULT_UI.fails++;
+      const wait = VAULT_UI.fails>=3 ? Math.min(30, Math.pow(2, VAULT_UI.fails-3)) : 0;
+      VAULT_UI.retryAt = wait ? Date.now()+wait*1000 : 0;
+      VAULT_UI.message = 'Das Passwort ist falsch, oder die Schlüsseldaten wurden verändert.'+(wait ? ' Nächster Versuch in '+wait+' Sekunde'+(wait===1?'':'n')+'.' : '');
+      render(); focusVaultField(); return;
+    }
+    try{
+      const {cache, issues} = await loadEncryptedEntries(dek, v.record.id);
+      if(issues.length){
+        const moved = quarantineEntries(issues);
+        INTEGRITY_NOTICE = {logical: issues.map(i=>i.logical), moved};
+      }
+      SecureStore.dek = dek; SecureStore.vaultId = v.record.id; SecureStore.cache = cache;
+      VAULT_UI.busy = false; VAULT_UI.fails = 0; VAULT_UI.message = '';
+      await finishUnlock();
+    }catch(e){
+      SecureStore.lock(); VAULT_UI.busy = false;
+      VAULT_UI.message = 'Entsperren fehlgeschlagen: '+((e&&e.message)||'unbekannter Fehler');
+      computeVaultMode(); render();
+    }
+  },
+  /** Erklärt die Lage bei vergessenem Passwort und bietet den Neustart an. @returns {void} */
+  vaultForgot(){
+    openModal('<h3>Passwort vergessen</h3>'+
+      '<p class="small">Das Passwort ist der einzige Schlüssel zu Ihren verschlüsselten Daten in diesem Browser. Es wird nirgends gespeichert; es gibt bewusst keinen Generalschlüssel und keine Wiederherstellungsfunktion, denn jede solche Hintertür könnte auch ein Angreifer nutzen.</p>'+
+      '<p class="small">Wenn Sie über einen <b>verschlüsselten Export</b> (mit dessen eigenem Passwort) oder eine JSON-Sicherung verfügen, können Sie neu beginnen und diese Datei importieren.</p>'+
+      '<div class="modal-actions"><button class="btn"'+act('click','closeModal')+'>Zurück</button>'+
+      '<button class="btn btn-danger"'+act('click','App.vaultResetAll')+'>Alle lokalen Daten löschen und neu beginnen</button></div>');
+  },
+  /** Löscht alle lokalen Daten dieser Anwendung (mit Eingabebestätigung). @returns {void} */
+  vaultResetAll(){
+    const sure = prompt('Alle in diesem Browser gespeicherten Daten des BCM Starter Kits werden endgültig gelöscht (verschlüsselter Arbeitsstand, Sicherungen, Schlüsseldaten). Zum Bestätigen "LÖSCHEN" eingeben:');
+    if(sure!=='LÖSCHEN'){ toast('Abgebrochen — es wurde nichts gelöscht.'); return; }
+    const r = purgeAllLocalWorkbookData();
+    try{ closeModal(); }catch(e){}
+    SecureStore.lock(); STATE = defaultState();
+    VAULT_UI.message = r.ok ? 'Alle lokalen Daten wurden gelöscht.' : 'Löschen unvollständig: '+r.error;
+    computeVaultMode(); render(); renderTermsGate(); focusVaultField();
+  },
+  /** Lädt die gefundenen Klartextdaten vor der Migration als (unverschlüsselte) JSON-Datei. @returns {void} */
+  vaultDownloadLegacy(){
+    const legacy = detectLegacyPlaintext();
+    const out = {hinweis: 'UNVERSCHLÜSSELTE Sicherung vor der Umstellung auf Version 2.5.0', erstelltAm: new Date().toISOString(), arbeitsstand: null, sicherungen: {}, wiederherstellung: {}};
+    try{ if(legacy.workbook) out.arbeitsstand = JSON.parse(legacy.workbook); }catch(e){ out.arbeitsstand = legacy.workbook; }
+    legacy.backups.forEach(k=>{ try{ out.sicherungen[k] = JSON.parse(localStorage.getItem(k)); }catch(e){ out.sicherungen[k] = localStorage.getItem(k); } });
+    legacy.recoveries.forEach(k=>{ out.wiederherstellung[k] = localStorage.getItem(k); });
+    download('bcm-vor-umstellung_UNVERSCHLUESSELT.json', JSON.stringify(out, null, 2), 'application/json');
+    toast('Unverschlüsselte Sicherung heruntergeladen. Bitte sicher aufbewahren oder nach der Umstellung löschen.');
+  },
+  /** Lädt die verschlüsselten Rohdaten (Chiffretexte, ohne Schlüssel) als Datei. @returns {void} */
+  vaultDownloadRaw(){
+    const out = {};
+    try{ for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && (k===VAULT_KEY || k.indexOf(ENC_PREFIX)===0 || k.indexOf(QUARANTINE_PREFIX)===0)) out[k] = localStorage.getItem(k); } }catch(e){}
+    download('bcm-verschluesselte-rohdaten.json', JSON.stringify(out, null, 2), 'application/json');
+    toast('Verschlüsselte Rohdaten heruntergeladen (ohne Passwort nicht lesbar).');
+  },
+  /** Sperrt sofort (auch alle anderen Tabs). @returns {Promise<void>} */
+  async lockNow(){ await lockVault('manual'); },
+  /** Öffnet den Dialog zum Passwortwechsel. @returns {void} */
+  openChangePassword(){
+    openModal('<h3>Passwort ändern</h3>'+
+      '<p class="small muted">Der Datenschlüssel bleibt gleich und wird nur neu mit dem neuen Passwort geschützt. Andere geöffnete Tabs bleiben entsperrt; beim nächsten Entsperren gilt das neue Passwort.</p>'+
+      '<div class="field"><label for="vault-old-pw">Bisheriges Passwort</label><input type="password" id="vault-old-pw" autocomplete="current-password"></div>'+
+      vaultPasswordFieldsHtml('App.confirmChangePassword')+
+      '<div class="modal-actions"><button class="btn"'+act('click','closeModal')+'>Abbrechen</button>'+
+      '<button class="btn btn-primary" id="vault-change-submit"'+act('click','App.confirmChangePassword')+'>Passwort ändern</button></div>');
+  },
+  /** Führt den Passwortwechsel aus (prüft das bisherige Passwort). @returns {Promise<void>} */
+  async confirmChangePassword(){
+    const oldPw = (document.getElementById('vault-old-pw')||{}).value||'';
+    const a = (document.getElementById('vault-pw')||{}).value||'';
+    const b = (document.getElementById('vault-pw2')||{}).value||'';
+    const q = passwordQualityIssues(a);
+    if(q.blocking.length){ toast(q.blocking.join(' ')); return; }
+    if(a!==b){ toast('Die beiden neuen Passwörter stimmen nicht überein.'); return; }
+    if(a===oldPw){ toast('Das neue Passwort muss sich vom bisherigen unterscheiden.'); return; }
+    const v = readVaultRecord(); if(v.state!=='ok'){ toast('Schlüsseldaten nicht lesbar.'); return; }
+    const btn = document.getElementById('vault-change-submit'); if(btn){ btn.disabled = true; btn.textContent = 'Wird geändert …'; }
+    let raw;
+    try{ raw = await unwrapDekRaw(v.record, oldPw); }
+    catch(e){ if(btn){ btn.disabled = false; btn.textContent = 'Passwort ändern'; } toast('Das bisherige Passwort ist falsch.'); return; }
+    try{
+      const wrapped = await wrapDekRaw(raw, a, v.record.id);
+      const rec = Object.assign({}, v.record, wrapped, {passwordChangedAt: new Date().toISOString()});
+      writeVaultRecord(rec);
+      // Gegenprobe: neues Passwort muss den Schlüssel liefern
+      const check = await unwrapDekRaw(rec, a); check.fill(0);
+      closeModal();
+      toast('Passwort geändert. Bitte das neue Passwort sicher aufbewahren.');
+    }catch(e){
+      writeVaultRecord(v.record);
+      if(btn){ btn.disabled = false; btn.textContent = 'Passwort ändern'; }
+      toast('Passwortwechsel fehlgeschlagen; das bisherige Passwort gilt weiter.');
+    }finally{ raw.fill(0); }
+  },
+  /** Setzt die Minuten bis zur automatischen Sperre. @param {string|number} minutes @returns {void} */
+  setAutoLockMinutes(minutes){
+    const m = Number(minutes);
+    if(AUTOLOCK_CHOICES.indexOf(m)<0) return;
+    AUTOLOCK_MINUTES = m;
+    let st = {}; try{ st = JSON.parse(SecureStore.get('settings')||'{}'); }catch(e){}
+    st.autoLockMinutes = m;
+    SecureStore.set('settings', JSON.stringify(st)).catch(e=>toast('Einstellung konnte nicht gespeichert werden: '+e.message));
+    toast('Automatische Sperre nach '+m+' Minuten ohne Eingabe.');
+  },
+  /** Hinweis: eine ältere Version hat unverschlüsselt geschrieben. @returns {void} */
+  showLegacyWriterNotice(){
+    openModal('<h3>Unverschlüsselte Daten einer älteren Version gefunden</h3>'+
+      '<p class="small">In diesem Browser hat eine ältere Version des BCM Starter Kits (2.4.x oder früher) Daten unverschlüsselt gespeichert, vermutlich in einem anderen Tab oder über eine alte Kopie der Datei.</p>'+
+      '<p class="small">Die Daten wurden <b>verschlüsselt übernommen</b> und die unverschlüsselten Einträge gelöscht. Sie finden sie unter Einstellungen → Wiederherstellung und Sicherungen (Einträge „altversion“). Ihr aktueller Arbeitsstand wurde nicht verändert.</p>'+
+      '<p class="small"><b>Bitte schließen bzw. löschen Sie ältere Kopien der Datei</b>, sonst entstehen erneut unverschlüsselte Daten.</p>'+
+      '<div class="modal-actions"><button class="btn btn-primary"'+act('click','closeModal')+'>Verstanden</button></div>');
+    LEGACY_WRITER_WARNING = false;
+  },
+  /** Hinweis auf nicht authentifizierbare (manipulierte/beschädigte) Einträge. @returns {void} */
+  showIntegrityNotice(){
+    const n = INTEGRITY_NOTICE; if(!n) return;
+    const wbHit = n.logical.indexOf('workbook')>-1;
+    openModal('<h3>Gespeicherte Daten wurden verändert oder sind beschädigt</h3>'+
+      '<p class="small">Folgende verschlüsselte Einträge ließen sich nicht authentifizieren und wurden <b>nicht</b> geladen: '+n.logical.map(escapeHtml).join(', ')+'. Mögliche Ursachen: Manipulation durch ein anderes Programm oder eine andere Datei, ein Speicherfehler oder ein abgebrochener Schreibvorgang.</p>'+
+      (wbHit ? '<p class="small"><b>Der Arbeitsstand ist betroffen.</b> Es wurde ein leerer Stand geöffnet. Prüfen Sie unter Einstellungen → Wiederherstellung und Sicherungen, ob eine intakte automatische Sicherung vorhanden ist, oder importieren Sie einen Export.</p>' : '')+
+      '<p class="small muted">Die betroffenen Chiffretexte wurden unverändert in die Quarantäne verschoben (Einstellungen) und nicht überschrieben.</p>'+
+      '<div class="modal-actions"><button class="btn btn-primary"'+act('click','closeModal')+'>Verstanden</button></div>');
+    INTEGRITY_NOTICE = null;
+  },
+  /** Löscht einen Quarantäne-Eintrag (nach Bestätigung). @param {string} key @returns {void} */
+  deleteQuarantineEntry(key){
+    if(typeof key!=='string' || key.indexOf(QUARANTINE_PREFIX)!==0) return;
+    if(!confirm('Diesen nicht entschlüsselbaren Eintrag endgültig löschen?')) return;
+    try{ localStorage.removeItem(key); }catch(e){}
+    render(); toast('Eintrag gelöscht.');
+  }
+});
+
 document.addEventListener('DOMContentLoaded', function(){
   bindActionDelegation(); // v2.5.0 (AP1): zentrale Ereignisbehandlung, genau einmal
+  bindAutoLock();         // v2.5.0 (AP2): Aktivitätserkennung und automatische Sperre, genau einmal
   // v1.6.0 (P18): versteckter Entwicklermodus — Strg+Alt+T öffnet die
   // integrierte Selbstprüfung. Bewusst nicht in der normalen Oberfläche
   // verlinkt (kein Button, kein Menüpunkt).
   document.addEventListener('keydown', function(e){
-    // v2.3.1: Command-Palette
+    // v2.3.1: Command-Palette (nur entsperrt)
     if((e.ctrlKey||e.metaKey) && (e.key==='k' || e.key==='K')){
       e.preventDefault();
-      openCommandPalette();
+      if(SecureStore.isUnlocked()) openCommandPalette();
       return;
     }
     if(e.ctrlKey && e.altKey && (e.key==='t' || e.key==='T')){
@@ -11862,43 +12656,22 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   if(window.location.hash==='#selftest'){ setTimeout(()=>App.openSelfTestPanel(), 500); }
 
-  if(STATE.processes.length===0 && STATE.versions.length===0){
-    // Frischer Start: leeres Workbook, Hinweis zum Beispieldaten-Button erscheint im Dashboard
-  }
+  // v2.5.0 (AP2): Start immer gesperrt. Je nach Speicherinhalt erscheint
+  // Einrichtung, Migration oder Entsperren; die Daten werden erst in
+  // finishUnlock() geladen (inkl. Migrations-/Recovery-Hinweisen).
+  computeVaultMode();
   render();
-  App.tryReconnectFile(); // still, ohne Dialog — siehe Funktionskommentar
   watchForeignTabWrites(); // v2.2.0: stillen Datenverlust durch einen zweiten Tab verhindern
   renderTermsGate();
 
   // P4: optionale Sicherung alle 15 Minuten, nur wenn seitdem tatsächlich etwas geändert wurde
   setInterval(()=>{
-    if(backupDueToChange){
+    if(backupDueToChange && SecureStore.isUnlocked()){
       createAutoBackup('interval');
       backupDueToChange = false;
       lastIntervalBackupAt = Date.now();
     }
   }, 15*60*1000);
-
-  // P2: Hinweis anzeigen, falls beim Laden eine Schema-Migration stattfand
-  if(PENDING_MIGRATION_NOTICE){
-    const n = PENDING_MIGRATION_NOTICE;
-    toast('Workbook von Datenmodell Version '+n.from+' auf Version '+n.to+' aktualisiert. Vorhandene Inhalte wurden übernommen.'+(n.warnings.length? ' '+n.warnings.length+' Feld(er) ergänzt.':''));
-    PENDING_MIGRATION_NOTICE = null;
-  }
-  // v1.4.1 (Fix 2): sichtbare Warnung, falls das Backup vor einer Migration fehlschlug
-  if(PENDING_BACKUP_FAILURE_NOTICE){
-    toast(PENDING_BACKUP_FAILURE_NOTICE);
-    PENDING_BACKUP_FAILURE_NOTICE = null;
-  }
-  // v1.4.1 (Fix 3): Hinweis, falls alte, rekursiv aufgeblähte Versions-Snapshots bereinigt wurden
-  if(PENDING_CLEANUP_NOTICE){
-    toast(PENDING_CLEANUP_NOTICE+' alte Versionssnapshot(s) enthielten unnötig die komplette Versionshistorie und wurden bereinigt. Prüfsummen werden neu berechnet.');
-    PENDING_CLEANUP_NOTICE = null;
-  }
-  // P3: Wiederherstellungsdialog anzeigen, falls beim Laden beschädigte/unbekannte Daten gefunden wurden
-  if(PENDING_RECOVERY_KEY){
-    App.showRecoveryDialog(PENDING_RECOVERY_KEY, PENDING_RECOVERY_REASON);
-  }
 });
 
 </script>
