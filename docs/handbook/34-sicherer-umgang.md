@@ -16,8 +16,9 @@ Ihnen bleibt.
   Sperre und automatischer Sperre (siehe [Kapitel 33](33-datenschutz-verschluesselung-sperre.md)).
 - **Schutz vor manipulierten Dateien:** Importierte Workbook-Dateien werden
   geprüft. Inhalte bleiben reine Daten und werden nie als Programmcode
-  ausgeführt. Externe Logo-Adressen aus fremden Dateien werden nicht
-  übernommen.
+  ausgeführt. Das gilt auch für Daten aus Sicherungen, Versionen und
+  Wiederherstellungsdatensätzen. Die Anwendung lädt keine Inhalte aus dem
+  Internet, auch keine Logos.
 - **Verschlüsselter Export** mit eigenem Passwort für die Weitergabe.
 - **Vollständige Bereinigung** vor der Weitergabe eines Geräts
   („Für Weitergabe bereinigen“, [Kapitel 28](28-einstellungen.md)).

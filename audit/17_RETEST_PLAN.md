@@ -1,16 +1,25 @@
 # 17 — Retest-Plan
 
-## Bei jeder Änderung an `bcm-starter-kit.html`
+## Bei jeder Änderung an `bcm-starter-kit.html` (ab v2.5.0)
 
-1. **Syntax:** Inline-Skript extrahieren und mit `node --check` prüfen.
-2. **Selbstprüfung:** Datei öffnen, Strg+Alt+T drücken. Erwartet: alle Tests bestanden, aktuell 135.
-3. **Startup:** `node test/regression-chrome-startup.mjs`. Erwartet: alle Szenarien PASS.
-4. **Sicherheit:** `node test/regression-security.mjs`. Erwartet: 10× PASS.
-5. **Fuzz:** `node audit/evidence/fuzz-inline-handlers.cjs`. Erwartet: `Treffer: 0 | realer Marker: 0 | externe Requests: 0`.
+1. **CSP-Hashes:** `node tools/build/csp.mjs --write` (nach jeder Änderung am
+   `<script>`- oder `<style>`-Element), danach `--check`.
+2. **Gesamtlauf wie in CI:** `git show 0d1629f:bcm-starter-kit.html > /tmp/bcm-v2.4.2.html`
+   und `node test/run-all.mjs --legacy /tmp/bcm-v2.4.2.html`. Erwartet:
+   - statische Prüfungen S-01 bis S-10 bestanden;
+   - Startup-Regression 6/6 (inkl. Neustart aus verschlüsseltem Bestand, ohne Konsolenfehler);
+   - E2E Chromium 37/37 (`--strict`), WebKitGTK 26/26 (`xvfb-run`);
+   - Release-Verifikation OK.
+3. **Selbstprüfung:** Strg+Alt+T, erwartet alle Tests bestanden (aktuell 142;
+   in T-17 automatisiert).
+4. **Handbuch geändert?** `node tools/docs/build-handbook-pdf.mjs`, sonst schlägt S-10 fehl.
+5. **Firefox/Safari:** vor einer Veröffentlichung die manuelle Checkliste in
+   [27](27_RELEASE_CANDIDATE_V250.md) abarbeiten.
 
-Voraussetzung für 3–5: Playwright lokal, siehe Kopf der Testdateien. Die
-Tests laufen ausschließlich mit synthetischen Daten in einem frischen
-Browserprofil.
+Bis v2.4.2 galt (historisch): `node --check`, Selbstprüfung (135),
+`test/regression-security.mjs` (10× PASS), Fuzz-Skript
+`audit/evidence/fuzz-inline-handlers.cjs`. Das Fuzz-Skript zielt auf die
+entfernten Inline-Handler; seine Aufgabe übernehmen T-14, T-16 und T-27.
 
 ## Gezielte Retests je Befund
 

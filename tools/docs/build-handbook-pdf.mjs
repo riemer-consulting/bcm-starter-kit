@@ -19,7 +19,9 @@ const HB = path.join(ROOT, 'docs', 'handbook');
 const OUT = path.join(ROOT, 'docs', 'BCM-Starter-Kit_Benutzerhandbuch.pdf');
 const html = fs.readFileSync(path.join(ROOT, 'bcm-starter-kit.html'), 'utf8');
 const VERSION = (html.match(/const APP_VERSION = '([^']+)'/) || [])[1];
-const DATE = process.env.HANDBOOK_DATE || new Date().toISOString().slice(0, 10).split('-').reverse().join('.');
+// Reproduzierbares Datum: HANDBOOK_DATE (TT.MM.JJJJ) oder SOURCE_DATE_EPOCH (Sekunden), sonst heute.
+const DATE = process.env.HANDBOOK_DATE ||
+  (process.env.SOURCE_DATE_EPOCH ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000) : new Date()).toISOString().slice(0, 10).split('-').reverse().join('.');
 
 const chapters = fs.readdirSync(HB).filter(f => /^\d\d-.*\.md$/.test(f)).sort();
 let md = '';
@@ -54,6 +56,7 @@ const title = `<div id="titel"><h1 class="unnumbered">BCM Starter Kit — Benutz
 fs.writeFileSync(path.join(tmp, 'titel.html'), title);
 const pd = spawnSync('pandoc', ['handbuch.md', '-f', 'markdown', '-t', 'html5', '--standalone', '--toc', '--toc-depth=1', '--metadata', `title=BCM Starter Kit — Benutzerhandbuch ${VERSION}`, '--metadata', 'lang=de',
   '--css', 'style.css', '--embed-resources', '--resource-path', HB, '-B', 'titel.html', '-V', 'toc-title=Inhalt', '-o', 'handbuch.html'], { cwd: tmp, encoding: 'utf8' });
+if (pd.error) { console.error('pandoc wurde nicht gefunden oder konnte nicht gestartet werden (' + pd.error.code + '). Bitte pandoc installieren.'); process.exit(1); }
 if (pd.status !== 0) { console.error(pd.stderr); process.exit(1); }
 // pandoc-Titelblock entfernen (eigener Titel)
 let h = fs.readFileSync(path.join(tmp, 'handbuch.html'), 'utf8').replace(/<header id="title-block-header">[\s\S]*?<\/header>/, '');
@@ -66,4 +69,7 @@ await p.pdf({ path: OUT, format: 'A4', printBackground: true, outline: true, tag
   headerTemplate: '<div></div>', footerTemplate: `<div style="font-size:7.5pt;width:100%;text-align:center;color:#777;">BCM Starter Kit ${VERSION} — Benutzerhandbuch · Seite <span class="pageNumber"></span> von <span class="totalPages"></span></div>`,
   margin: { top: '16mm', bottom: '18mm', left: '14mm', right: '14mm' } });
 await b.close();
+// Aktualitätsnachweis (Review P3-9): Prüfsumme über alle Quellen; die statische Prüfung S-10 vergleicht sie.
+const { handbookSourcesHash } = await import('./handbook-sources.mjs');
+fs.writeFileSync(OUT.replace(/\.pdf$/, '.sources.sha256'), handbookSourcesHash(ROOT) + '  handbook-sources\n');
 console.log('PDF erzeugt:', OUT, fs.statSync(OUT).size, 'Bytes,', chapters.length, 'Kapitel');

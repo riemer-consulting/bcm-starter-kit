@@ -11,13 +11,13 @@ once the page has loaded, embeds no analytics or telemetry, and requires no
 account, sign-in, or registration of any kind. Everything happens inside
 your browser.
 
-The one deliberate exception is a customer logo that **you yourself** enter
-as a web address under **Settings → Logo per URL**: the browser loads that
-image from the address you gave. Since version 2.4.2, logo addresses are not
-taken over from imported files or restored versions unless they match the
-address already set in this browser (an unknown file could otherwise make
-your browser contact a server of the sender's choosing when it is opened), and a
-Content-Security-Policy blocks script-initiated network requests altogether.
+Since version 2.5.0 there is no exception: the application loads **no**
+images, fonts or other resources from the internet. Its
+Content-Security-Policy only allows images embedded as `data:` URLs (such as
+an uploaded logo) and blocks all network requests. A customer logo address
+entered as a web address in an earlier version is kept as text in the
+settings but no longer loaded; upload the logo as a file instead. (Up to
+2.4.x, such an address made the browser fetch the image from that server.)
 
 ## Where your workbook lives
 
@@ -40,8 +40,9 @@ closing the tab — discards it. What remains in storage without your password:
 
 | Entry | Content without the password |
 |---|---|
-| `bcm_vault_v1` | wrapped data key, salt, KDF parameters, creation date |
-| `bcm_enc_*` | ciphertext only; the entry *names* (`workbook`, `autobackup_1`, `recovery_<timestamp>`, `settings`) and approximate sizes are visible |
+| `bcm_vault_v1` | wrapped data key, salt, KDF parameters, vault id, creation date, date of the last password change (`passwordChangedAt`), and an informational migration flag (`migration`) that no longer controls any data handling |
+| `bcm_enc_*` | ciphertext only; the entry *names* (`workbook`, `autobackup_1`, `recovery_<timestamp>`, `settings`, `vaultstate`) and their sizes are visible. Entries are compressed before encryption, so the size reflects the amount of content |
+| `bcm_quarantine_*` | entries that failed authentication, kept unchanged as ciphertext until you delete them |
 | `bcm_workbook_v1` | a fixed placeholder telling older versions that the data is encrypted |
 | `bcm_terms_ack_v…` | the licence acknowledgement flag |
 | IndexedDB `bcm_workbook_handles` | the browser's handle to a linked file (shows its file name) |

@@ -21,7 +21,9 @@ Als eigener Menüpunkt **Einstellungen** in der Seitenleiste.
 - **Bearbeitungsstand** — siehe [Kapitel 24](24-freigabe.md).
 - **Vertraulichkeitskennzeichnung** — erscheint auf jeder PDF-Seite (z. B.
   "Vertraulich, Nur für internen Gebrauch").
-- **Logo** — per Upload oder alternativ per URL.
+- **Logo** — per Upload. Seit Version 2.5.0 werden Logos nicht mehr per
+  Internetadresse geladen; eine früher eingetragene Adresse bleibt als Text
+  sichtbar, bis Sie sie leeren.
 - **Akzentfarbe** — wird für Navigation, Badges und Diagramme verwendet.
 
 ### Datei-Verknüpfung

@@ -89,3 +89,109 @@ Reihenfolge, jeweils mit Nachweis.
 | Crawler (18 Kontexte): Klicks auf alle Elemente mit `data-on-click`, ohne destruktive Aktionen | 868 Klicks, 235 `change`/`input`-Ereignisse, **0 Fehler**, 0 nicht freigegebene Aktionen, **0 `on*`-Attribute im DOM** |
 | Anzahl bedienbarer Elemente je Kontext, v2.4.2 vs. v2.5.0 (19 Kontexte inkl. GF-Ansicht) | **identisch**, 0 Abweichungen |
 | Semantischer Vergleich aller 1.064 Handler-Instanzen; alt nach Dekodierung, neu aus JSON in Aufrufschreibweise rückübersetzt | **0 Abweichungen** |
+
+## Schritt 2 — CSP mit Skript-Hash
+
+- Werkzeug `tools/build/csp.mjs` (`--write`/`--check`/`--print`) als einzige
+  Quelle der Richtlinie.
+- Startfehler-Hinweis `#boot-fail`.
+- `.gitattributes` mit `eol=lf` für die HTML-Datei. Die ursprüngliche
+  `.gitattributes` war versehentlich überschrieben, wurde wiederhergestellt
+  und nur ergänzt.
+- Nachweis:
+  - Inline-Handler, injizierte Skripte, `javascript:`, `fetch` und `http:`-Bilder sind blockiert.
+  - Die App läuft ohne CSP-Verletzungen.
+  - `eval` meldete über Playwright zunächst „ausgeführt“. Das ist ein Werkzeugartefakt (DevTools-Protokoll), deshalb wurde eine eigene Probeseite mit identischer Richtlinie angelegt (T-15).
+
+## Schritt 3 — AP2 Verschlüsselte Speicherung
+
+- **Kern:**
+  - `SecureStore` mit Klartext-Spiegel im Arbeitsspeicher und geordneter Schreibwarteschlange;
+  - Umschlagformat mit AAD;
+  - Tresor-Datensatz mit umhülltem DEK.
+- **Bedienung:**
+  - Einrichtung, Migration, Entsperren mit Verzögerung, Sperren mit Signal an alle Tabs;
+  - automatische Sperre, Passwortwechsel mit Gegenprobe;
+  - „Passwort vergessen“, Quarantäne.
+- **Integration:**
+  - `loadState` → `loadStateFromRaw`; Start immer gesperrt;
+  - Backups, Recovery und Einstellungen verschlüsselt;
+  - zerstörende Aktionen warten auf die Sicherung;
+  - Tab-Abgleich über entschlüsselte Ereignisse;
+  - Übernahme von Klartext paralleler Altversionen;
+  - Bereinigung inklusive Schlüsseldaten;
+  - Exporte gekennzeichnet.
+- **Nachträgliche Härtung beim Testentwurf:** Im gesperrten Zustand ist nur noch eine Positivliste von Aktionen ausführbar; Exporte, CSV und PDF sind gesperrt.
+- **Nachweise:**
+  - Durchlauf mit Einrichtung, Speicherung, Neuladen, falschem und richtigem Passwort, Sperren: kein Klartext im Speicher.
+  - Migration mit echten v2.4.2-Daten (alte Datei im selben Profil): Daten vollständig übernommen, Platzhalter gesetzt, Altversion zeigt den Hinweis.
+  - Paralleles Klartext-Schreiben der Altversion wird übernommen.
+  - Abbruch und Fortsetzung ohne Verlust.
+
+## Schritt 4 — Testsuite, Browser, CI, Release-Werkzeuge
+
+- **Firefox und Playwright-WebKit nicht installierbar:** `cdn.playwright.dev`,
+  `playwright.download.prss.microsoft.com` und `packages.mozilla.org` liefern
+  HTTP 403 (Netzwerkrichtlinie), Ubuntu-Firefox gibt es nur als Snap.
+  **Ersatz:** WebKitGTK 2.52.6 (`webkit2gtk-driver`, MiniBrowser) aus Ubuntu-Paketen,
+  angesteuert über einen eigenen, abhängigkeitsfreien WebDriver-Client
+  (`test/lib/webdriver-mini.mjs`).
+- **Ergebnisse:**
+  - Suite: Chromium 25/25, WebKitGTK 17/17 (übrige nicht anwendbar).
+  - Start-Regression: 6/6.
+  - Statische Prüfungen: 9/9.
+  - Release-Verifikation: OK.
+- **Testdesign-Fehler, korrigiert:**
+  - T-15 hatte die absichtlich provozierten CSP-Konsolenmeldungen als Seitenfehler gewertet.
+  - Die Release-Inhaltsprüfung schlug auf einen Selbsttest-Marker `SYNTH-` in der App an; der Marker wurde in `SELBSTTEST-` umbenannt.
+
+## Schritt 5 — Dokumentation und PDF
+
+- Version 2.5.0.
+- Handbuch:
+  - neue Kapitel 33 und 34;
+  - Kapitel 2/4/25/26/28/31 angepasst;
+  - 4 neue bzw. aktualisierte Screenshots.
+- Das PDF wird über `tools/docs/build-handbook-pdf.mjs` erzeugt (pandoc + Chromium): 91 Seiten, getaggt, mit Lesezeichen.
+- PDF geprüft:
+  - Titelseite Version 2.5.0;
+  - Inhaltsverzeichnis mit 34 Kapiteln;
+  - Kapitel 33/34 enthalten;
+  - 17 Bilder;
+  - Stichprobe einer Seite visuell lesbar.
+- **Beim Screenshot gefundene UI-Mängel (behoben):**
+  - Passwortfelder ohne Stil, weil `type=password` in der Formularregel fehlte; das betraf schon in v2.4.x den verschlüsselten Export.
+  - Das Suchfeld wurde durch den neuen Sperren-Knopf gestaucht; die Knopfleiste bricht jetzt um.
+- Demo-Workbook: Fünf Personennamen, deren Fiktionalität nicht nachweisbar war, sind durch „Beispielperson A–E (fiktiv)“ ersetzt; die Daten sind als synthetisch gekennzeichnet.
+- Verbleibende Screenshot-Grenze: Ältere Handbuch-Screenshots (Dashboard, Prozessakte usw.) zeigen die Kopfleiste noch ohne „Sperren“-Knopf; inhaltlich sind sie unverändert gültig.
+
+## Schritt 6 — Unabhängiger Review (erste Runde) und Nachbesserung
+
+- Vier getrennte Prüfinstanzen (Krypto/Datenschutz, Red Team,
+  Engineering/QA, DevSecOps), jeweils ohne die Schlussfolgerungen der
+  Entwicklung. Ergebnis und Zuordnung: `audit/26_INDEPENDENT_REVIEW_V250.md`.
+- **Wichtigste Erkenntnis:** Die Kryptografie war korrekt, die Logik darum
+  nicht. Ein nicht authentifiziertes Klartextfeld (`migration:"pending"`)
+  erlaubte einer fremden Datei, Arbeitsstand und Sicherungen zu ersetzen. In
+  Verbindung mit unmaskierten Statuswerten entstand eine Kette bis zum
+  Abgreifen des Passworts (P0). Die eigenen 25 Szenarien hatten das nicht
+  erfasst, weil sie den Speicher nur lesend aus Sicht der Fremddatei prüften.
+- **Korrekturen (Commit `07a9413`):** verschlüsselter Tresorzustand,
+  Klartext nie als Arbeitsstand, eine Prüfung für alle Ladewege,
+  Maskierung, Schlüsselrotation beim Passwortwechsel, Erkennung von
+  Löschungen, Vergleichen-und-Löschen, Sperren nur nach erfolgreichem
+  Speichern, Overlays beim Sperren schließen, authentifizierte Signale,
+  strengere CSP (`img-src data:`, `style-src-elem`), Import-Doppelklick,
+  Sicherungsfehler, Release-Werkzeug aus Git-Stand.
+- **Funktionsänderung:** Logo per Internetadresse entfällt (CSP-Abflusskanal);
+  Hochladen bleibt; vorhandene Adressen bleiben als Text erhalten.
+- **Nachtests:** T-24 angepasst, T-26 bis T-37 neu, S-02/S-03 verschärft,
+  S-10 neu (PDF-Aktualität), Startup-Regression um den Neustart aus dem
+  verschlüsselten Bestand und um Konsolenfehler erweitert, zwei neue
+  Selbsttests.
+- **Testdesign-Fehler, korrigiert:** T-04 hing vom Zeitpunkt ab, zu dem
+  Chromium Schreibvorgänge prozessübergreifend sichtbar macht (bis zu drei
+  Versuche); Kennungen in Dialogüberschriften werden von `openModal`
+  überschrieben (Markierung jetzt über `data-notice`); zwei absichtliche
+  XSS-Testzeichenketten der Selbstprüfung lösten die verschärfte S-03 aus
+  (Zeichenkette geteilt).

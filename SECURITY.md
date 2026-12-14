@@ -59,22 +59,29 @@ not protect against:
   inline event handlers, entity IDs rendered into attributes, and list fields
   that arrive as something other than a list — the last of which could
   previously make the interface abort while rendering.
-- **Inline handler encoding.** Since 2.4.2 `safeJsString()` encodes every
-  character that is significant to HTML or JavaScript as a `\xNN` escape, so
-  character references such as `&#39;` can no longer turn into a quote after
-  HTML parsing and break out of an inline event handler.
-- **Content-Security-Policy.** Since 2.4.2 the page ships a CSP that forbids
-  script-initiated network access (`connect-src 'none'`), external scripts,
-  frames, plugins, `<base>` and form targets. Because the application is a
-  single file with inline code and handlers, `'unsafe-inline'` is still
-  required; the CSP is a second line of defence, not a replacement for
-  escaping.
-- **URL scheme restriction.** Logo URLs and similar user-supplied links are
-  restricted to safe schemes (`https:`, `http:`, `data:image/*`); dangerous
-  schemes such as `javascript:` are rejected. Since 2.4.2 external logo URLs
-  from imported files or restored version snapshots are dropped (with a
-  notice) unless they match the URL already configured in this browser, so
-  that a foreign file cannot make the browser contact a third-party server.
+- **No inline event handlers.** Since 2.5.0 the generated markup contains no
+  `on…=` attributes at all. Interactive elements carry JSON data attributes
+  that a single delegated listener resolves against an allowlist of
+  application functions; no code is ever built from strings. (`safeJsString()`
+  from 2.4.2 is therefore gone.)
+- **Strict Content-Security-Policy.** Since 2.5.0 scripts are allowed only
+  via the SHA-256 hash of the one application script — no `'unsafe-inline'`,
+  no `'unsafe-eval'`. Stylesheets are allowed only via the hash of the one
+  `<style>` element (`style-src-elem`; `style` attributes remain allowed),
+  images only as `data:` URLs, and `default-src`, `connect-src`,
+  `object-src`, `frame-src`, `worker-src`, `base-uri` and `form-action` are
+  `'none'`. The CSP is a second line of defence, not a replacement for
+  escaping. Known limits of a meta-tag CSP: it cannot prevent a navigation by
+  an injected `<meta http-equiv="refresh">` and does not govern every
+  prefetch hint; the primary defence is that no markup can be injected.
+- **One validation for every path into the application state.** Since 2.5.0
+  the workbook loaded after unlocking, automatic backups, version snapshots,
+  recovery data and the state adopted from another tab are validated exactly
+  like an imported file (enum values, structure, dangerous keys).
+- **No external images.** Since 2.5.0 logos are only embedded (uploaded);
+  a logo address entered in an earlier version is kept as text but no longer
+  loaded. Links remain restricted to safe schemes; `javascript:` and similar
+  schemes are rejected.
 - **Spreadsheet export.** Since 2.4.2 the CSV export prefixes cells starting
   with `=`, `+`, `-`, `@`, tab or carriage return with an apostrophe to
   prevent formula injection when the file is opened in a spreadsheet.
@@ -97,18 +104,24 @@ not protect against:
 - **Encryption at rest protects stored data, not a running, unlocked app.**
   Since 2.5.0 everything kept in browser storage is encrypted (AES-256-GCM,
   data key wrapped by a PBKDF2-SHA-256 key with 600,000 iterations, key only
-  in memory while unlocked). This protects against reading the storage —
+  in memory while unlocked; a password change generates a new data key and
+  re-encrypts everything). This protects against reading the storage —
   including by other local HTML files that share the `file://` origin — and
-  detects tampering. It does **not** protect against someone using the
+  detects tampering. Plaintext planted by another file in the format of an
+  older version is never promoted to the working state, only kept as a
+  labelled recovery entry. It does **not** protect against someone using the
   unlocked application, malware, a compromised browser or OS, malicious
   browser extensions, or an attacker who can run code in the page while it
   is unlocked. A **rollback** to an older, genuine ciphertext by someone with
-  write access to the storage is not detected. The password cannot be
-  recovered by design.
+  write access to the storage is not detected, and a copy of the storage taken
+  before a password change stays readable with the old password. The
+  password cannot be recovered by design.
 - **Local storage is shared by every tab and by any other page on the same
   origin.** Other pages cannot read the encrypted data, but they can delete
   or overwrite it (availability/integrity: tampering is detected, deletion
-  cannot be prevented). Keep encrypted exports as backups.
+  cannot be prevented; a missing working state or missing key data is
+  reported). They can also fill the shared storage quota. Keep encrypted
+  exports as backups.
 - **The linked file on disk is not encrypted.** Use the encrypted export for
   anything leaving a protected location.
 - **No integrity protection for unencrypted files.** An unencrypted JSON

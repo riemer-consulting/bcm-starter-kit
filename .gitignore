@@ -3,3 +3,10 @@
 test/node_modules/
 test/results/
 dist/
+
+# Betriebssystem-, Editor- und lokale Dateien (Review DevSecOps P4)
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

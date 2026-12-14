@@ -33,6 +33,26 @@ CVSS-3.1-Werte nur, wo die Bewertung belastbar ist.
 
 Keine P0-Befunde. Der einzige P1-Befund ist behoben und verifiziert.
 
+### Status nach v2.5.0 (Release Candidate 1)
+
+| ID | Status v2.5.0 | Nachweis |
+|---|---|---|
+| SEC-INL-01 | **FIXED – VERIFIED**: keine Inline-Handler, CSP ohne `'unsafe-inline'` für Skripte | T-14, T-15, T-16, S-03 |
+| PRIV-03 | **FIXED – VERIFIED**: Verschlüsselung at rest | T-03, T-04, T-26, 19 |
+| OPS-01 | **OPEN**: Einstellung durch Maintainer, Anleitung in `ANLEITUNG_REPOSITORY_EINSTELLUNGEN.md` | – |
+| OPS-02 | **FIXED** (Workflow vorhanden, lokal identisch ausgeführt); erster Lauf auf GitHub nach Push-Freigabe | 24, 27 |
+| SUP-01 | **FIXED** (`SHA256SUMS`, Manifest, SBOM); Signatur vorbereitet, Schlüssel nicht veröffentlicht | 25 |
+| SUP-02 | **FIXED – VERIFIED** (gepinnte Testwerkzeuge, SBOM) | 25 |
+| SEC-URL-01 | **FIXED – VERIFIED**: Logos werden nicht mehr aus dem Netz geladen (`img-src data:`) | T-24, S-02 |
+| DOC-01 | **FIXED – VERIFIED**: PDF neu, Aktualitätsprüfung S-10 | S-10 |
+| PRIV-04 | **FIXED**: Namen durch „Beispielperson A–E (fiktiv)“ ersetzt, ohne Behauptung über die alten Namen | `examples/demo-workbook.json` |
+
+Neue Befunde aus dem unabhängigen Review v2.5.0 (1 × P0, 5 × P1, 13 × P2,
+mehrere P3/P4) sind in [26_INDEPENDENT_REVIEW_V250.md](26_INDEPENDENT_REVIEW_V250.md)
+beschrieben und im CSV (12) mit Status geführt. Alle P0–P2 sind behoben und
+durch automatisierte Tests abgesichert; offen bleiben nur organisatorische
+Punkte (OPS-01, Signaturschlüssel, CI-Lauf auf GitHub).
+
 ---
 
 ## SEC-XSS-01 — Stored XSS über Zeichenreferenzen in Inline-Handlern

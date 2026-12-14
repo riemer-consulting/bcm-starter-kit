@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 > Daten aus 2.4.x werden beim ersten Start kontrolliert verschlüsselt.
 
 ### Security
-- **Keine Inline-JavaScript-Event-Handler mehr.** Alle 264 Vorkommen
+- **Keine Inline-JavaScript-Event-Handler mehr.** Alle rund 260 Vorkommen im Markup
   (`onclick`, `onchange`, `oninput`, `onblur`, `onerror`) wurden durch
   JSON-Datenattribute und eine zentrale, einmalig registrierte
   Ereignisbehandlung mit Positivliste ersetzt. Nutzdaten können nie mehr zu
@@ -21,12 +21,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Strikte Content-Security-Policy:** `script-src` nur über den SHA-256-Hash
   des Anwendungsskripts, ohne `'unsafe-inline'` und `'unsafe-eval'`;
   `default-src`, `connect-src`, `object-src`, `frame-src`, `worker-src`,
-  `base-uri` und `form-action` sind `'none'`, Bilder nur `data:`/`https:`.
+  `base-uri` und `form-action` sind `'none'`. Bilder nur als `data:`,
+  Stylesheet nur über den Hash des eigenen `<style>`-Elements
+  (`style-src-elem`); `style`-Attribute bleiben erlaubt.
   Werkzeug: `tools/build/csp.mjs`.
 - **Gesperrter Zustand:** Nur Tresor- und Lizenzaktionen sind ausführbar;
-  Export, CSV und PDF sind gesperrt.
-- **Logo per URL nur noch über `https:`.** `http:`-Adressen werden nicht
-  geladen, es erscheint ein Hinweis.
+  Export, CSV und PDF sind gesperrt. Beim Sperren werden auch Workshop-Modus,
+  GF-Ansicht und Befehlssuche geschlossen.
+- **Kein Logo per Internetadresse mehr.** Logos werden nur noch hochgeladen
+  (eingebettet). Eine früher eingetragene Adresse bleibt als Text erhalten,
+  wird aber nicht mehr geladen.
+- **Einheitliche Prüfung aller Wege nach STATE:** Arbeitsstand nach dem
+  Entsperren, automatische Sicherungen, Versionen, Wiederherstellungsdaten
+  und die Übernahme aus einem anderen Tab durchlaufen dieselbe Prüfung wie
+  ein Import. Statuswerte in Badges und Drucktabellen werden zusätzlich
+  maskiert; Feldpfade können nicht über die Prototypkette schreiben.
 
 ### Privacy
 - **Verschlüsselte Speicherung im Browser** (Arbeitsstand, Versionen,
@@ -37,26 +46,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   - umhüllt mit einem per PBKDF2-SHA-256 (600.000 Runden) aus dem Passwort
     abgeleiteten Schlüssel;
   - Manipulation und Vertauschung werden erkannt, betroffene Einträge
-    kommen in die Quarantäne.
+    kommen in die Quarantäne;
+  - ein fehlender Arbeitsstand bzw. fehlende Schlüsseldaten werden gemeldet
+    statt still leer geöffnet bzw. neu eingerichtet;
+  - der Zustand einer begonnenen Umstellung ist verschlüsselt gespeichert
+    und kann von anderen Dateien nicht vorgetäuscht werden.
 - **Bedienung:**
   - Ersteinrichtung und Entsperren, mit Verzögerung nach Fehlversuchen;
   - Sperren, das in allen Tabs wirkt, sowie automatische Sperre;
-  - Passwortwechsel;
-  - „Passwort vergessen“ ohne unsichere Hintertür.
+  - Passwortwechsel mit neuem Datenschlüssel (alle Einträge werden neu
+    verschlüsselt, andere Tabs gesperrt);
+  - Sperren wird verweigert, solange Änderungen nicht gespeichert werden
+    konnten (mit Export- und Wiederholungsangebot);
+  - Sperr- und Bereinigungssignale zwischen Tabs sind gegen Fälschung
+    durch andere Dateien geschützt;
+  - „Passwort vergessen“ ohne unsichere Hintertür; das Neubeginnen entfernt
+    auch eine gespeicherte Dateiverknüpfung.
 - **Migration aus 2.4.x:** verschlüsseln, unabhängig prüfen, erst dann
   Klartext entfernen; Fortsetzung nach Abbruch; Platzhalter für ältere
   Versionen; von parallel geöffneten Altversionen geschriebener Klartext wird
-  verschlüsselt übernommen.
-- **„Für Weitergabe bereinigen“** löscht zusätzlich die Schlüsseldaten.
+  verschlüsselt als Wiederherstellungsdatensatz übernommen, nie als
+  Arbeitsstand, inhaltsgleiche Fassungen nur einmal, höchstens zehn; Klartext
+  wird nur gelöscht, wenn er sich seit dem Einlesen nicht geändert hat;
+  bei vollem Speicher bleibt das Entsperren möglich.
+- **„Für Weitergabe bereinigen“** löscht zusätzlich die Schlüsseldaten und
+  verhindert, dass noch laufende Schreibvorgänge Daten zurückschreiben.
 - **Unverschlüsselte Exporte** sind im Dateinamen (`_UNVERSCHLUESSELT`) und in
   den Meldungen gekennzeichnet.
 - **Demo-Workbook:** eindeutig fiktive Personenangaben, als synthetisch
   gekennzeichnet.
 
+### Fixed (aus dem unabhängigen Review des Release Candidates)
+- Doppelklick auf „Weiter“ beim ersten Import ergab einen leeren Stand
+  (Regression gegenüber 2.4.2).
+- Fehlgeschlagene Sicherungen wurden teils als erfolgreich gemeldet.
+- Sperren während eines Schreibvorgangs in die verknüpfte Datei konnte einen
+  leeren Stand in die Datei schreiben.
+- Nach einer Datenmodell-Aktualisierung wiederholte sich die Vorab-Sicherung
+  bei jedem Entsperren.
+- „Datei öffnen“ übernimmt Stand und Verknüpfung erst nach erfolgreichem
+  Speichern.
+- Einzelheiten: `audit/26_INDEPENDENT_REVIEW_V250.md`.
+
 ### Quality / Supply Chain
-- Testsuite `test/e2e/suite.mjs` mit 25 Szenarien; sie läuft in Chromium
-  (Playwright) und WebKitGTK (WebDriver). Dazu kommen statische Prüfungen
-  (`test/static/checks.mjs`) und ein Gesamt-Runner (`test/run-all.mjs`).
+- Testsuite `test/e2e/suite.mjs` mit 37 Szenarien; sie läuft in Chromium
+  (Playwright) und WebKitGTK (WebDriver). Dazu kommen zehn statische Prüfungen
+  (`test/static/checks.mjs`, u. a. Aktualität des Handbuch-PDFs) und ein
+  Gesamt-Runner (`test/run-all.mjs`).
 - Testwerkzeuge sind gepinnt (`test/package.json` mit `package-lock.json`,
   Playwright 1.63.0).
 - CI-Workflow `.github/workflows/ci.yml`:

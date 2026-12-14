@@ -10,6 +10,7 @@
  *   S-07  Versionskonsistenz: APP_VERSION = CHANGELOG = README-Badge = Handbuch
  *   S-08  .gitattributes erzwingt LF für bcm-starter-kit.html (Hash-Stabilität)
  *   S-09  Keine externen Ressourcen im statischen Markup (src/href auf http(s) nur bei Links <a>)
+ *   S-10  Handbuch-PDF ist aktuell (Quellen-Prüfsumme stimmt mit der beim Erzeugen geschriebenen überein)
  * Exit-Code 1 bei mindestens einem Fehler.
  */
 import fs from 'node:fs';
@@ -18,6 +19,7 @@ import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { analyse } from '../../tools/build/csp.mjs';
+import { handbookSourcesHash } from '../../tools/docs/handbook-sources.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const htmlPath = path.join(ROOT, 'bcm-starter-kit.html');
@@ -83,6 +85,14 @@ check('S-08', 'LF-Zeilenenden erzwungen', () => { const g = fs.readFileSync(path
 check('S-09', 'Keine externen Ressourcen im Markup', () => {
   const m = [...html.matchAll(/<(img|script|link|iframe|source|video|audio|embed|object)\b[^>]*\b(src|href)\s*=\s*["']https?:/gi)].map(x => x[0].slice(0, 80));
   if (m.length) fail(m.join(' | ')); return 'keine';
+});
+
+check('S-10', 'Handbuch-PDF aktuell', () => {
+  const side = path.join(ROOT, 'docs', 'BCM-Starter-Kit_Benutzerhandbuch.sources.sha256');
+  if (!fs.existsSync(side)) fail('Prüfsummendatei fehlt (node tools/docs/build-handbook-pdf.mjs)');
+  const want = fs.readFileSync(side, 'utf8').split(/\s+/)[0], have = handbookSourcesHash(ROOT);
+  if (want !== have) fail('Handbuch-Quellen geändert, PDF nicht neu erzeugt (node tools/docs/build-handbook-pdf.mjs)');
+  return have.slice(0, 16);
 });
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.id} ${r.title}${r.d ? ' — ' + r.d.slice(0, 160) : ''}`);

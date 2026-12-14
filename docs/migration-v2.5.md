@@ -41,6 +41,11 @@ gespeichert. Beim Öffnen müssen Sie die Anwendung entsperren.
 - Beim nächsten Öffnen erscheint „Gesperrt“ mit dem Hinweis, dass die
   Umstellung fortgesetzt wird. Nach dem Entsperren mit dem bereits gewählten
   Passwort wird sie abgeschlossen.
+- Ist der Browserspeicher voll (er wird bei lokal geöffneten Dateien mit
+  anderen HTML-Dateien geteilt), lässt sich trotzdem entsperren. Die
+  unverschlüsselten Daten bleiben erhalten, und ein Hinweis erklärt, wie Sie
+  Platz schaffen. Beim nächsten Entsperren wird die Übernahme erneut
+  versucht.
 
 ## Ältere Kopien der Programmdatei
 
@@ -48,10 +53,20 @@ gespeichert. Beim Öffnen müssen Sie die Anwendung entsperren.
   „Daten einer neueren Version“ und öffnet sie nicht. Bitte **löschen Sie
   ältere Kopien** der Programmdatei.
 - Speichert eine ältere Version trotzdem etwas, zum Beispiel nach „Leeres
-  Workbook öffnen“, erkennt Version 2.5.0 das beim nächsten Entsperren oder
-  sofort in einem offenen Tab. Sie übernimmt die Daten verschlüsselt (unter
-  *Wiederherstellung und Sicherungen*, Einträge „altversion“) und entfernt
-  die unverschlüsselte Kopie.
+  Workbook öffnen“, erkennt Version 2.5.0 das sofort in einem **entsperrten**
+  Tab, sonst beim nächsten Entsperren. Bis dahin liegen diese Daten
+  unverschlüsselt im Browser. Version 2.5.0 übernimmt sie verschlüsselt
+  (unter *Wiederherstellung und Sicherungen*, Einträge „altversion“) und
+  entfernt die unverschlüsselte Kopie. Ihr Arbeitsstand wird dabei nie
+  ersetzt.
+- Eine weiter laufende ältere Version speichert bei jeder Änderung neu.
+  Inhaltsgleiche Fassungen legt Version 2.5.0 nur einmal ab, insgesamt
+  höchstens zehn (die ältesten werden verworfen). Schließen Sie den alten Tab,
+  damit nicht immer neue Fassungen entstehen.
+- Schreibt die ältere Version **während** der Umstellung, geht dieser Stand
+  nicht verloren: Er wird zusätzlich als „altversion“-Eintrag abgelegt.
+- Die Bereinigungsfunktion einer älteren Version entfernt die
+  verschlüsselten Einträge nicht. Bereinigen Sie mit Version 2.5.0.
 
 ## Technische Grenzen
 
