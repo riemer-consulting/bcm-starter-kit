@@ -53,7 +53,7 @@ Most Business Continuity Management tooling falls into one of two categories: ex
 
 ## Getting started
 
-1. Download `bcm-starter-kit.html` from the [latest release](https://github.com/riemer-consulting/bcm-starter-kit/releases/latest) (or clone this repository). Each release lists SHA-256 checksums in `SHA256SUMS`; verify with `sha256sum -c SHA256SUMS` (see [SECURITY.md](SECURITY.md)). Older versions remain available on the [releases page](https://github.com/riemer-consulting/bcm-starter-kit/releases).
+1. Download [`bcm-starter-kit.html`](bcm-starter-kit.html) from this repository's `main` branch, which always holds the current version (or clone the repository). Releases with SHA-256 checksums (`SHA256SUMS`, verify with `sha256sum -c SHA256SUMS`, see [SECURITY.md](SECURITY.md)) and older versions are listed on the [releases page](https://github.com/riemer-consulting/bcm-starter-kit/releases).
 2. Open the file in a modern desktop browser — double-click it, or drag it into a browser window.
 3. Accept the license notice on first launch.
 4. Either start with an empty workbook, or click **Load sample data** to explore a fictional demo company first.
