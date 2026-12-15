@@ -163,3 +163,24 @@ gefunden haben und die Prüfer nicht organisatorisch unabhängig waren.
 technische Bewertung. Sie ersetzen keine datenschutzrechtliche Prüfung. Die
 Einordnung (z. B. Verarbeitung personenbezogener Kontaktdaten in
 BCM-Workbooks) sollte mit den zuständigen Fachstellen abgestimmt werden.
+
+## 7. Freigabe und Veröffentlichung (15.12.2026)
+
+Der Maintainer hat am 15.12.2026 die Veröffentlichung ausdrücklich
+freigegeben („push das Ding … setze 2.5.0 auf live … packe das andere in die
+Historie“). Umgesetzt:
+
+- Branch `release/v2.5.0-rc` gepusht, CI auf GitHub abgewartet (F-1);
+- `main` per Fast-Forward auf den Freigabestand gesetzt (F-2);
+- Tag `v2.5.0` und GitHub-Release „Latest“ mit ZIP, HTML, Manifest, SBOM,
+  `SHA256SUMS` und Handbuch-PDF (F-6);
+- der bisherige Stand v2.4.2 (bisher nur auf `main`, ohne Release) erhielt
+  den Tag `v2.4.2` und ein Release in der Historie (nicht „Latest“); die
+  älteren Releases bleiben unverändert.
+
+**Bewusst nachgelagert (Entscheidung des Maintainers):** F-3 (Private
+Vulnerability Reporting), F-4 (Signaturschlüssel), F-5 (Checkliste Firefox
+und Safari) und F-7 (externer Review) sind zum Zeitpunkt der Veröffentlichung
+offen. Die Freigabebedingungen aus Abschnitt 6 sind damit nur teilweise
+erfüllt; die Restrisiken trägt der Maintainer. Ergebnis des CI-Laufs und
+Prüfsummen der veröffentlichten Artefakte: siehe Release-Notizen auf GitHub.
