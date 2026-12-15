@@ -185,9 +185,13 @@ Historie“). Umgesetzt:
   CHANGELOG nachvollziehbar. Die älteren Releases (v2.4.1 und früher) bleiben
   unverändert in der Historie.
 
-**Bewusst nachgelagert (Entscheidung des Maintainers):** F-3 (Private
-Vulnerability Reporting), F-4 (Signaturschlüssel), F-5 (Checkliste Firefox
-und Safari) und F-7 (externer Review) sind zum Zeitpunkt der Veröffentlichung
-offen. Die Freigabebedingungen aus Abschnitt 6 sind damit nur teilweise
+**Nachgezogen:** F-3 (Private Vulnerability Reporting) hat der Maintainer
+am 15.12.2026 nach der Veröffentlichung aktiviert (GitHub-API:
+`enabled:true`). Das Release v2.4.1 trägt einen Veraltet-Hinweis mit Verweis
+auf v2.5.0.
+
+**Bewusst nachgelagert (Entscheidung des Maintainers):** F-4
+(Signaturschlüssel), F-5 (Checkliste Firefox und Safari) und F-7 (externer
+Review) sind offen. Die Freigabebedingungen aus Abschnitt 6 sind damit nur teilweise
 erfüllt; die Restrisiken trägt der Maintainer. Ergebnis des CI-Laufs und
 Prüfsummen der veröffentlichten Artefakte: siehe Release-Notizen auf GitHub.

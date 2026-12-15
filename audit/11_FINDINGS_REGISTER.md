@@ -39,7 +39,7 @@ Keine P0-Befunde. Der einzige P1-Befund ist behoben und verifiziert.
 |---|---|---|
 | SEC-INL-01 | **FIXED – VERIFIED**: keine Inline-Handler, CSP ohne `'unsafe-inline'` für Skripte | T-14, T-15, T-16, S-03 |
 | PRIV-03 | **FIXED – VERIFIED**: Verschlüsselung at rest | T-03, T-04, T-26, 19 |
-| OPS-01 | **OPEN**: Einstellung durch Maintainer, Anleitung in `ANLEITUNG_REPOSITORY_EINSTELLUNGEN.md` | – |
+| OPS-01 | **FIXED – VERIFIED** (15.12.2026): vom Maintainer aktiviert, API meldet `enabled:true` | GitHub-API |
 | OPS-02 | **FIXED** (Workflow vorhanden, lokal identisch ausgeführt); erster Lauf auf GitHub nach Push-Freigabe | 24, 27 |
 | SUP-01 | **FIXED** (`SHA256SUMS`, Manifest, SBOM); Signatur vorbereitet, Schlüssel nicht veröffentlicht | 25 |
 | SUP-02 | **FIXED – VERIFIED** (gepinnte Testwerkzeuge, SBOM) | 25 |
@@ -51,7 +51,7 @@ Neue Befunde aus dem unabhängigen Review v2.5.0 (1 × P0, 5 × P1, 13 × P2,
 mehrere P3/P4) sind in [26_INDEPENDENT_REVIEW_V250.md](26_INDEPENDENT_REVIEW_V250.md)
 beschrieben und im CSV (12) mit Status geführt. Alle P0–P2 sind behoben und
 durch automatisierte Tests abgesichert; offen bleiben nur organisatorische
-Punkte (OPS-01, Signaturschlüssel, CI-Lauf auf GitHub).
+Punkte (Signaturschlüssel, Firefox-/Safari-Prüfung).
 
 ---
 
