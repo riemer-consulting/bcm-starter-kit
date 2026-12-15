@@ -170,13 +170,20 @@ Der Maintainer hat am 15.12.2026 die Veröffentlichung ausdrücklich
 freigegeben („push das Ding … setze 2.5.0 auf live … packe das andere in die
 Historie“). Umgesetzt:
 
-- Branch `release/v2.5.0-rc` gepusht, CI auf GitHub abgewartet (F-1);
-- `main` per Fast-Forward auf den Freigabestand gesetzt (F-2);
-- Tag `v2.5.0` und GitHub-Release „Latest“ mit ZIP, HTML, Manifest, SBOM,
-  `SHA256SUMS` und Handbuch-PDF (F-6);
-- der bisherige Stand v2.4.2 (bisher nur auf `main`, ohne Release) erhielt
-  den Tag `v2.4.2` und ein Release in der Historie (nicht „Latest“); die
-  älteren Releases bleiben unverändert.
+- Branch `release/v2.5.0-rc` gepusht; CI auf GitHub für alle drei Jobs grün
+  (F-1);
+- `main` per Fast-Forward auf den Freigabestand gesetzt, zuletzt Commit
+  `ca85945` (F-2);
+- Tag `v2.5.0` auf `ca85945` und GitHub-Release „Latest“ mit ZIP, HTML,
+  Manifest, SBOM, `SHA256SUMS` und Handbuch-PDF (F-6). Tag und Release hat der
+  Maintainer über die GitHub-Oberfläche angelegt, weil die Entwicklungssitzung
+  keine Berechtigung für Tags und Releases hatte (HTTP 403). Die
+  veröffentlichten Dateien wurden danach über den öffentlichen
+  „Latest“-Downloadlink geladen und gegen `SHA256SUMS` geprüft: alle OK.
+- v2.4.2 erhält auf Entscheidung des Maintainers **kein** eigenes Release;
+  der Stand bleibt über die Git-Historie (Commit `0d1629f`) und den
+  CHANGELOG nachvollziehbar. Die älteren Releases (v2.4.1 und früher) bleiben
+  unverändert in der Historie.
 
 **Bewusst nachgelagert (Entscheidung des Maintainers):** F-3 (Private
 Vulnerability Reporting), F-4 (Signaturschlüssel), F-5 (Checkliste Firefox
