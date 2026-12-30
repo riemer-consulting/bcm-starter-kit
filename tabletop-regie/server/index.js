@@ -509,7 +509,8 @@ app.get('/api/scenario-meta', (req, res) => {
 // Terminal/Umgebungsvariable. Setzt Lauf und Teilnehmer zurueck, da Rollen
 // zwischen Szenarien nicht uebertragbar sind.
 app.get('/api/scenarios', (req, res) => {
-  const files = store.listScenarioFiles();
+  // Die beiden Bestandsszenarien behalten im Setup ihre Position.
+  const files = store.listScenarioFiles().sort((a,b) => Number(a === 'scenario.verwaltung.json') - Number(b === 'scenario.verwaltung.json'));
   const list = files.map(f => {
     const loaded = store.loadScenario(f);
     return {
@@ -1051,7 +1052,7 @@ app.get('/api/run/protokoll', (req, res) => {
   const sp = aktiverSchwerpunkt();
   const datum = new Date().toLocaleDateString('de-DE');
   w(`# Übungsprotokoll – ${scenario.title}`, '',
-    `**Datum:** ${datum} · **Unternehmen (fiktiv):** ${scenario.company.name}  `,
+    `**Datum:** ${datum} · **${scenario.nachspiel && scenario.nachspiel.jahreshaushalt ? "Verwaltung" : "Unternehmen"} (fiktiv):** ${scenario.company.name}  `,
     `**Modus:** ${state.durationMode === 'target' ? `Zieldauer ${state.targetMinutes} Min.` : state.durationMode === 'computed' ? 'berechnet' : 'erprobte Zeiten'} · **Schwierigkeit:** ${state.difficulty}${sp ? ` · **Schwerpunkt:** ${sp.label}` : ''}`, '');
   w('## Besetzung', '', '*Namen der Teilnehmenden sind bewusst nicht im Protokoll.*', '');
   scenario.roles.filter(r => r.id !== 'teilnehmer').forEach(r => { const n = participantsForRole(r.id).length; if (n) w(`- ${r.funktion}${n > 1 ? ` (Team, ${n} Personen)` : ''}`); });
@@ -1092,7 +1093,7 @@ app.get('/api/run/protokoll', (req, res) => {
   }
   if (scenario.nachspiel) {
     const r = finale.bill(scenario.nachspiel, ensureFinaleState().optionen);
-    w('', '## Rechnung (fiktive Modellrechnung)', '', `Gesamtschaden ${eur(r.summe)}, modellierte Erstattung ${eur(r.versicherung)}, beim Unternehmen bleiben **${eur(r.eigenanteil)}**${r.anteilJahresgewinn ? ` (${Math.round(r.anteilJahresgewinn * 100)} % des Jahresgewinns)` : ''}.`);
+    w('', '## Rechnung (fiktive Modellrechnung)', '', `${r.jahreshaushalt ? "Zusätzliche Modellaufwendungen" : "Gesamtschaden"} ${eur(r.summe)}, modellierte Erstattung ${eur(r.versicherung)}, ${r.jahreshaushalt ? "Haushaltswirkung" : "beim Unternehmen bleiben"} **${eur(r.eigenanteil)}**${r.anteilJahresgewinn ? ` (${Math.round(r.anteilJahresgewinn * 100)} % des Jahresgewinns)` : ''}.`);
   }
   w('', '## Debriefing', '');
   [...(scenario.moderationsleitfaden.debriefingFragen || []), ...((sp && sp.debriefing) || [])].forEach(q => w(`**${q}**`, '', '_Notizen:_', '', ''));

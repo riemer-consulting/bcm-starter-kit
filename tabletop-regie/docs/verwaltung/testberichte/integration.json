@@ -1,0 +1,5091 @@
+{
+ "szenario": "scenario.verwaltung.json",
+ "szenarioId": "duennwerder-verwaltung",
+ "zeitpunkt": "2026-12-30T11:40:06.399Z",
+ "beschleunigung": "Countdown 0 s; Lagen per Zeitsprung",
+ "orakel": "tools/qa/orakel.js (eigene Logik aus der Drehbuch-Spezifikation)",
+ "orakelSelbsttest": {
+  "Entscheidungskombination": {
+   "lauf": "E01",
+   "umgedrehteEntscheidungen": 13,
+   "falscheEmpfaenger": 17,
+   "vertauschteReihenfolge": 48,
+   "erkannt": true,
+   "beispiele": [
+    "Zusatz fehlt auf LK19",
+    "SK01: Rolle falsche-rolle statt organisation",
+    "Plan: LK24 vor LK27"
+   ]
+  },
+  "Dauer × Schwerpunkt": {
+   "lauf": "D45-ausgewogen",
+   "umgedrehteEntscheidungen": 13,
+   "falscheEmpfaenger": 10,
+   "vertauschteReihenfolge": 30,
+   "erkannt": true,
+   "beispiele": [
+    "Zusatz fehlt auf LK19",
+    "SK03: Rolle falsche-rolle statt organisation",
+    "Plan: LK24 vor LK27"
+   ]
+  }
+ },
+ "laeufe": 57,
+ "fehlgeschlagen": 0,
+ "ergebnisse": [
+  {
+   "id": "E01",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113917-76tw",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 150000,
+     "brutto": 612000,
+     "erstattung": 0,
+     "beimUnternehmen": 612000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 612000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 612000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E02",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113918-ykpc",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 147000,
+     "brutto": 609000,
+     "erstattung": 0,
+     "beimUnternehmen": 609000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 609000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 609000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E03",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113919-vt6l",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 141000,
+     "brutto": 603000,
+     "erstattung": 0,
+     "beimUnternehmen": 603000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 603000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 603000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E04",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113920-aie5",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 138000,
+     "brutto": 600000,
+     "erstattung": 0,
+     "beimUnternehmen": 600000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 600000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 600000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E05",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113921-xcy4",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 89000,
+     "brutto": 551000,
+     "erstattung": 0,
+     "beimUnternehmen": 551000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 551000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 551000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E06",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113922-qd5o",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 86000,
+     "brutto": 548000,
+     "erstattung": 0,
+     "beimUnternehmen": 548000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 548000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 548000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E07",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113923-j6si",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 80000,
+     "brutto": 542000,
+     "erstattung": 0,
+     "beimUnternehmen": 542000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 542000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 542000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E08",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113924-hjwl",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 77000,
+     "brutto": 539000,
+     "erstattung": 0,
+     "beimUnternehmen": 539000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 539000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 539000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E09",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113925-9iht",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 153000,
+     "brutto": 615000,
+     "erstattung": 0,
+     "beimUnternehmen": 615000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 615000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 615000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E10",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113926-w58l",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 150000,
+     "brutto": 612000,
+     "erstattung": 0,
+     "beimUnternehmen": 612000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 612000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 612000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E11",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113927-9zib",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 144000,
+     "brutto": 606000,
+     "erstattung": 0,
+     "beimUnternehmen": 606000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 606000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 606000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E12",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113927-qp85",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 141000,
+     "brutto": 603000,
+     "erstattung": 0,
+     "beimUnternehmen": 603000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 603000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 603000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E13",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113928-3g57",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 92000,
+     "brutto": 554000,
+     "erstattung": 0,
+     "beimUnternehmen": 554000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 554000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 554000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E14",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113929-lszp",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 89000,
+     "brutto": 551000,
+     "erstattung": 0,
+     "beimUnternehmen": 551000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 551000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 551000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E15",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113930-szyc",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 83000,
+     "brutto": 545000,
+     "erstattung": 0,
+     "beimUnternehmen": 545000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 545000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 545000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E16",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113930-y78e",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 80000,
+     "brutto": 542000,
+     "erstattung": 0,
+     "beimUnternehmen": 542000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 542000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 542000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E17",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113931-qxpd",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 156000,
+     "brutto": 618000,
+     "erstattung": 0,
+     "beimUnternehmen": 618000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 618000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 618000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E18",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113932-360x",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 153000,
+     "brutto": 615000,
+     "erstattung": 0,
+     "beimUnternehmen": 615000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 615000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 615000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E19",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113933-ouz3",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 147000,
+     "brutto": 609000,
+     "erstattung": 0,
+     "beimUnternehmen": 609000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 609000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 609000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E20",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113934-ipg9",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 144000,
+     "brutto": 606000,
+     "erstattung": 0,
+     "beimUnternehmen": 606000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 606000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 606000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E21",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113935-lf1x",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 95000,
+     "brutto": 557000,
+     "erstattung": 0,
+     "beimUnternehmen": 557000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 557000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 557000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E22",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113936-f2dk",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 92000,
+     "brutto": 554000,
+     "erstattung": 0,
+     "beimUnternehmen": 554000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 554000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 554000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E23",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113936-rvhf",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 86000,
+     "brutto": 548000,
+     "erstattung": 0,
+     "beimUnternehmen": 548000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 548000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 548000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E24",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113937-jzsb",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 83000,
+     "brutto": 545000,
+     "erstattung": 0,
+     "beimUnternehmen": 545000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 545000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 545000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E25",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113938-2d61",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 159000,
+     "brutto": 621000,
+     "erstattung": 0,
+     "beimUnternehmen": 621000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 621000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 621000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E26",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113939-sdjt",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 156000,
+     "brutto": 618000,
+     "erstattung": 0,
+     "beimUnternehmen": 618000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 618000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 618000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E27",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113940-15gt",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 150000,
+     "brutto": 612000,
+     "erstattung": 0,
+     "beimUnternehmen": 612000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 612000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 612000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E28",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113941-p3lj",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 147000,
+     "brutto": 609000,
+     "erstattung": 0,
+     "beimUnternehmen": 609000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 609000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 609000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E29",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113941-dnps",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 98000,
+     "brutto": 560000,
+     "erstattung": 0,
+     "beimUnternehmen": 560000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 560000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 560000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E30",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113942-ud06",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 95000,
+     "brutto": 557000,
+     "erstattung": 0,
+     "beimUnternehmen": 557000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 557000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 557000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E31",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113943-cwlj",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 89000,
+     "brutto": 551000,
+     "erstattung": 0,
+     "beimUnternehmen": 551000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 551000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 551000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E32",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113944-k3sh",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 86000,
+     "brutto": 548000,
+     "erstattung": 0,
+     "beimUnternehmen": 548000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 548000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 548000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D45-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113945-m48h",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 150000,
+     "brutto": 612000,
+     "erstattung": 0,
+     "beimUnternehmen": 612000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→sozial",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK43→sozial",
+     "SK31→stab"
+    ],
+    "bilanz": {
+     "summe": 612000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 612000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 10,
+   "mails": 10
+  },
+  {
+   "id": "D45-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113945-o92h",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 147000,
+     "brutto": 609000,
+     "erstattung": 0,
+     "beimUnternehmen": 609000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→sozial",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK43→sozial",
+     "SK31→stab"
+    ],
+    "bilanz": {
+     "summe": 609000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 609000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 10,
+   "mails": 10
+  },
+  {
+   "id": "D45-leistungen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "leistungen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113946-l8bq",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 141000,
+     "brutto": 603000,
+     "erstattung": 0,
+     "beimUnternehmen": 603000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→sozial",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK43→sozial",
+     "SK31→stab"
+    ],
+    "bilanz": {
+     "summe": 603000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 603000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 10,
+   "mails": 10
+  },
+  {
+   "id": "D45-ressourcen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "ressourcen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113947-leg3",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 138000,
+     "brutto": 600000,
+     "erstattung": 0,
+     "beimUnternehmen": 600000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→sozial",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK43→sozial",
+     "SK31→stab"
+    ],
+    "bilanz": {
+     "summe": 600000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 600000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 10,
+   "mails": 10
+  },
+  {
+   "id": "D45-vertrauen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "vertrauen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113948-xkrz",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 89000,
+     "brutto": 551000,
+     "erstattung": 0,
+     "beimUnternehmen": 551000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→sozial",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK43→sozial",
+     "SK31→stab"
+    ],
+    "bilanz": {
+     "summe": 551000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 551000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 10,
+   "mails": 10
+  },
+  {
+   "id": "D60-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113949-e3jy",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 86000,
+     "brutto": 548000,
+     "erstattung": 0,
+     "beimUnternehmen": 548000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK35→it"
+    ],
+    "bilanz": {
+     "summe": 548000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 548000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "D60-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113951-dzia",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 80000,
+     "brutto": 542000,
+     "erstattung": 0,
+     "beimUnternehmen": 542000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK35→it"
+    ],
+    "bilanz": {
+     "summe": 542000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 542000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "D60-leistungen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "leistungen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113952-j1as",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 77000,
+     "brutto": 539000,
+     "erstattung": 0,
+     "beimUnternehmen": 539000,
+     "posten": [
+      "w1-zentral",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK22→sozial",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK35→it"
+    ],
+    "bilanz": {
+     "summe": 539000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 539000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "D60-ressourcen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "ressourcen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113953-dexo",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 153000,
+     "brutto": 615000,
+     "erstattung": 0,
+     "beimUnternehmen": 615000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK35→it"
+    ],
+    "bilanz": {
+     "summe": 615000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 615000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "D60-vertrauen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "vertrauen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113953-myfy",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 150000,
+     "brutto": 612000,
+     "erstattung": 0,
+     "beimUnternehmen": 612000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→organisation",
+     "SK09→organisation",
+     "SK10→organisation",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK35→it"
+    ],
+    "bilanz": {
+     "summe": 612000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 612000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 10,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "D90-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113954-xi4g",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 144000,
+     "brutto": 606000,
+     "erstattung": 0,
+     "beimUnternehmen": 606000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 606000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 606000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D90-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113955-lffm",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 141000,
+     "brutto": 603000,
+     "erstattung": 0,
+     "beimUnternehmen": 603000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK08",
+     "LK11",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK26",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 603000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 603000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D90-leistungen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "leistungen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113956-b76n",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 92000,
+     "brutto": 554000,
+     "erstattung": 0,
+     "beimUnternehmen": 554000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK08",
+     "LK11",
+     "LK12",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK23",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 554000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 554000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D90-ressourcen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "ressourcen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113957-0eh9",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 89000,
+     "brutto": 551000,
+     "erstattung": 0,
+     "beimUnternehmen": 551000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK29→kaemmerei",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 551000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 551000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D90-vertrauen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "vertrauen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113957-ue7e",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 83000,
+     "brutto": 545000,
+     "erstattung": 0,
+     "beimUnternehmen": 545000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK16",
+     "LK17",
+     "LK19",
+     "LK21",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→organisation",
+     "SK03→organisation",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK22→sozial",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK32→personalrat",
+     "SK36→datenschutz",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 545000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 545000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D120-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "zentral",
+    "W2": "gesamt",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230113958-ynbs",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 80000,
+     "brutto": 542000,
+     "erstattung": 0,
+     "beimUnternehmen": 542000,
+     "posten": [
+      "w1-zentral",
+      "w2-gesamt",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK12",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK23",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK44→kaemmerei",
+     "SK26→sozial",
+     "SK27→presse",
+     "SK31→stab",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 542000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 542000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 19,
+   "zustellungen": 22,
+   "mails": 22
+  },
+  {
+   "id": "D120-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230113959-5os7",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 156000,
+     "brutto": 618000,
+     "erstattung": 0,
+     "beimUnternehmen": 618000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK12",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK24",
+     "LK26",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK27→presse",
+     "SK31→stab",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 618000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 618000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 19,
+   "zustellungen": 22,
+   "mails": 22
+  },
+  {
+   "id": "D120-leistungen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "leistungen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230114000-f41h",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 153000,
+     "brutto": 615000,
+     "erstattung": 0,
+     "beimUnternehmen": 615000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK12",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK23",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK27→presse",
+     "SK31→stab",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 615000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 615000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 19,
+   "zustellungen": 22,
+   "mails": 22
+  },
+  {
+   "id": "D120-ressourcen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "ressourcen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230114000-vkmt",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 147000,
+     "brutto": 609000,
+     "erstattung": 0,
+     "beimUnternehmen": 609000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK12",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK23",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK29→kaemmerei",
+     "SK14→personal",
+     "SK32→personalrat",
+     "SK35→it",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 609000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 609000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 19,
+   "zustellungen": 22,
+   "mails": 22
+  },
+  {
+   "id": "D120-vertrauen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "vertrauen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "modul",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230114001-w2q8",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 144000,
+     "brutto": 606000,
+     "erstattung": 0,
+     "beimUnternehmen": 606000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-modul",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK12",
+     "LK14",
+     "LK16",
+     "LK17",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK23",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK43→kaemmerei",
+     "SK26→sozial",
+     "SK27→presse",
+     "SK31→stab",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK36→datenschutz",
+     "SK17→organisation",
+     "SK42→stab"
+    ],
+    "bilanz": {
+     "summe": 606000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 606000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 19,
+   "zustellungen": 22,
+   "mails": 22
+  },
+  {
+   "id": "D180-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230114002-klz7",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 95000,
+     "brutto": 557000,
+     "erstattung": 0,
+     "beimUnternehmen": 557000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK07",
+     "LK08",
+     "LK09",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK13",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK23",
+     "LK24",
+     "LK25",
+     "LK26",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK24→recht",
+     "SK43→kaemmerei",
+     "SK12→service",
+     "SK25→service",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK15→vergabe",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK34→ordnung",
+     "SK32→personalrat",
+     "SK37→is",
+     "SK20→kat",
+     "SK35→it",
+     "SK17→standesamt",
+     "SK18→auslaender",
+     "SK19→bau",
+     "SK21→lage",
+     "SK41→lage"
+    ],
+    "bilanz": {
+     "summe": 557000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 557000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 27,
+   "zustellungen": 32,
+   "mails": 32
+  },
+  {
+   "id": "D180-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "schichten",
+    "W5": "fach"
+   },
+   "sitzung": "20261230114003-lttn",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 92000,
+     "brutto": 554000,
+     "erstattung": 0,
+     "beimUnternehmen": 554000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-schichten",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK07",
+     "LK08",
+     "LK09",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK13",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK23",
+     "LK24",
+     "LK25",
+     "LK26",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK24→recht",
+     "SK43→kaemmerei",
+     "SK12→service",
+     "SK25→service",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK15→vergabe",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK34→ordnung",
+     "SK32→personalrat",
+     "SK37→is",
+     "SK20→kat",
+     "SK35→it",
+     "SK17→standesamt",
+     "SK18→auslaender",
+     "SK19→bau",
+     "SK21→lage",
+     "SK41→lage"
+    ],
+    "bilanz": {
+     "summe": 554000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 554000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 27,
+   "zustellungen": 32,
+   "mails": 32
+  },
+  {
+   "id": "D180-leistungen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "leistungen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "triage"
+   },
+   "sitzung": "20261230114004-254w",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 86000,
+     "brutto": 548000,
+     "erstattung": 0,
+     "beimUnternehmen": 548000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK07",
+     "LK08",
+     "LK09",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK13",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK23",
+     "LK24",
+     "LK25",
+     "LK26",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK24→recht",
+     "SK43→kaemmerei",
+     "SK12→service",
+     "SK25→service",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK15→vergabe",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK34→ordnung",
+     "SK32→personalrat",
+     "SK37→is",
+     "SK20→kat",
+     "SK35→it",
+     "SK17→standesamt",
+     "SK18→auslaender",
+     "SK19→bau",
+     "SK21→lage",
+     "SK41→lage"
+    ],
+    "bilanz": {
+     "summe": 548000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 548000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 27,
+   "zustellungen": 32,
+   "mails": 32
+  },
+  {
+   "id": "D180-ressourcen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "ressourcen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "teil",
+    "W3": "rahmen",
+    "W4": "nacharbeit",
+    "W5": "fach"
+   },
+   "sitzung": "20261230114004-rq6k",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 83000,
+     "brutto": 545000,
+     "erstattung": 0,
+     "beimUnternehmen": 545000,
+     "posten": [
+      "w1-kontingent",
+      "w2-teil",
+      "w3-rahmen",
+      "w4-nacharbeit",
+      "w5-fach"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK07",
+     "LK08",
+     "LK09",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK13",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK23",
+     "LK24",
+     "LK25",
+     "LK26",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK24→recht",
+     "SK43→kaemmerei",
+     "SK12→service",
+     "SK25→service",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK29→vergabe",
+     "SK15→vergabe",
+     "SK14→personal",
+     "SK34→ordnung",
+     "SK32→personalrat",
+     "SK37→is",
+     "SK20→kat",
+     "SK35→it",
+     "SK17→standesamt",
+     "SK18→auslaender",
+     "SK19→bau",
+     "SK21→lage",
+     "SK41→lage"
+    ],
+    "bilanz": {
+     "summe": 545000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 545000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 27,
+   "zustellungen": 32,
+   "mails": 32
+  },
+  {
+   "id": "D180-vertrauen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "vertrauen",
+   "entscheidungen": {
+    "W1": "kontingent",
+    "W2": "gesamt",
+    "W3": "modul",
+    "W4": "schichten",
+    "W5": "triage"
+   },
+   "sitzung": "20261230114005-rjd9",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 462000,
+     "extra": 159000,
+     "brutto": 621000,
+     "erstattung": 0,
+     "beimUnternehmen": 621000,
+     "posten": [
+      "w1-kontingent",
+      "w2-gesamt",
+      "w3-modul",
+      "w4-schichten",
+      "w5-triage"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK11",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK07",
+     "LK08",
+     "LK09",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK13",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK23",
+     "LK24",
+     "LK25",
+     "LK26",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK01→gebaeude",
+     "SK03→organisation",
+     "SK02→stab",
+     "SK04→it",
+     "SK05→sozial",
+     "SK06→recht",
+     "SK07→kaemmerei",
+     "SK08→presse",
+     "SK09→personalrat",
+     "SK10→datenschutz",
+     "SK13→buerger",
+     "SK22→sozial",
+     "SK23→kaemmerei",
+     "SK24→recht",
+     "SK44→kaemmerei",
+     "SK12→service",
+     "SK25→service",
+     "SK26→sozial",
+     "SK31→stab",
+     "SK15→vergabe",
+     "SK28→kaemmerei",
+     "SK14→personal",
+     "SK34→ordnung",
+     "SK32→personalrat",
+     "SK37→is",
+     "SK20→kat",
+     "SK36→datenschutz",
+     "SK17→standesamt",
+     "SK18→auslaender",
+     "SK19→bau",
+     "SK21→lage",
+     "SK41→lage"
+    ],
+    "bilanz": {
+     "summe": 621000,
+     "versicherung": 0,
+     "versicherungText": "Unbestätigte Erstattung: nicht eingerechnet",
+     "versicherungErlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt.",
+     "eigenanteil": 621000,
+     "jahreshaushalt": 310000000
+    }
+   },
+   "lagen": 27,
+   "zustellungen": 32,
+   "mails": 32
+  }
+ ]
+}

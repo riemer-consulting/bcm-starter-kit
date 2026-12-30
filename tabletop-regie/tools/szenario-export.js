@@ -18,7 +18,7 @@ const fakten = require('./faktenblatt')[s.id] || [];
 w(`# ${s.title} – vollständiges Drehbuch`, '', `*${s.subtitle}*  `, `Stand: ${new Date().toISOString().slice(0, 10)} · automatisch erzeugt mit \`tools/szenario-export.js\` aus \`${path.basename(FILE)}\` (Drehbuch-ID \`${s.id}\`). Alle Inhalte sind fiktiv. Beträge und Fristen sind Szenarioannahmen, keine Rechts- oder Versicherungsauskunft.`, '',
   '**Inhalt:** Teil B Faktenblatt und Zeitleiste · Teil C Szenario vollständig (Begrüßung, Regeln, Rollen, Lagekarten, vertrauliche Karten, Entscheidungen, Schwerpunkte, Überraschungen, Abschluss mit Rechnung, Debriefing) · Teil D Ablauf je Übungsdauer', '', '---', '');
 w('## Teil B – Faktenblatt und Zeitleiste', '', 'Diese Eckdaten gelten für alle Karten. Alles, was davon abweicht, ist ein Widerspruch.', '', '| Eckdatum | Wert |', '|---|---|',
-  '| Unternehmen | ' + s.company.name + ' (fiktiv), ' + s.company.facts + ' |', ...(s.company.produkte ? ['| Produkte und Leistungen | ' + s.company.produkte + ' |'] : []),
+  (s.nachspiel.jahreshaushalt ? '| Verwaltung | ' + s.company.name + ', ' : '| Unternehmen | ' + s.company.name + ' (fiktiv), ') + s.company.facts + ' |', ...(s.company.produkte ? ['| Produkte und Leistungen | ' + s.company.produkte + ' |'] : []),
   ...fakten.map(([k, v]) => `| ${k} | ${v} |`), '');
 w('### Zeitleiste der Lagekarten (Reihenfolge im vollständigen Drehbuch)', '', '| Minute | ID | Simulationszeit | Titel | Station | Priorität |', '|---:|---|---|---|---|---:|');
 s.lagekarten.slice().sort((a, b) => a.minuteOffset - b.minuteOffset).forEach(l => w(`| ${l.minuteOffset} | ${l.id} | ${l.simZeit} | ${l.titel} | ${AKT[l.akt]} | ${l.prioritaet} |`));
@@ -26,7 +26,7 @@ w('', 'Priorität 1 = in jeder Übungsdauer enthalten.', '', '---', '');
 
 w('## Teil C – Das Szenario vollständig', '',
 `**Titel:** ${s.title}  `, `**Untertitel:** ${s.subtitle}  `,
-`**Unternehmen (fiktiv):** ${s.company.name} – ${s.company.facts}  `,
+`**${s.nachspiel.jahreshaushalt ? "Verwaltung" : "Unternehmen"} (fiktiv):** ${s.company.name} – ${s.company.facts}  `,
 `**Schwierigkeit:** ${s.difficulty} · **Teilnehmende:** ${s.recommendedParticipants.min}–${s.recommendedParticipants.max} (Referenz ${s.recommendedParticipants.reference})`, '');
 w('### Begrüßung (vorgelesen)', '', mf.begruessung, '', '### Eröffnung (vorgelesen und auf der Bühne)', '', mf.eroeffnungstext, '');
 w('### Spielregeln', '', ...mf.spielregeln.map(x => '- ' + x), '', '### Moderationsregel', '', mf.moderationsregel, '');
@@ -104,7 +104,7 @@ w('### Abschluss: „' + n.titel + '“', '', n.einleitung, '', '**Nacharbeiten:
   '**Zusätzliche Posten, je nach Entscheidung in der Übung:**', '', '| Frage an die Moderation | Posten | Betrag | Rechenweg |', '|---|---|---:|---|',
   ...(n.optionalePosten || []).map(o => `| ${o.frage} | ${o.posten} | ${eur(o.betrag)} | ${(o.herleitung || '–').replace(/\|/g, '/')} |`), '',
   `**Versicherung:** ${n.versicherung.text}: − ${eur(n.versicherung.betrag)}  `, n.versicherung.erlaeuterung ? `*${n.versicherung.erlaeuterung}*  ` : '',
-  `**Jahresumsatz:** ${eur(n.jahresumsatz)} · **Umsatzrendite:** ${Math.round(n.umsatzrendite * 100)} %`, '',
+  n.jahreshaushalt ? `**Jahreshaushalt:** ${eur(n.jahreshaushalt)}` : `**Jahresumsatz:** ${eur(n.jahresumsatz)} · **Umsatzrendite:** ${Math.round(n.umsatzrendite * 100)} %`, '',
   `**Fazit:** ${n.fazit}`, '', n.hinweis ? `*${n.hinweis}*` : '', '');
 
 w('### Debriefing', '', '**Kurze Runde vor dem Debriefing:**', '', ...mf.abschlussfragenVorDebrief.map(x => '- ' + x), '', '**Debriefing-Fragen:**', '', ...mf.debriefingFragen.map(x => '- ' + x), '');

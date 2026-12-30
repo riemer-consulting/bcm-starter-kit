@@ -326,13 +326,16 @@ function renderFinale(f) {
         (letzter && letzter.bcmHebel ? `<div class="fin-hebel"><b>Was vorher geholfen hätte:</b> ${escapeHtml(letzter.bcmHebel)}</div>` : '');
     } else {
       const b = f.bilanz;
-      unten = `<div class="fin-stat"><div class="k">Gesamtschaden</div><div class="v">${euro(b.summe)}</div></div>
+      unten = `<div class="fin-stat"><div class="k">${b.jahreshaushalt ? "Zusätzliche Modellaufwendungen" : "Gesamtschaden"}</div><div class="v">${euro(b.summe)}</div></div>
         <div class="fin-stat"><div class="k">${escapeHtml(b.versicherungText || 'Versicherung')}</div><div class="v">− ${euro(b.versicherung)}</div></div>
-        <div class="fin-stat eigen"><div class="k">${b.versicherung ? 'Bleibt beim Unternehmen – wenn die Versicherung wie angenommen zahlt' : 'Bleibt beim Unternehmen'}</div><div class="v rot">${euro(b.eigenanteil)}</div></div>
+        <div class="fin-stat eigen"><div class="k">${b.jahreshaushalt ? 'Im Haushalt zu berücksichtigen' : b.versicherung ? 'Bleibt beim Unternehmen – wenn die Versicherung wie angenommen zahlt' : 'Bleibt beim Unternehmen'}</div><div class="v rot">${euro(b.eigenanteil)}</div></div>
         ${b.versicherungErlaeuterung ? `<div style="color:var(--muted);font-size:14px;margin-top:8px;max-width:520px;">${escapeHtml(b.versicherungErlaeuterung)}</div>` : ''}`;
     }
     const tabelle = `<table class="fin-tabelle">${rows}</table>`;
-    if (f.phase === 'aha' && f.aha) {
+    if (f.phase === 'aha' && f.aha && f.aha.jahreshaushalt) {
+      const a = f.aha;
+      body = `<div class="fin-kicker">Einordnung in den Jahreshaushalt</div><div class="fin-aha"><div class="fin-aha-zahl">${euro(a.eigenanteil)}</div><div class="fin-aha-text">zusätzliche Modellaufwendungen von ${euro(a.jahreshaushalt)} jährlichen Haushaltsaufwendungen (${(a.anteilJahreshaushalt * 100).toLocaleString('de-DE', {maximumFractionDigits: 2})} %). Dies ist keine Deckungszusage.</div></div>`;
+    } else if (f.phase === 'aha' && f.aha) {
       const a = f.aha;
       body = `<div class="fin-kicker">Was das wirklich bedeutet</div>
         <div class="fin-aha">

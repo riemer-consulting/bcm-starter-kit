@@ -442,7 +442,7 @@ function renderFinaleCard(s) {
       </label>`).join('')
     : '';
   const r = f.rechnung || {};
-  const summary = `<p class="muted">Rechnung aktuell: Schaden ${euro(r.summe || 0)}, angenommene Erstattung ${euro(r.versicherung || 0)}, bleibt beim Unternehmen <b>${euro(r.eigenanteil || 0)}</b>` +
+  const summary = `<p class="muted">Rechnung aktuell: ${r.jahreshaushalt ? "Modellaufwendungen" : "Schaden"} ${euro(r.summe || 0)}, angenommene Erstattung ${euro(r.versicherung || 0)}, ${r.jahreshaushalt ? "Haushaltswirkung" : "bleibt beim Unternehmen"} <b>${euro(r.eigenanteil || 0)}</b>` +
     (r.anteilJahresgewinn ? ` (${Math.round(r.anteilJahresgewinn * 100)} % des Jahresgewinns)` : '') + '.</p>';
   document.getElementById('m-finale-body').innerHTML = aktiv
     ? `<p><b>Schritt ${f.step} von ${f.steps}</b> – auf der Bühne: ${escapeHtml(stepText(f.view))}</p>` +
@@ -463,7 +463,7 @@ function stepText(v) {
     case 'nacharbeiten': return `Nacharbeiten (${v.nacharbeiten.length} von ${v.nacharbeitenGesamt})`;
     case 'rechnung': return `Rechnung (${v.posten.length} von ${v.postenGesamt} Posten, Zwischensumme ${euro(v.laufendeSumme)})`;
     case 'bilanz': return 'Bilanz: Schaden, Versicherung, Eigenanteil';
-    case 'aha': return 'Anteil am Jahresgewinn und nötiger Zusatzumsatz';
+    case 'aha': return v.aha && v.aha.jahreshaushalt ? 'Einordnung in den Jahreshaushalt' : 'Anteil am Jahresgewinn und nötiger Zusatzumsatz';
     case 'fazit': return 'Fazit';
     default: return v.phase;
   }

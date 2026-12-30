@@ -106,9 +106,9 @@ w('');
 const W = s.weichen || [];
 if (W.length) {
   const n = s.nachspiel; const basis = n.rechnung.reduce((a, p) => a + p.betrag, 0);
-  const jg = n.jahresumsatz * n.umsatzrendite;
+  const jg = n.jahreshaushalt || n.jahresumsatz * n.umsatzrendite;
   w(`## Alle ${2 ** W.length} Kombinationen der Entscheidungen`, '', 'Für jede Kombination: welche Lagen einen Zusatzsatz oder eine andere Krisen-Info bekommen, welche vertraulichen Folgekarten wo kommen, welche Posten die Rechnung bekommt. Prüfregeln: jede Folge liegt zeitlich nach ihrer Entscheidung, jede Folgekarte ist als „nur nach Entscheidung“ markiert, jeder Posten existiert, Rechnung = Grundschaden + Posten.', '',
-    `| Nr. | ${W.map(x => x.id).join(' | ')} | Zusatzsätze / Krisen-Infos | Folgekarten | Zusatzposten | Brutto | beim Unternehmen (mit angenommener Erstattung) | ohne Erstattung (% Jahresgewinn) | Regelprüfung |`, `|---:|${W.map(() => '---').join('|')}|---|---|---|---:|---:|---:|---|`);
+    `| Nr. | ${W.map(x => x.id).join(' | ')} | Zusatzsätze / Krisen-Infos | Folgekarten | Zusatzposten | Brutto | ${n.jahreshaushalt ? "Haushaltswirkung" : "beim Unternehmen (mit angenommener Erstattung)"} | ohne Erstattung (% ${n.jahreshaushalt ? "Jahreshaushalt" : "Jahresgewinn"}) | Regelprüfung |`, `|---:|${W.map(() => '---').join('|')}|---|---|---|---:|---:|---:|---|`);
   let min = Infinity, max = 0;
   for (let mask = 0; mask < 2 ** W.length; mask++) {
     const wahl = W.map((wc, i) => wc.optionen[(mask >> (W.length - 1 - i)) & 1]);
@@ -128,9 +128,9 @@ if (W.length) {
     const eigen = brutto - Math.min(brutto, n.versicherung ? n.versicherung.betrag : 0);
     min = Math.min(min, eigen); max = Math.max(max, eigen);
     if (probleme.length) fehler.push(`Kombination ${mask + 1}: ${probleme.join(', ')}`);
-    w(`| ${mask + 1} | ${wahl.map(o => o.id).join(' | ')} | ${zus.join(', ') || '–'} | ${karten.join(', ') || '–'} | ${posten.map(p => eur(p.betrag)).join(' + ') || '–'} | ${eur(brutto)} | ${eur(eigen)} | ${Math.round(brutto / jg * 100)} % | ${probleme.join('; ') || 'ok'} |`);
+    w(`| ${mask + 1} | ${wahl.map(o => o.id).join(' | ')} | ${zus.join(', ') || '–'} | ${karten.join(', ') || '–'} | ${posten.map(p => eur(p.betrag)).join(' + ') || '–'} | ${eur(brutto)} | ${eur(eigen)} | ${n.jahreshaushalt ? Math.round(brutto / jg * 10000) / 100 : Math.round(brutto / jg * 100)} % | ${probleme.join('; ') || 'ok'} |`);
   }
-  w('', `* = ersetzt die Krisen-Info dieser Lage. Grundschaden ${eur(basis)}; ${n.versicherung ? `modellierte Erstattung ${eur(n.versicherung.betrag)} (Modellannahme)` : 'keine Erstattung'}; Jahresgewinn ${eur(jg)}. Spanne beim Unternehmen: ${eur(min)} bis ${eur(max)}.`, '');
+  w('', `* = ersetzt die Krisen-Info dieser Lage. ${n.jahreshaushalt ? "Grundaufwand" : "Grundschaden"} ${eur(basis)}; ${n.versicherung ? `modellierte Erstattung ${eur(n.versicherung.betrag)} (Modellannahme)` : 'keine Erstattung'}; ${n.jahreshaushalt ? "Jahreshaushalt" : "Jahresgewinn"} ${eur(jg)}. Spanne ${n.jahreshaushalt ? "Haushaltswirkung" : "beim Unternehmen"}: ${eur(min)} bis ${eur(max)}.`, '');
   w('### Entscheidungen im Überblick', '');
   W.forEach(wc => { w(`**${wc.id} – ${wc.frage}** (bei ${wc.lagekarten.join(' bzw. ')}, ${lk(wc.lagekarten[0]).simZeit})  `);
     if (wc.hinweis) w(`*Moderation:* ${wc.hinweis}  `);

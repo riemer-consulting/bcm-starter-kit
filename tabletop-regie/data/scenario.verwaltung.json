@@ -1,0 +1,2521 @@
+{
+  "id": "duennwerder-verwaltung",
+  "title": "Das Rathaus bleibt zu",
+  "subtitle": "Sieben Tage zwischen Auszahlungsfrist, Amtspflicht und Vertrauen",
+  "company": {
+    "name": "Stadt Dünnwerder (fiktiv)",
+    "facts": "Kreisfreie Stadt · 92.000 Einwohner · 1.150 Beschäftigte · 310 Mio. € jährliche Haushaltsaufwendungen",
+    "produkte": "Bürgerdienste, Standesamt, Sozialhilfe, Ausländerbehörde, Zulassung, Bauaufsicht, Ordnung und Gefahrenabwehr. Vier Nebenstellen; zentraler IT-Verbund für sechs Kommunen. Alle Namen, Zahlen und Rechtsannahmen sind fiktive Übungsannahmen nach niedersächsischem Modell."
+  },
+  "difficulty": "mittel",
+  "recommendedParticipants": {
+    "min": 5,
+    "reference": 18,
+    "max": 22
+  },
+  "timing": {
+    "mode": "authored",
+    "referenceGroupSize": 18,
+    "note": "90 Minuten Zieldauer einschließlich eingeplantem Abschluss, zusätzlich 20 Minuten Debriefing und 10 Minuten Puffer; Kurzformate nur für Prioritäten."
+  },
+  "debriefMinutes": 12,
+  "roles": [
+    {
+      "id": "stab",
+      "funktion": "Verwaltungsvorstand / Krisenstabsleitung",
+      "group": "fuehrung",
+      "ebene": "krisenstab",
+      "beschreibung": "Leitet die Verwaltungsorganisation, klärt Vertretung und zuständige Organe; kein Ersatz für gesetzliche Zuständigkeiten."
+    },
+    {
+      "id": "organisation",
+      "funktion": "Hauptamt und Organisation",
+      "group": "fuehrung",
+      "ebene": "krisenstab",
+      "beschreibung": "Koordiniert Ersatzarbeitsplätze, Dienstbetrieb und Delegation."
+    },
+    {
+      "id": "sozial",
+      "funktion": "Sozialamt",
+      "group": "leistungen",
+      "ebene": "krisenstab",
+      "beschreibung": "Sichert existenzsichernde Leistungen; prüft Einzelfälle und Auszahlung."
+    },
+    {
+      "id": "it",
+      "funktion": "IT-Koordination",
+      "group": "technik",
+      "ebene": "krisenstab",
+      "beschreibung": "Verbindet Verwaltung und gemeinsamen IT-Verbund; organisiert sichere Zugänge."
+    },
+    {
+      "id": "recht",
+      "funktion": "Rechtsamt",
+      "group": "recht",
+      "ebene": "krisenstab",
+      "beschreibung": "Prüft Zuständigkeit und Rechtsgrundlagen; arbeitet unter Unsicherheit."
+    },
+    {
+      "id": "kaemmerei",
+      "funktion": "Kämmerei",
+      "group": "finanzen",
+      "ebene": "krisenstab",
+      "beschreibung": "Prüft Deckung, Liquidität, Zuständigkeit und Zahlungsfreigaben."
+    },
+    {
+      "id": "presse",
+      "funktion": "Pressestelle",
+      "group": "kommunikation",
+      "ebene": "verteilung",
+      "beschreibung": "Kommuniziert bestätigte Fakten, Updatezeiten und Hilfsangebote."
+    },
+    {
+      "id": "personalrat",
+      "funktion": "Personalrat",
+      "group": "personal",
+      "ebene": "krisenstab",
+      "beschreibung": "Vertritt Beschäftigteninteressen und wirkt an tragfähigen Notdienstregelungen mit; eigenständige Rolle."
+    },
+    {
+      "id": "datenschutz",
+      "funktion": "Behördlicher Datenschutz",
+      "group": "sicherheit",
+      "ebene": "krisenstab",
+      "beschreibung": "Berät unabhängig zu Datenminimierung, Verletzungen und Meldepflichten."
+    },
+    {
+      "id": "gebaeude",
+      "funktion": "Gebäudemanagement",
+      "group": "technik",
+      "ebene": "eingang",
+      "beschreibung": "Sammelt Befunde; koordiniert fachkundige Freigabe und sichere Räume."
+    },
+    {
+      "id": "buerger",
+      "funktion": "Bürgeramt",
+      "group": "leistungen",
+      "ebene": "krisenstab",
+      "beschreibung": "Priorisiert dringende Melde-, Ausweis- und Zulassungsanliegen."
+    },
+    {
+      "id": "personal",
+      "funktion": "Personalamt",
+      "group": "personal",
+      "ebene": "krisenstab",
+      "beschreibung": "Organisiert Arbeitszeit, Vertretung, Erholung und Betreuung."
+    },
+    {
+      "id": "vergabe",
+      "funktion": "Vergabestelle",
+      "group": "finanzen",
+      "ebene": "krisenstab",
+      "beschreibung": "Prüft Beschaffungsweg, Befristung, Dokumentation und Wettbewerb."
+    },
+    {
+      "id": "is",
+      "funktion": "Informationssicherheit",
+      "group": "sicherheit",
+      "ebene": "krisenstab",
+      "beschreibung": "Bewertet Risiken, sichere Notarbeitsplätze und Vorfallmanagement."
+    },
+    {
+      "id": "service",
+      "funktion": "Bürgertelefon",
+      "group": "kommunikation",
+      "ebene": "eingang",
+      "beschreibung": "Bündelt Anliegen, verteilt bestätigte Hinweise, erkennt Härtefälle."
+    },
+    {
+      "id": "ordnung",
+      "funktion": "Ordnungsamt",
+      "group": "leistungen",
+      "ebene": "krisenstab",
+      "beschreibung": "Hält unaufschiebbare Aufgaben der Gefahrenabwehr erreichbar."
+    },
+    {
+      "id": "standesamt",
+      "funktion": "Standesamt",
+      "group": "leistungen",
+      "ebene": "krisenstab",
+      "beschreibung": "Priorisiert dringende Beurkundungen und Erreichbarkeit."
+    },
+    {
+      "id": "auslaender",
+      "funktion": "Ausländerbehörde",
+      "group": "leistungen",
+      "ebene": "krisenstab",
+      "beschreibung": "Unterscheidet dringende Nachweise und Fristfälle von Routine."
+    },
+    {
+      "id": "bau",
+      "funktion": "Bauaufsicht",
+      "group": "leistungen",
+      "ebene": "krisenstab",
+      "beschreibung": "Sichert Gefahrenfälle und dokumentiert Fristfälle."
+    },
+    {
+      "id": "kat",
+      "funktion": "Verbindung Katastrophenschutz",
+      "group": "lage",
+      "ebene": "eingang",
+      "beschreibung": "Hält Schnittstelle zur getrennten Gefahrenabwehrorganisation; keine Doppelbelegung ihrer Mittel."
+    },
+    {
+      "id": "lage",
+      "funktion": "Lage und Dokumentation / BCM",
+      "group": "lage",
+      "ebene": "krisenstab",
+      "beschreibung": "Führt Lagebild, Entscheidungen, Fristen, Ansprechpartner und Übergaben."
+    }
+  ],
+  "roleGroups": [
+    {
+      "key": "fuehrung",
+      "label": "Führung",
+      "members": [
+        "stab",
+        "organisation"
+      ]
+    },
+    {
+      "key": "leistungen",
+      "label": "Fachleistungen",
+      "members": [
+        "sozial",
+        "buerger",
+        "ordnung",
+        "standesamt",
+        "auslaender",
+        "bau"
+      ]
+    },
+    {
+      "key": "technik",
+      "label": "Infrastruktur",
+      "members": [
+        "it",
+        "gebaeude"
+      ]
+    },
+    {
+      "key": "recht",
+      "label": "Recht",
+      "members": [
+        "recht"
+      ]
+    },
+    {
+      "key": "finanzen",
+      "label": "Finanzen",
+      "members": [
+        "kaemmerei",
+        "vergabe"
+      ]
+    },
+    {
+      "key": "kommunikation",
+      "label": "Kommunikation",
+      "members": [
+        "presse",
+        "service"
+      ]
+    },
+    {
+      "key": "personal",
+      "label": "Personal",
+      "members": [
+        "personalrat",
+        "personal"
+      ]
+    },
+    {
+      "key": "sicherheit",
+      "label": "Sicherheit",
+      "members": [
+        "datenschutz",
+        "is"
+      ]
+    },
+    {
+      "key": "lage",
+      "label": "Lage und Schnittstellen",
+      "members": [
+        "kat",
+        "lage"
+      ]
+    }
+  ],
+  "standardablauf": {
+    "readingMinutes": 1,
+    "perRoleSeconds": 20,
+    "maxDecisionMinutes": 4,
+    "speakingOrder": [
+      "fuehrung",
+      "leistungen",
+      "technik",
+      "recht",
+      "finanzen",
+      "kommunikation",
+      "personal",
+      "sicherheit",
+      "lage"
+    ],
+    "vorbotenMinuten": 3,
+    "rollenPrioritaet": [
+      "stab",
+      "organisation",
+      "sozial",
+      "it",
+      "recht",
+      "kaemmerei",
+      "presse",
+      "personalrat",
+      "datenschutz",
+      "gebaeude",
+      "buerger",
+      "personal",
+      "vergabe",
+      "is",
+      "service",
+      "ordnung",
+      "standesamt",
+      "auslaender",
+      "bau",
+      "kat",
+      "lage"
+    ]
+  },
+  "moderationsleitfaden": {
+    "begruessung": "Willkommen in Dünnwerder. Wir spielen eine fiktive Verwaltungswoche. Alle Zahlen, Rechts-, Arbeitszeit- und Zuständigkeitsaussagen sind Übungsannahmen, keine Beratung. Entscheidungen sind keine Prüfungsfragen: Haltet Zuständigkeit, Freigabe, Zeitpunkt und Begründung fest.",
+    "eroeffnungstext": "Montag, 16 Uhr, zwei Tage vor dem Monatsersten. Das Rathaus mit 480 Arbeitsplätzen beherbergt zentrale Fachämter und die Kasse. Vier Nebenstellen arbeiten weiter. Der gemeinsame IT-Verbund für sechs Kommunen betreibt die Fachverfahren. Die vorbereitete Auszahlung an 1.240 Haushalte mit laufender Grundsicherung im Alter und bei Erwerbsminderung (SGB XII; Übungsannahme, nicht Jobcenter) muss Dienstag bis 15 Uhr bei der Bank eingehen. Sieben Tage liegen vor uns.",
+    "spielregeln": [
+      "Nur die eigene Funktion vertreten; Ersatzempfänger erhalten Informationen, nicht automatisch Entscheidungskompetenz.",
+      "Meldungen bestätigen, Unsicherheit ausdrücklich markieren.",
+      "Je Lage: Risiken, Maßnahmen, Zuständigkeit, Bedarf und nächsten Kontrollzeitpunkt nennen.",
+      "Entscheidungen nur im zulässigen Rahmen der Übungsannahmen; rechtliche Fragen als Prüfauftrag dokumentieren.",
+      "Keine echten Daten, Kontakte oder E-Mails verwenden. Bei echtem Notfall sofort abbrechen."
+    ],
+    "moderationsregel": "Zeit begrenzen, keine Rechtsprüfung am Tisch simulieren. Fragen: Wer darf, wer kann, was ist das nächste Ziel? Bei Unsicherheit rechtliche Prüfung beauftragen und sichere Zwischenlösung wählen.",
+    "debriefingFragen": [
+      "Welche Aufgaben waren zeitkritisch, und nach welchen Kriterien?",
+      "Wer konnte wirklich verbindlich entscheiden, wer musste eingebunden werden?",
+      "Welche Entscheidungen hätten die Menschen getroffen, die nicht am Tisch saßen?",
+      "Wie wurden Datenschutz und Verfügbarkeit gleichzeitig gesichert?",
+      "Wie half der Personalrat, Ausdauer sicherzustellen?",
+      "Wo war die Abhängigkeit vom IT-Verbund nicht beherrscht?",
+      "Was muss vor dem nächsten Monatsersten geübt werden? Drei Maßnahmen mit Verantwortung, Priorität und Termin."
+    ],
+    "abschlussfragenVorDebrief": [
+      "Welche Betroffenen warten noch?",
+      "Welche Zusagen sind offen?",
+      "Welche Entscheidung muss in das zuständige Gremium?"
+    ],
+    "highlightHinweis": "Nicht die Sanierung ist das Zentrum, sondern die knappen sicheren Arbeitsplätze und die existenzsichernden Zahlungen.",
+    "idleMedia": {
+      "type": "image",
+      "src": "/media/verwaltung/idle.png"
+    }
+  },
+  "lagekarten": [
+    {
+      "id": "LK01",
+      "nr": 1,
+      "simZeit": "Montag 17:20 Uhr",
+      "titel": "Ein feuchter Fleck",
+      "minuteOffset": 0,
+      "diskussionMinuten": 1,
+      "akt": "vorboten",
+      "prioritaet": 2,
+      "text": "Der Hausdienst bemerkt Feuchtigkeit im Flur neben dem Sozialamt. Der Boden ist noch trocken. Eine Meldung an die Gebäude-Rufbereitschaft ist erfasst.",
+      "aufgabe": [
+        "Wer nimmt die Meldung entgegen? Was muss überprüft werden?"
+      ],
+      "zustaendig": [
+        "gebaeude",
+        "organisation"
+      ],
+      "moderatorHinweis": "Ruhig beginnen. Wann eskaliert ein Facility-Ticket?",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk01.png",
+        "caption": "Synthetische Übungsvisualisierung · Ein feuchter Fleck"
+      }
+    },
+    {
+      "id": "LK02",
+      "nr": 2,
+      "simZeit": "Montag 21:40 Uhr",
+      "titel": "Die Nachtmeldung",
+      "minuteOffset": 6,
+      "diskussionMinuten": 1,
+      "akt": "vorboten",
+      "prioritaet": 3,
+      "text": "Ein Sensor meldet Wasser im Installationsschacht. Die Rufbereitschaft sperrt den betroffenen Bereich; der Ursprung ist noch unklar.",
+      "aufgabe": [
+        "Wer übernimmt die Bereitschaft? Welche Nachweise sind verfügbar?"
+      ],
+      "zustaendig": [
+        "gebaeude",
+        "it",
+        "lage"
+      ],
+      "moderatorHinweis": "Keine technischen Details. Dokumentation und Rückruf.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk02.png",
+        "caption": "Synthetische Übungsvisualisierung · Die Nachtmeldung"
+      }
+    },
+    {
+      "id": "LK03",
+      "nr": 3,
+      "simZeit": "Dienstag 06:10 Uhr",
+      "titel": "Vor der ersten Öffnung",
+      "minuteOffset": 12,
+      "diskussionMinuten": 2,
+      "akt": "vorboten",
+      "prioritaet": 1,
+      "text": "Ein Rohrbruch hat mehrere Etagen betroffen. Fachleute melden Verdacht auf belastetes Baumaterial in beschädigten Decken. Das Rathaus wird vorsorglich nicht geöffnet. Es gibt keine Hinweise auf Verletzte. Nebenstellen und IT-Rechenzentren sind nicht betroffen.",
+      "aufgabe": [
+        "Wer aktiviert die Krisenorganisation? Wie erreicht ihr Beschäftigte und Publikum?"
+      ],
+      "zustaendig": [
+        "stab",
+        "organisation",
+        "gebaeude"
+      ],
+      "moderatorHinweis": "Keine Betretungsfreigabe erteilen. BCM-Start und Stellvertretung festhalten.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk03.png",
+        "caption": "Synthetische Übungsvisualisierung · Vor der ersten Öffnung"
+      }
+    },
+    {
+      "id": "LK04",
+      "nr": 4,
+      "simZeit": "Dienstag 07:00 Uhr",
+      "titel": "480 Plätze fehlen",
+      "minuteOffset": 18,
+      "diskussionMinuten": 2,
+      "akt": "ausbruch",
+      "prioritaet": 1,
+      "text": "Fachleute halten das Rathaus bis zur Untersuchung geschlossen. In vier Nebenstellen sind insgesamt 60 sichere zusätzliche Arbeitsplätze verfügbar. Die getrennte Gefahrenabwehrorganisation arbeitet weiter. Der IT-Verbund meldet grünen Betrieb, aber nur insgesamt 40 vorbereitete Zugänge an den 60 Plätzen.",
+      "aufgabe": [
+        "Welche Funktionen werden zuerst arbeitsfähig? Welche Zugänge und Räume sind unverzichtbar?"
+      ],
+      "zustaendig": [
+        "organisation",
+        "it",
+        "sozial",
+        "stab"
+      ],
+      "moderatorHinweis": "W1: erste Zuteilung. Nicht mit regulären Arbeitsplätzen der Nebenstellen verwechseln.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk04.png",
+        "caption": "Synthetische Übungsvisualisierung · 480 Plätze fehlen"
+      },
+      "sprechertext": "Hier ist der IT-Verbund. Eure Verfahren laufen. Wir können zunächst 40 sichere Zugänge bestätigen.",
+      "sound": {
+        "src": "/media/verwaltung/telefon.mp3",
+        "loop": false,
+        "volume": 0.45,
+        "signal": true
+      },
+      "gespraech": {
+        "nachfragen": [
+          "Welche Verfahren und Personen brauchen Priorität?",
+          "Welche Bereitstellungszeiten werden benötigt?"
+        ],
+        "abschluss": "Ich nehme den Bedarf auf; weitere Zugänge erst nach Prüfung.",
+        "gut": "Fakten und Unsicherheiten trennen, Ansprechpartner und nächsten Termin nennen.",
+        "schwach": "Ungeprüfte Zusagen oder vertrauliche Einzelfälle."
+      }
+    },
+    {
+      "id": "LK05",
+      "nr": 5,
+      "simZeit": "Dienstag 08:00 Uhr",
+      "titel": "Die Bankfrist läuft",
+      "minuteOffset": 24,
+      "diskussionMinuten": 1,
+      "akt": "ausbruch",
+      "prioritaet": 2,
+      "text": "Die Kasse hat den Zahlungslauf vorbereitet. Die Liste umfasst 1.240 Haushalte. Vierzig Fälle wurden seit der letzten Freigabe geändert; zwei getrennte Freigaben müssen noch erfolgen. Bankannahme bis 15 Uhr.",
+      "aufgabe": [
+        "Wer prüft und zeichnet? Was tun bei nicht geprüften Fällen?"
+      ],
+      "zustaendig": [
+        "sozial",
+        "kaemmerei",
+        "recht",
+        "it"
+      ],
+      "moderatorHinweis": "Die Bankfrist ist eine Modellannahme. Auf doppelte Auszahlungen achten.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk05.png",
+        "caption": "Synthetische Übungsvisualisierung · Die Bankfrist läuft"
+      }
+    },
+    {
+      "id": "LK06",
+      "nr": 6,
+      "simZeit": "Dienstag 09:00 Uhr",
+      "titel": "Anruf vom IT-Verbund",
+      "minuteOffset": 30,
+      "diskussionMinuten": 1,
+      "akt": "ausbruch",
+      "prioritaet": 2,
+      "text": "Der IT-Verbund kann weitere sichere Zugänge bereitstellen, aber vier der sechs Mitglieder beantragen gleichzeitig Unterstützung. Andere Kommunen sind nicht vom Wasser betroffen; sie haben reguläre Rollout-Termine.",
+      "aufgabe": [
+        "Was fordert ihr mit welcher fachlichen Begründung? Welche Zusage ist belastbar?"
+      ],
+      "zustaendig": [
+        "it",
+        "is",
+        "organisation"
+      ],
+      "moderatorHinweis": "Anruf spielen. Keine technische Störung erfinden.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk06.png",
+        "caption": "Synthetische Übungsvisualisierung · Anruf vom IT-Verbund"
+      },
+      "sprechertext": "Hier ist der IT-Verbund. Eure Verfahren laufen. Wir müssen die knappen Bereitstellungsteams zwischen sechs Mitgliedern koordinieren.",
+      "sound": {
+        "src": "/media/verwaltung/telefon.mp3",
+        "loop": false,
+        "volume": 0.45,
+        "signal": true
+      },
+      "gespraech": {
+        "nachfragen": [
+          "Welche Verfahren und Arbeitsplätze braucht ihr zuerst?",
+          "Bis wann braucht ihr eine belastbare Aussage?"
+        ],
+        "abschluss": "Ich bestätige die Anforderungen schriftlich; einen Termin kann ich erst nach Prüfung nennen.",
+        "gut": "Fakten und Unsicherheiten trennen, Ansprechpartner und nächsten Termin nennen.",
+        "schwach": "Ungeprüfte Zusagen oder vertrauliche Einzelfälle."
+      }
+    },
+    {
+      "id": "LK07",
+      "nr": 7,
+      "simZeit": "Dienstag 10:00 Uhr",
+      "titel": "Die Schlange vor dem Rathaus",
+      "minuteOffset": 36,
+      "diskussionMinuten": 1,
+      "akt": "ausbruch",
+      "prioritaet": 3,
+      "text": "Am Rathaus warten Menschen vor verschlossenen Türen. Ein Hinweis an der Tür nennt nur die Webseite; das Bürgertelefon hat noch keine aktuelle Sprachregelung.",
+      "aufgabe": [
+        "Welche erreichbaren Alternativen werden genannt? Wer kümmert sich um Barrieren?"
+      ],
+      "zustaendig": [
+        "service",
+        "presse",
+        "buerger"
+      ],
+      "moderatorHinweis": "Erreichbarkeit ohne Smartphone und Mehrsprachigkeit ansprechen.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk07.png",
+        "caption": "Synthetische Übungsvisualisierung · Die Schlange vor dem Rathaus"
+      }
+    },
+    {
+      "id": "LK08",
+      "nr": 8,
+      "simZeit": "Dienstag 11:00 Uhr",
+      "titel": "1200 oder 1240?",
+      "minuteOffset": 42,
+      "diskussionMinuten": 2,
+      "akt": "eskalation",
+      "prioritaet": 1,
+      "text": "Die Bank akzeptiert getrennte Zahlungsdateien über den gesicherten Kanal. Für 1.240 Haushalte ist die fiktive Annahmefrist heute 15 Uhr. Für 1.200 Haushalte liegen unveränderte Prüfdaten vor; 40 Änderungen müssen noch abgeglichen werden. Für alle Dateien gelten die üblichen Freigaben (Übungsannahme).",
+      "aufgabe": [
+        "Eine frühere Teildatei oder ein gemeinsamer Lauf nach Abgleich? Wie schützt ihr vor Doppelzahlung?"
+      ],
+      "zustaendig": [
+        "sozial",
+        "kaemmerei",
+        "recht",
+        "it"
+      ],
+      "moderatorHinweis": "W2: keine unkontrollierte Zahlung zulassen. Nur Freigabe- und Zeitstrategie entscheiden.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk08.png",
+        "caption": "Synthetische Übungsvisualisierung · 1200 oder 1240?"
+      }
+    },
+    {
+      "id": "LK09",
+      "nr": 9,
+      "simZeit": "Dienstag 12:00 Uhr",
+      "titel": "Zwei Stimmen im Rathausflur",
+      "minuteOffset": 48,
+      "diskussionMinuten": 1,
+      "akt": "eskalation",
+      "prioritaet": 2,
+      "text": "Im Netz kursiert ein Foto eines nassen Aktenstapels. Niemand weiß, ob lesbare Daten darauf zu erkennen sind. Der Gebäudesachverständige prüft derzeit nur aus sicherem Abstand.",
+      "aufgabe": [
+        "Wer erfasst den Verdacht und prüft Risiken? Welche Aussage kann die Pressestelle treffen?"
+      ],
+      "zustaendig": [
+        "datenschutz",
+        "is",
+        "presse"
+      ],
+      "moderatorHinweis": "Übungsannahme: Auch nachgewiesener Verfügbarkeitsverlust kann eine Datenschutzverletzung sein. Ab Kenntnis unverzüglich bewerten; Meldung möglichst binnen 72 h bei Risiko, ggf. gestuft; bei hohem Risiko Betroffene informieren. Zeitpunkt nicht mit Fotopost gleichsetzen.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk09.png",
+        "caption": "Synthetische Übungsvisualisierung · Zwei Stimmen im Rathausflur"
+      }
+    },
+    {
+      "id": "LK10",
+      "nr": 10,
+      "simZeit": "Dienstag 13:00 Uhr",
+      "titel": "Ein Nachweis für morgen",
+      "minuteOffset": 54,
+      "diskussionMinuten": 1,
+      "akt": "eskalation",
+      "prioritaet": 3,
+      "text": "Bürgeramt und Ausländerbehörde melden Personen, die dringend Identitäts- bzw. Aufenthaltsnachweise für Arbeitsaufnahme benötigen. Die Regeltermine fallen aus.",
+      "aufgabe": [
+        "Welche Dringlichkeitskriterien gelten? Wer entscheidet über zulässige Ersatznachweise?"
+      ],
+      "zustaendig": [
+        "buerger",
+        "auslaender",
+        "recht"
+      ],
+      "moderatorHinweis": "Keine pauschalen Rechtsversprechen; Einzelfallprüfung.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk10.png",
+        "caption": "Synthetische Übungsvisualisierung · Ein Nachweis für morgen"
+      }
+    },
+    {
+      "id": "LK11",
+      "nr": 11,
+      "simZeit": "Dienstag 15:10 Uhr",
+      "titel": "Die Bank hat Rückmeldung",
+      "minuteOffset": 60,
+      "diskussionMinuten": 2,
+      "akt": "eskalation",
+      "prioritaet": 1,
+      "text": "Der Einreichungsschluss ist vorbei. Die Bank bestätigt, für die freigegebenen und übermittelten Datensätze die Verarbeitung zum Monatsersten eingeplant zu haben. Eine Einzelbestätigung liegt noch nicht vor.",
+      "aufgabe": [
+        "Welche Rückmeldung gebt ihr den Haushalten? Wer prüft den Bankstatus und die verbliebenen Fälle?"
+      ],
+      "zustaendig": [
+        "sozial",
+        "kaemmerei",
+        "presse"
+      ],
+      "moderatorHinweis": "W2-Zusatz lesen. Ohne Entscheidung keine Zahl erfinden.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk11.png",
+        "caption": "Synthetische Übungsvisualisierung · Die Bank hat Rückmeldung"
+      }
+    },
+    {
+      "id": "LK12",
+      "nr": 12,
+      "simZeit": "Mittwoch 08:00 Uhr",
+      "titel": "Das Bürgertelefon ist überlastet",
+      "minuteOffset": 66,
+      "diskussionMinuten": 1,
+      "akt": "eskalation",
+      "prioritaet": 2,
+      "text": "Der Kontaktkanal bleibt erreichbar, aber die Warteschlange steigt. Mehrere Menschen fragen nach Zahlungen. Die Mitarbeitenden kennen die Einzelstatus nicht.",
+      "aufgabe": [
+        "Wie werden Härtefälle erkannt und vertraulich weitergeleitet?"
+      ],
+      "zustaendig": [
+        "service",
+        "sozial",
+        "presse"
+      ],
+      "moderatorHinweis": "Nicht die Hotline mit Falldaten überlasten.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk12.png",
+        "caption": "Synthetische Übungsvisualisierung · Das Bürgertelefon ist überlastet"
+      }
+    },
+    {
+      "id": "LK13",
+      "nr": 13,
+      "simZeit": "Mittwoch 09:30 Uhr",
+      "titel": "Ein Rechtsbehelf liegt in der Post",
+      "minuteOffset": 72,
+      "diskussionMinuten": 1,
+      "akt": "eskalation",
+      "prioritaet": 3,
+      "text": "Ein fristbezogener Brief wurde an der Nebenstelle abgegeben. Der normale Posteingang ist im Rathaus. Der Eingang ist mit Datum quittiert.",
+      "aufgabe": [
+        "Wie sichert ihr Eingänge und Fristen? Wer prüft die Rechtswirkung?"
+      ],
+      "zustaendig": [
+        "recht",
+        "lage",
+        "bau"
+      ],
+      "moderatorHinweis": "Keine automatische Fristverlängerung behaupten.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk13.png",
+        "caption": "Synthetische Übungsvisualisierung · Ein Rechtsbehelf liegt in der Post"
+      }
+    },
+    {
+      "id": "LK14",
+      "nr": 14,
+      "simZeit": "Mittwoch 11:00 Uhr",
+      "titel": "Ein Angebot für vier Wochen",
+      "minuteOffset": 78,
+      "diskussionMinuten": 2,
+      "akt": "hoehepunkt",
+      "prioritaet": 1,
+      "text": "Ein Anbieter bietet befristete, abschließbare Modulbüros für 80 Arbeitsplätze an. Nutzung nach Prüfung ab Freitag möglich. Ein Rahmenvertrag ermöglicht alternativ 35 zusätzliche Plätze ab Donnerstag. Die Kämmerei prüft Deckung und Vergabeweg. Der Hauptausschuss erwartet eine Entscheidungsvorlage und die Fraktionen einen Zeitplan.",
+      "aufgabe": [
+        "Modulbüros oder kleinere Rahmenvertragslösung? Was muss vor Bestellung geklärt sein?"
+      ],
+      "zustaendig": [
+        "kaemmerei",
+        "vergabe",
+        "recht",
+        "organisation",
+        "gebaeude"
+      ],
+      "moderatorHinweis": "W3: beide Wege nur bei bestätigter Zuständigkeit, Deckung und zulässigem Verfahren.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk14.png",
+        "caption": "Synthetische Übungsvisualisierung · Ein Angebot für vier Wochen"
+      }
+    },
+    {
+      "id": "LK15",
+      "nr": 15,
+      "simZeit": "Mittwoch 14:00 Uhr",
+      "titel": "Der Hauptausschuss fragt",
+      "minuteOffset": 84,
+      "diskussionMinuten": 1,
+      "akt": "hoehepunkt",
+      "prioritaet": 2,
+      "text": "Der Hauptausschuss bittet um kurzfristige Vorlage der Alternativen, Mittelbedarf und Lagebild. Fraktionen fordern verlässliche Öffnungstermine.",
+      "aufgabe": [
+        "Wer legt was welchem Organ vor? Was bleibt nichtöffentlich?"
+      ],
+      "zustaendig": [
+        "stab",
+        "recht",
+        "kaemmerei",
+        "presse"
+      ],
+      "moderatorHinweis": "Übungsannahme: keine pauschale Kompetenz des Stabs. Eilweg prüfen.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk15.png",
+        "caption": "Synthetische Übungsvisualisierung · Der Hauptausschuss fragt"
+      }
+    },
+    {
+      "id": "LK16",
+      "nr": 16,
+      "simZeit": "Donnerstag 08:00 Uhr",
+      "titel": "Das Team am Limit",
+      "minuteOffset": 90,
+      "diskussionMinuten": 2,
+      "akt": "hoehepunkt",
+      "prioritaet": 1,
+      "text": "Die Dienste melden mehrere Ausfälle wegen Erschöpfung. Personalamt und Personalrat haben zwei umsetzbare Pläne: längere Servicezeiten mit zwei kurzen Schichten oder reduzierte Öffnung und geschützte Nacharbeit. Beide verlangen abgestimmte Dienstpläne.",
+      "aufgabe": [
+        "Wie verteilt ihr knappe Arbeitszeit zwischen Erreichbarkeit und Rückstand?"
+      ],
+      "zustaendig": [
+        "personal",
+        "personalrat",
+        "organisation",
+        "stab"
+      ],
+      "moderatorHinweis": "W4: Arbeitszeitgrenzen, Mitbestimmung und Fürsorge als Übungsannahmen; kein illegales Modell.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk16.png",
+        "caption": "Synthetische Übungsvisualisierung · Das Team am Limit"
+      }
+    },
+    {
+      "id": "LK17",
+      "nr": 17,
+      "simZeit": "Donnerstag 11:30 Uhr",
+      "titel": "Nordkanal will Antworten",
+      "minuteOffset": 96,
+      "diskussionMinuten": 1,
+      "akt": "hoehepunkt",
+      "prioritaet": 2,
+      "text": "Nordkanal fragt, ob Sozialleistungen ausgefallen sind und ob vertrauliche Akten öffentlich geworden sind. Redaktionsschluss in Kürze.",
+      "aufgabe": [
+        "Welche gesicherten Fakten, Grenzen und nächsten Updates nennt ihr?"
+      ],
+      "zustaendig": [
+        "presse",
+        "datenschutz",
+        "sozial",
+        "stab"
+      ],
+      "moderatorHinweis": "Live-Gespräch; keine personenbezogenen Daten.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk17.png",
+        "caption": "Synthetische Übungsvisualisierung · Nordkanal will Antworten"
+      },
+      "sprechertext": "Hier ist Nordkanal. Können Sie bestätigen, dass alle Zahlungen erfolgt sind? Was wissen Sie über die Akten?",
+      "sound": {
+        "src": "/media/verwaltung/telefon.mp3",
+        "loop": false,
+        "volume": 0.45,
+        "signal": true
+      },
+      "gespraech": {
+        "nachfragen": [
+          "Was wissen Sie sicher?",
+          "Wann kommt das nächste Update?",
+          "Wo können Härtefälle Hilfe finden?"
+        ],
+        "abschluss": "Danke. Wir berichten mit dem gegenwärtigen Kenntnisstand.",
+        "gut": "Fakten und Unsicherheiten trennen, Ansprechpartner und nächsten Termin nennen.",
+        "schwach": "Ungeprüfte Zusagen oder vertrauliche Einzelfälle."
+      }
+    },
+    {
+      "id": "LK18",
+      "nr": 18,
+      "simZeit": "Donnerstag 16:00 Uhr",
+      "titel": "Ein Raum für die Feuerwehr?",
+      "minuteOffset": 102,
+      "diskussionMinuten": 1,
+      "akt": "hoehepunkt",
+      "prioritaet": 3,
+      "text": "Die Katastrophenschutz-Verbindung meldet, dass ein Schulungsbereich für eigene Bereitschaftsplanung reserviert ist. Die Stadt könnte ihn nur nach gesonderter Abstimmung mitnutzen. Es gibt keinen Katastrophenfall im Szenario.",
+      "aufgabe": [
+        "Wer stimmt eine Nutzung ab? Wie schützt ihr die Gefahrenabwehr?"
+      ],
+      "zustaendig": [
+        "kat",
+        "ordnung",
+        "organisation"
+      ],
+      "moderatorHinweis": "BCM-Stab ersetzt keinen Katastrophenschutzstab.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk18.png",
+        "caption": "Synthetische Übungsvisualisierung · Ein Raum für die Feuerwehr?"
+      }
+    },
+    {
+      "id": "LK19",
+      "nr": 19,
+      "simZeit": "Freitag 08:00 Uhr",
+      "titel": "Mehr Plätze, neue Grenzen",
+      "minuteOffset": 108,
+      "diskussionMinuten": 2,
+      "akt": "folgen",
+      "prioritaet": 1,
+      "text": "Der IT-Verbund bestätigt zusätzliche sichere Zugänge. Die gewählte Raumlösung wird nach Abnahme genutzt (Rahmenvertrag ab Donnerstag, Modulbüros ab Freitag), allerdings nicht jeder Platz zugleich: Es fehlen geschulte Vertretungen und Sichtschutz. Einige personenbezogene Papierakten sind weiterhin nicht verfügbar; ein Foto-Gerücht kursiert.",
+      "aufgabe": [
+        "Welche Freigaben müssen vor Betrieb vorliegen? Welches Mindestniveau definiert ihr? Wie wird eine mögliche Datenschutzverletzung bewertet?"
+      ],
+      "zustaendig": [
+        "it",
+        "organisation",
+        "is",
+        "datenschutz"
+      ],
+      "moderatorHinweis": "W1/W3-Folgen. Ohne Freigabe nur Planung, keine Nutzung.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk19.png",
+        "caption": "Synthetische Übungsvisualisierung · Mehr Plätze, neue Grenzen"
+      }
+    },
+    {
+      "id": "LK20",
+      "nr": 20,
+      "simZeit": "Freitag 10:00 Uhr",
+      "titel": "Das Bild ist geklärt",
+      "minuteOffset": 114,
+      "diskussionMinuten": 1,
+      "akt": "folgen",
+      "prioritaet": 2,
+      "text": "Sachkundige Prüfung: Das veröffentlichte Foto zeigt nur einen neutralen Aktenkarton. Mehrere Akten im gesperrten Bereich sind aber weiterhin unzugänglich. Ob Daten verloren gingen, ist offen.",
+      "aufgabe": [
+        "Welche dokumentierte Risikobewertung und Folgemaßnahmen braucht ihr?"
+      ],
+      "zustaendig": [
+        "datenschutz",
+        "is",
+        "gebaeude"
+      ],
+      "moderatorHinweis": "Keine Entwarnung für Verfügbarkeit; rechtliche Meldeprüfung.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk20.png",
+        "caption": "Synthetische Übungsvisualisierung · Das Bild ist geklärt"
+      }
+    },
+    {
+      "id": "LK21",
+      "nr": 21,
+      "simZeit": "Freitag 13:00 Uhr",
+      "titel": "Wer kommt zuerst dran?",
+      "minuteOffset": 120,
+      "diskussionMinuten": 2,
+      "akt": "folgen",
+      "prioritaet": 1,
+      "text": "Die sichere Kapazität reicht für dringende Fachleistungen, aber nicht für alle Terminrückstände. Zwei Prioritäten stehen zur Wahl: zentrale Härtefall-Triage oder reservierte Zeitkontingente je Fachamt mit gemeinsamer Härtefallreserve.",
+      "aufgabe": [
+        "Wie vermeidet ihr Benachteiligung und übersehene Fristen?"
+      ],
+      "zustaendig": [
+        "sozial",
+        "buerger",
+        "recht",
+        "organisation"
+      ],
+      "moderatorHinweis": "W5: beide Modelle enthalten zwingende Härtefallregel und Eskalation.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk21.png",
+        "caption": "Synthetische Übungsvisualisierung · Wer kommt zuerst dran?"
+      }
+    },
+    {
+      "id": "LK22",
+      "nr": 22,
+      "simZeit": "Freitag 16:00 Uhr",
+      "titel": "Der Plan für das Wochenende",
+      "minuteOffset": 126,
+      "diskussionMinuten": 1,
+      "akt": "folgen",
+      "prioritaet": 3,
+      "text": "Für Samstag sind besonders dringende Termine geplant. Beschäftigte melden Betreuungspflichten; die Nebenstellen brauchen auch ihren regulären Betrieb.",
+      "aufgabe": [
+        "Wer darf Schichten ändern? Welche Vertretungen sind realistisch?"
+      ],
+      "zustaendig": [
+        "personal",
+        "personalrat",
+        "ordnung"
+      ],
+      "moderatorHinweis": "Abgestimmte Dienstvereinbarung, keine Zwangsmaßnahme unterstellen.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk22.png",
+        "caption": "Synthetische Übungsvisualisierung · Der Plan für das Wochenende"
+      }
+    },
+    {
+      "id": "LK23",
+      "nr": 23,
+      "simZeit": "Samstag 10:00 Uhr",
+      "titel": "Ein Samstag im Ersatzamt",
+      "minuteOffset": 132,
+      "diskussionMinuten": 1,
+      "akt": "wiederanlauf",
+      "prioritaet": 2,
+      "text": "Die bereits abgenommenen zusätzlichen Arbeitsplätze werden im Notdienst genutzt. Ein Ausweisfall und ein dringender Leistungsantrag konkurrieren um die nächste verfügbare Besprechungszeit.",
+      "aufgabe": [
+        "Wie ermittelt ihr vergleichbare Dringlichkeit? Wie dokumentiert ihr Ablehnungen?"
+      ],
+      "zustaendig": [
+        "buerger",
+        "sozial",
+        "service"
+      ],
+      "moderatorHinweis": "Kein Amtsprivileg; überprüfbare Kriterien.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk23.png",
+        "caption": "Synthetische Übungsvisualisierung · Ein Samstag im Ersatzamt"
+      }
+    },
+    {
+      "id": "LK24",
+      "nr": 24,
+      "simZeit": "Samstag 16:00 Uhr",
+      "titel": "Der Rückstand bekommt Namen",
+      "minuteOffset": 138,
+      "diskussionMinuten": 2,
+      "akt": "wiederanlauf",
+      "prioritaet": 1,
+      "text": "Die Fachämter zählen 860 verschobene Termine, 210 offene Eingänge und 40 Änderungsfälle aus dem ursprünglichen Zahlungslauf, deren Bearbeitungsstatus abgeglichen werden muss. Die Listen sind getrennt und nicht zu addieren.",
+      "aufgabe": [
+        "Wer bestätigt Vollständigkeit, Nachbearbeitung und Status?"
+      ],
+      "zustaendig": [
+        "lage",
+        "sozial",
+        "kaemmerei",
+        "organisation"
+      ],
+      "moderatorHinweis": "W2/W4/W5-Folgen; 40 Prüfdatensätze sind nicht 40 Zahlungsausfälle.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk24.png",
+        "caption": "Synthetische Übungsvisualisierung · Der Rückstand bekommt Namen"
+      }
+    },
+    {
+      "id": "LK25",
+      "nr": 25,
+      "simZeit": "Sonntag 10:00 Uhr",
+      "titel": "Die Sanierung dauert",
+      "minuteOffset": 144,
+      "diskussionMinuten": 1,
+      "akt": "wiederanlauf",
+      "prioritaet": 3,
+      "text": "Das Gutachten bestätigt einen großflächigen Leitungswasserschaden; die Freigabe für Teile des Gebäudes ist frühestens in vier Wochen möglich. Die Ursache wird weiter untersucht.",
+      "aufgabe": [
+        "Welche langfristigen Verträge und Planungsannahmen braucht ihr?"
+      ],
+      "zustaendig": [
+        "gebaeude",
+        "vergabe",
+        "kaemmerei"
+      ],
+      "moderatorHinweis": "Keine unsichere Rückkehr zusagen.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk25.png",
+        "caption": "Synthetische Übungsvisualisierung · Die Sanierung dauert"
+      }
+    },
+    {
+      "id": "LK26",
+      "nr": 26,
+      "simZeit": "Sonntag 17:00 Uhr",
+      "titel": "Ein Bericht an die Politik",
+      "minuteOffset": 150,
+      "diskussionMinuten": 1,
+      "akt": "wiederanlauf",
+      "prioritaet": 2,
+      "text": "Die Verwaltung bereitet eine Übersicht der Notmaßnahmen, Fristen, Kosten und offenen Fragen vor. Das Gremium will wissen, welche Ausgaben wiederkehrend sein könnten.",
+      "aufgabe": [
+        "Wie trennt ihr Fakten, Annahmen und Entscheidungen?"
+      ],
+      "zustaendig": [
+        "stab",
+        "kaemmerei",
+        "recht",
+        "lage"
+      ],
+      "moderatorHinweis": "Keine echte Gremiensitzung simulieren; Belegkette.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk26.png",
+        "caption": "Synthetische Übungsvisualisierung · Ein Bericht an die Politik"
+      }
+    },
+    {
+      "id": "LK27",
+      "nr": 27,
+      "simZeit": "Montag 08:00 Uhr",
+      "titel": "Geöffnet – aber anders",
+      "minuteOffset": 156,
+      "diskussionMinuten": 2,
+      "akt": "wiederanlauf",
+      "prioritaet": 1,
+      "text": "Knapp sieben Tage seit der Eröffnung sind vergangen. Der Notbetrieb ist stabil, das Rathaus bleibt gesperrt. Die Stadt veröffentlicht einen erreichbaren Serviceplan. Die Gefahrenabwehrorganisation bleibt unabhängig einsatzbereit; eine Katastrophenlage liegt nicht vor. Routineleistungen warten weiter; keine Rückkehr zum Normalbetrieb ist zugesagt.",
+      "aufgabe": [
+        "Wer trägt die Übergabe in die Linienorganisation? Wann endet der Krisenstab?"
+      ],
+      "zustaendig": [
+        "stab",
+        "organisation",
+        "presse",
+        "lage"
+      ],
+      "moderatorHinweis": "Übergabekriterien, Rückstandsabbau und Bericht; Abschluss aufrufen.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/lk27.png",
+        "caption": "Synthetische Übungsvisualisierung · Geöffnet – aber anders"
+      }
+    }
+  ],
+  "sonderlagekarten": [
+    {
+      "id": "SK01",
+      "nr": 1,
+      "empfaenger": "gebaeude",
+      "minuteOffset": 0.5,
+      "vertraulich": true,
+      "text": "Im Wartungsbuch stehen zwei frühere Feuchtemeldungen ohne eindeutige Ursache. Beide wurden abgearbeitet. Der aktuelle Fund ist noch nicht beurteilt.",
+      "moderatorGut": "Befund und Historie verknüpfen, Bereitschaft informieren.",
+      "moderatorSchlecht": "Altmeldungen als Entwarnung ansehen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK01"
+    },
+    {
+      "id": "SK02",
+      "nr": 2,
+      "empfaenger": "stab",
+      "minuteOffset": 12.5,
+      "vertraulich": true,
+      "text": "Die Geschäftsordnung enthält eine Vertretung, die private Erreichbarkeitsliste ist jedoch veraltet. Die Amtsvertretung meldet sich über den Dienstkanal.",
+      "moderatorGut": "Erreichbarkeit und Handlungsvollmachten prüfen.",
+      "moderatorSchlecht": "Stellvertretung nur vermuten.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK03"
+    },
+    {
+      "id": "SK03",
+      "nr": 3,
+      "empfaenger": "organisation",
+      "minuteOffset": 12.5,
+      "vertraulich": true,
+      "text": "Der Notfallplan liegt im DMS; eine geprüfte Offline-Kurzfassung ist in einer Nebenstelle verfügbar.",
+      "moderatorGut": "Kurzfassung nutzen und Abweichungen notieren.",
+      "moderatorSchlecht": "Auf unerreichbare Papierordner warten.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK03"
+    },
+    {
+      "id": "SK04",
+      "nr": 4,
+      "empfaenger": "it",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "40 vorbereitete Zugänge lassen sich nutzen; weitere Zugänge brauchen Freigabe, Endgeräte und sichere Authentisierung.",
+      "moderatorGut": "Verfahren, Personen und Endgeräte priorisieren.",
+      "moderatorSchlecht": "Zugänge spontan teilen.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK05",
+      "nr": 5,
+      "empfaenger": "sozial",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Für die 40 geänderten Fälle fehlen noch einzelne Abgleichnachweise. 1.200 unveränderte Fälle liegen prüfbereit vor.",
+      "moderatorGut": "Freigabekette, Abgleich und Härtefälle organisieren.",
+      "moderatorSchlecht": "Alle Datensätze als gleichermaßen freigegeben behandeln.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "kaemmerei",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK06",
+      "nr": 6,
+      "empfaenger": "recht",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Übungsannahme: Die Stabsleitung darf laufenden Dienst organisieren, aber nicht allein jede sonst dem Gremium vorbehaltene Entscheidung treffen.",
+      "moderatorGut": "Delegation und Eilweg prüfen, schriftlich sichern.",
+      "moderatorSchlecht": "Stabsbeschluss als pauschale Rechtsgrundlage behandeln.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK07",
+      "nr": 7,
+      "empfaenger": "kaemmerei",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Die Kasse hat ein getrenntes Ersatzfreigabegerät versiegelt in einer Nebenstelle. Eine zeichnungsberechtigte Vertretung ist dienstlich erreichbar.",
+      "moderatorGut": "Vier Augen und sicheren Kanal testen.",
+      "moderatorSchlecht": "Freigaben unter einem Konto bündeln.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "sozial",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK08",
+      "nr": 8,
+      "empfaenger": "presse",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Ein Fraktionsbüro verlangt eine Öffnungsprognose. Fachkundige Freigabe steht aus.",
+      "moderatorGut": "Ehrliche Spanne oder offener Befund, Updatezeit nennen.",
+      "moderatorSchlecht": "Wunschdatum als Zusage verbreiten.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK09",
+      "nr": 9,
+      "empfaenger": "personalrat",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Mehrere Beschäftigte bieten freiwillig einen Notdienst an; andere haben Betreuungspflichten. Eine bestehende Dienstvereinbarung lässt abgesprochene Flexibilität zu (Übungsannahme).",
+      "moderatorGut": "Mit Personalamt machbaren Plan entwickeln.",
+      "moderatorSchlecht": "Freiwilligkeit mit Dauerverfügbarkeit gleichsetzen.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "personal",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK10",
+      "nr": 10,
+      "empfaenger": "datenschutz",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "In der Notfallmappe gibt es Regeln für verschlossene Papierlisten, aber keine Freigabe für private Messenger. Es liegen keine geprüften Kopien personenbezogener Fälle vor.",
+      "moderatorGut": "Datenarme Meldewege vereinbaren.",
+      "moderatorSchlecht": "Private Kanäle als Standard erlauben.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "is",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK11",
+      "nr": 11,
+      "empfaenger": "is",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Ein ehemaliger Schulungsrechner ist nicht für Fachverfahren freigegeben. Der sichere Ersatzpool ist inventarisiert.",
+      "moderatorGut": "Sicheren Pool einsetzen; zusätzliche Prüfung beauftragen.",
+      "moderatorSchlecht": "Nicht verwaltete Endgeräte anschließen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "it",
+        "datenschutz",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK12",
+      "nr": 12,
+      "empfaenger": "service",
+      "minuteOffset": 60.5,
+      "vertraulich": true,
+      "text": "Drei Anrufe betreffen dringend benötigte Leistungen; das Telefonteam kann nur Anliegen und Rückrufweg erfassen.",
+      "moderatorGut": "Sichere Weiterleitung und klare Sprachregel.",
+      "moderatorSchlecht": "Falldaten öffentlich sammeln.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "buerger",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK11"
+    },
+    {
+      "id": "SK13",
+      "nr": 13,
+      "empfaenger": "buerger",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Eine Person braucht zeitnah einen Identitätsnachweis für eine Reise aus familiären Gründen; normale Termine sind betroffen.",
+      "moderatorGut": "Dringlichkeit und zulässige Optionen prüfen.",
+      "moderatorSchlecht": "Ungeprüfte Ersatzdokumente versprechen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "service",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK14",
+      "nr": 14,
+      "empfaenger": "personal",
+      "minuteOffset": 90.5,
+      "vertraulich": true,
+      "text": "Die zentrale Anwesenheitsübersicht ist aktuell; einige IT-Arbeitsplätze sind für Barrierefreiheit nicht eingerichtet.",
+      "moderatorGut": "Bedarfe, Ruhezeiten und geeignete Plätze berücksichtigen.",
+      "moderatorSchlecht": "Menschen ohne Prüfung umsetzen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "personalrat",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK16"
+    },
+    {
+      "id": "SK15",
+      "nr": 15,
+      "empfaenger": "vergabe",
+      "minuteOffset": 78.5,
+      "vertraulich": true,
+      "text": "Ein vorhandener Rahmenvertrag deckt kurzfristige Arbeitsplatzmiete in begrenztem Umfang, nicht beliebige Bauleistungen (Übungsannahme).",
+      "moderatorGut": "Geltungsbereich und Abruf prüfen.",
+      "moderatorSchlecht": "Jede Notleistung als Rahmenvertragsabruf deklarieren.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "kaemmerei",
+        "recht",
+        "organisation",
+        "stab",
+        "lage"
+      ],
+      "zuBeginnVon": "LK14"
+    },
+    {
+      "id": "SK16",
+      "nr": 16,
+      "empfaenger": "ordnung",
+      "minuteOffset": 18.5,
+      "vertraulich": true,
+      "text": "Die Rufbereitschaft für unmittelbare Gefahrenfragen läuft aus einer Nebenstelle. Für schriftliche Folgebescheide fehlt ein Arbeitsplatz.",
+      "moderatorGut": "Erreichbarkeit und Nachdokumentation sichern.",
+      "moderatorSchlecht": "Gefahrenabwehr in Routine-Terminliste einordnen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK04"
+    },
+    {
+      "id": "SK17",
+      "nr": 17,
+      "empfaenger": "standesamt",
+      "minuteOffset": 120.5,
+      "vertraulich": true,
+      "text": "Ein Bestattungsunternehmen meldet zeitkritischen Beurkundungsbedarf. Fachverfahren und ein autorisierter Ersatzplatz sind grundsätzlich verfügbar.",
+      "moderatorGut": "Notfalltermine mit zuständiger Stelle klären.",
+      "moderatorSchlecht": "Alle Anliegen gleich verschieben.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK21"
+    },
+    {
+      "id": "SK18",
+      "nr": 18,
+      "empfaenger": "auslaender",
+      "minuteOffset": 120.5,
+      "vertraulich": true,
+      "text": "Ein zeitkritischer Termin betrifft eine Bescheinigung für den Arbeitsbeginn. Die persönliche Akte ist elektronisch verfügbar, Zugang muss reserviert sein.",
+      "moderatorGut": "Einzelfall und Nachweisweg prüfen.",
+      "moderatorSchlecht": "Allgemeinen Anspruch auf Verlängerung behaupten.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK21"
+    },
+    {
+      "id": "SK19",
+      "nr": 19,
+      "empfaenger": "bau",
+      "minuteOffset": 120.5,
+      "vertraulich": true,
+      "text": "Ein Fachteam meldet eine mögliche Gefahr an einem Gebäude außerhalb des Rathauses. Telefonische Erreichbarkeit ist gegeben.",
+      "moderatorGut": "Gefahrenmeldung getrennt von normalen Bauanträgen behandeln.",
+      "moderatorSchlecht": "Alle Außentermine streichen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "ordnung",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK21"
+    },
+    {
+      "id": "SK20",
+      "nr": 20,
+      "empfaenger": "kat",
+      "minuteOffset": 108.5,
+      "vertraulich": true,
+      "text": "Die Gefahrenabwehrorganisation ist einsatzbereit und hat eine eigene Alarmierungsstruktur. Es liegt kein Katastrophenfall vor.",
+      "moderatorGut": "Ressourcenkonflikte über Schnittstelle klären.",
+      "moderatorSchlecht": "BCM-Stab als Ersatz für Einsatzleitung ausgeben.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "ordnung",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK19"
+    },
+    {
+      "id": "SK21",
+      "nr": 21,
+      "empfaenger": "lage",
+      "minuteOffset": 138.5,
+      "vertraulich": true,
+      "text": "Die vorbereitete Liste für Entscheidungen enthält noch keine Spalte für Zuständigkeit und Wiedervorlage.",
+      "moderatorGut": "Befugnis, Begründung, Zeit und nächste Prüfung ergänzen.",
+      "moderatorSchlecht": "Nur Beschlusstext ohne Verantwortung erfassen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht"
+      ],
+      "zuBeginnVon": "LK24"
+    },
+    {
+      "id": "SK22",
+      "nr": 22,
+      "empfaenger": "sozial",
+      "minuteOffset": 42.5,
+      "vertraulich": true,
+      "text": "Die Bank erlaubt zwei getrennte Dateien mit eindeutigen Referenzen. Der Abgleich der 40 Änderungen kann erst nach Prüfung abgeschlossen werden.",
+      "moderatorGut": "Eindeutige Referenzen und dokumentierte Freigabe planen.",
+      "moderatorSchlecht": "Doppelte Datensätze riskieren.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "kaemmerei",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK08"
+    },
+    {
+      "id": "SK23",
+      "nr": 23,
+      "empfaenger": "kaemmerei",
+      "minuteOffset": 42.5,
+      "vertraulich": true,
+      "text": "Für beide Strategien sind zwei personengebundene Freigaben möglich. Eine erneute Freigabe nach Dateiänderung ist notwendig (Übungsannahme).",
+      "moderatorGut": "Trennung und Kontrollzeitpunkt sichern.",
+      "moderatorSchlecht": "Eine alte Freigabe auf neue Datei übertragen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "sozial",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK08"
+    },
+    {
+      "id": "SK24",
+      "nr": 24,
+      "empfaenger": "recht",
+      "minuteOffset": 42.5,
+      "vertraulich": true,
+      "text": "Übungsannahme: Einzelfallabhängige gesetzliche Fristen und Ansprüche bleiben zu prüfen. Rückstände setzen sie nicht automatisch außer Kraft.",
+      "moderatorGut": "Zuständiges Fachamt und rechtliche Prüfung benennen.",
+      "moderatorSchlecht": "Pauschale Fristverlängerung erklären.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "lage"
+      ],
+      "zuBeginnVon": "LK08"
+    },
+    {
+      "id": "SK25",
+      "nr": 25,
+      "empfaenger": "service",
+      "minuteOffset": 60.5,
+      "vertraulich": true,
+      "text": "Anrufende fragen nach dem Monatsersten. Das Bürgertelefon erhält keine persönliche Zahlungsübersicht.",
+      "moderatorGut": "Rückrufverfahren mit Fachamt vereinbaren.",
+      "moderatorSchlecht": "Status am Telefon raten.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "buerger",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK11"
+    },
+    {
+      "id": "SK26",
+      "nr": 26,
+      "empfaenger": "sozial",
+      "minuteOffset": 60.5,
+      "vertraulich": true,
+      "text": "Die endgültigen Bankquittungen stehen noch aus; die 40 Änderungsfälle müssen auch bei erfolgreicher Datei kontrolliert werden.",
+      "moderatorGut": "Quittungen überwachen, Notfallhilfe bei belegtem Bedarf prüfen.",
+      "moderatorSchlecht": "Bankannahme als Geldeingang gleichsetzen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "kaemmerei",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK11"
+    },
+    {
+      "id": "SK27",
+      "nr": 27,
+      "empfaenger": "presse",
+      "minuteOffset": 60.5,
+      "vertraulich": true,
+      "text": "Eine Fraktion bittet um eine Zahl für ihre Pressemitteilung. Der Zahlungsstatus ist noch nicht vollständig bestätigt.",
+      "moderatorGut": "Zahlen mit Stand und Definition kommunizieren.",
+      "moderatorSchlecht": "Ungeprüfte Zahl als endgültig nennen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK11"
+    },
+    {
+      "id": "SK28",
+      "nr": 28,
+      "empfaenger": "kaemmerei",
+      "minuteOffset": 78.5,
+      "vertraulich": true,
+      "text": "Die Modellrechnung macht die langfristige Belastung sichtbar. Für noch nicht gedeckte Beträge fehlt eine Freigabe; Deckung und Zuständigkeit sind vor Bindung zu klären.",
+      "moderatorGut": "Alternativen mit Deckungsvorschlag vorlegen.",
+      "moderatorSchlecht": "Ausgaben ohne Deckungsprüfung zusagen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "sozial",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK14"
+    },
+    {
+      "id": "SK29",
+      "nr": 29,
+      "empfaenger": "vergabe",
+      "minuteOffset": 78.5,
+      "vertraulich": true,
+      "text": "Für die Modulbüros liegt nur ein Angebot vor. Dringlichkeit und Beschaffungsweg sind noch nicht geprüft; der Rahmenvertrag ist für die kleinere Lösung grundsätzlich verfügbar.",
+      "moderatorGut": "Bedingte Auswahl, Marktprüfung soweit möglich, Begründung und Laufzeit dokumentieren.",
+      "moderatorSchlecht": "Dringlichkeit mit Vergabefreiheit verwechseln.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "kaemmerei",
+        "recht",
+        "organisation",
+        "stab",
+        "lage"
+      ],
+      "zuBeginnVon": "LK14"
+    },
+    {
+      "id": "SK30",
+      "nr": 30,
+      "empfaenger": "gebaeude",
+      "minuteOffset": 78.5,
+      "vertraulich": true,
+      "text": "Beide Angebote verlangen vor Nutzung Zugangskontrolle, Sichtschutz und fachkundige Abnahme.",
+      "moderatorGut": "Nutzung von dokumentierter Abnahme abhängig machen.",
+      "moderatorSchlecht": "Räume vor Freigabe belegen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK14"
+    },
+    {
+      "id": "SK31",
+      "nr": 31,
+      "empfaenger": "stab",
+      "minuteOffset": 78.5,
+      "vertraulich": true,
+      "text": "Übungsannahme: Wenn eine Entscheidung der Vertretung nicht rechtzeitig möglich ist, ist zuerst der Hauptausschussweg zu prüfen; nur wenn auch dessen Entscheidung nicht eingeholt werden kann und erhebliche Nachteile oder Gefahren drohen, kommt die Hauptverwaltungsamtsleitung im Einvernehmen mit gewählter Stellvertretung in Betracht; Rat und Hauptausschuss unverzüglich unterrichten.",
+      "moderatorGut": "Rechtsamt mit konkreter Zuständigkeitsprüfung beauftragen.",
+      "moderatorSchlecht": "Dringlichkeit allein als Vollmacht annehmen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK14"
+    },
+    {
+      "id": "SK32",
+      "nr": 32,
+      "empfaenger": "personalrat",
+      "minuteOffset": 90.5,
+      "vertraulich": true,
+      "text": "Der Personalrat hat zwei abgestimmte Vorschläge vorbereitet. Beide schützen Ruhezeiten; die Entscheidung erfordert eine Rücksprache mit dem Personalamt (Übungsannahme).",
+      "moderatorGut": "Frühzeitige Beteiligung und überprüfbare Belastungsgrenzen.",
+      "moderatorSchlecht": "Beteiligung erst nach vier Wochen nachholen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "personal",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK16"
+    },
+    {
+      "id": "SK33",
+      "nr": 33,
+      "empfaenger": "personal",
+      "minuteOffset": 90.5,
+      "vertraulich": true,
+      "text": "Für den längeren Servicebetrieb sind zwei getrennte Schichten verfügbar. Die Nacharbeit verschiebt sich dann in die Folgewoche.",
+      "moderatorGut": "Dienstplan und Kontrolle der Arbeitsbelastung festhalten.",
+      "moderatorSchlecht": "13-Stunden-Dienste als Normalfall einplanen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "personalrat",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK16"
+    },
+    {
+      "id": "SK34",
+      "nr": 34,
+      "empfaenger": "ordnung",
+      "minuteOffset": 90.5,
+      "vertraulich": true,
+      "text": "Notfalltelefon und Einsatzbereitschaft bleiben durch eigene Schichten gesichert. Für zusätzliche Bürgertermine ist kein freies Personal gemeldet.",
+      "moderatorGut": "Aufgaben und Ressourcen getrennt behandeln.",
+      "moderatorSchlecht": "Gefahrenabwehrpersonal für Routine abziehen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK16"
+    },
+    {
+      "id": "SK35",
+      "nr": 35,
+      "empfaenger": "it",
+      "minuteOffset": 108.5,
+      "vertraulich": true,
+      "text": "Die IT kann Zusatzplätze mit gesicherten Zugängen versorgen, wenn Raumfreigabe, Endgeräte und Einweisung vorliegen.",
+      "moderatorGut": "Freigabetests gemeinsam mit Fachämtern vereinbaren.",
+      "moderatorSchlecht": "Login als alleinigen Wiederanlaufnachweis akzeptieren.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK19"
+    },
+    {
+      "id": "SK36",
+      "nr": 36,
+      "empfaenger": "datenschutz",
+      "minuteOffset": 108.5,
+      "vertraulich": true,
+      "text": "Ein kursierendes Foto-Gerücht ist kein Nachweis eines Abflusses. Die Nichterreichbarkeit von Papierakten wird getrennt darauf geprüft, ob eine Datenschutzverletzung und ein Risiko vorliegen.",
+      "moderatorGut": "Kenntniszeitpunkt, Risikoprüfung, ggf. Meldung und Nachmeldung dokumentieren.",
+      "moderatorSchlecht": "Nur mögliche Veröffentlichung betrachten.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "is",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK19"
+    },
+    {
+      "id": "SK37",
+      "nr": 37,
+      "empfaenger": "is",
+      "minuteOffset": 108.5,
+      "vertraulich": true,
+      "text": "Die zusätzlichen Räume haben eine getrennte Netzanbindung. Einige Plätze liegen nahe am öffentlichen Wartebereich.",
+      "moderatorGut": "Zugang, Sichtschutz und sichere Druckwege prüfen.",
+      "moderatorSchlecht": "Alle Plätze ohne Abnahme freigeben.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "it",
+        "datenschutz",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK19"
+    },
+    {
+      "id": "SK38",
+      "nr": 38,
+      "empfaenger": "standesamt",
+      "minuteOffset": 120.5,
+      "vertraulich": true,
+      "text": "Für mehrere dringende Registerangelegenheiten fehlen Terminplätze. Das Amt kann ihre Dringlichkeit fachlich begründen.",
+      "moderatorGut": "Kriterien in gemeinsame Triage bringen.",
+      "moderatorSchlecht": "Reservierung nur nach Eingangsreihenfolge verlangen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK21"
+    },
+    {
+      "id": "SK39",
+      "nr": 39,
+      "empfaenger": "auslaender",
+      "minuteOffset": 120.5,
+      "vertraulich": true,
+      "text": "Mehrere Nachweise haben unterschiedliche individuelle Fristen. Die Prüfung muss durch fachlich zuständige Personen erfolgen.",
+      "moderatorGut": "Fristfälle nachvollziehbar kennzeichnen.",
+      "moderatorSchlecht": "Alle Anliegen pauschal gleich priorisieren.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK21"
+    },
+    {
+      "id": "SK40",
+      "nr": 40,
+      "empfaenger": "bau",
+      "minuteOffset": 120.5,
+      "vertraulich": true,
+      "text": "Die akuten Gefahrenmeldungen sind separat geführt, aber mehrere Anträge brauchen eine Fristprüfung.",
+      "moderatorGut": "Fristregister und Fachprüfung abgleichen.",
+      "moderatorSchlecht": "Nicht akute Fristen vergessen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "ordnung",
+        "organisation",
+        "stab",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK21"
+    },
+    {
+      "id": "SK41",
+      "nr": 41,
+      "empfaenger": "lage",
+      "minuteOffset": 138.5,
+      "vertraulich": true,
+      "text": "Die 860 Termine, 210 Eingänge und 40 Prüfdatensätze sind drei unterschiedliche Zählgrößen, mit möglichen Überschneidungen.",
+      "moderatorGut": "Eigene Listenverantwortung und Abbauziele definieren.",
+      "moderatorSchlecht": "Summieren und als Zahl betroffener Personen ausgeben.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht"
+      ],
+      "zuBeginnVon": "LK24"
+    },
+    {
+      "id": "SK42",
+      "nr": 42,
+      "empfaenger": "stab",
+      "minuteOffset": 138.5,
+      "vertraulich": true,
+      "text": "Die Linie kann den Ersatzbetrieb übernehmen, wenn Freigaben, Zuständigkeiten, Rückstände und offene Risiken schriftlich übergeben werden.",
+      "moderatorGut": "Abnahmekriterien, Eskalationsschwelle und Wiedervorlage definieren.",
+      "moderatorSchlecht": "Krisenstab nur wegen geöffneter Türen auflösen.",
+      "prioritaet": 2,
+      "fallbackEmpfaenger": [
+        "organisation",
+        "recht",
+        "lage"
+      ],
+      "zuBeginnVon": "LK24"
+    },
+    {
+      "id": "SK43",
+      "nr": 43,
+      "empfaenger": "kaemmerei",
+      "vertraulich": true,
+      "nurNachWeiche": true,
+      "text": "Die Bank hat die Referenz der ersten Datei bestätigt. Die zweite Datei muss getrennt auf Doppelzahlungen kontrolliert werden.",
+      "moderatorGut": "Bankreferenzen dokumentieren und Zahlungseingänge prüfen.",
+      "moderatorSchlecht": "Annahme mit Gutschrift verwechseln.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "sozial",
+        "organisation"
+      ]
+    },
+    {
+      "id": "SK44",
+      "nr": 44,
+      "empfaenger": "kaemmerei",
+      "vertraulich": true,
+      "nurNachWeiche": true,
+      "text": "Die Bank bestätigt die gemeinsame Datei mit allen 1.240 Referenzen; die 40 Änderungen bleiben für den Prüfpfad markiert.",
+      "moderatorGut": "Bankreferenzen dokumentieren und Zahlungseingänge prüfen.",
+      "moderatorSchlecht": "Annahme mit Gutschrift verwechseln.",
+      "prioritaet": 1,
+      "fallbackEmpfaenger": [
+        "sozial",
+        "organisation"
+      ]
+    }
+  ],
+  "weichen": [
+    {
+      "id": "W1",
+      "lagekarten": [
+        "LK04"
+      ],
+      "frage": "Wie werden die ersten 40 sicheren Zugänge verteilt?",
+      "hinweis": "Beide sichern Mindestplätze für Kasse und Sozialamt. Keine ungesicherten Zugänge.",
+      "optionen": [
+        {
+          "id": "zentral",
+          "label": "Zentrale Prioritätenliste und gemeinsamer Zugangspool",
+          "wirkung": "Der zentral gesteuerte Pool deckt die dringendsten Fälle; Fachämter melden zusätzlichen Koordinationsbedarf.",
+          "folgen": [
+            {
+              "lagekarte": "LK19",
+              "zusatz": "Der zentral gesteuerte Pool deckt die dringendsten Fälle; Fachämter melden zusätzlichen Koordinationsbedarf."
+            }
+          ],
+          "posten": [
+            "w1-zentral"
+          ]
+        },
+        {
+          "id": "kontingent",
+          "label": "Feste Mindestkontingente für Fachämter, gemeinsame Härtefallreserve",
+          "wirkung": "Fachämter arbeiten selbstständig; ungenutzte Kontingente werden durch Umverteilung aufgefangen.",
+          "folgen": [
+            {
+              "lagekarte": "LK19",
+              "zusatz": "Fachämter arbeiten selbstständig; ungenutzte Kontingente werden durch Umverteilung aufgefangen."
+            }
+          ],
+          "posten": [
+            "w1-kontingent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "lagekarten": [
+        "LK08"
+      ],
+      "frage": "Wann werden die freigegebenen Zahlungen übermittelt?",
+      "hinweis": "Keine ungeprüfte Zahlung. Übungsannahme: Bankannahme bis 15 Uhr; je Datei zwei Freigaben.",
+      "optionen": [
+        {
+          "id": "teil",
+          "label": "1.200 unveränderte Fälle nach Freigabe vorab übermitteln; 40 separat prüfen",
+          "wirkung": "Die Bank bestätigt die erste Datei mit 1.200 Datensätzen. Die 40 Änderungen werden einzeln weiter abgeglichen; kein tatsächlicher Kontoeingang ist bestätigt.",
+          "folgen": [
+            {
+              "lagekarte": "LK11",
+              "zusatz": "Die Bank bestätigt die erste Datei mit 1.200 Datensätzen. Die 40 Änderungen werden einzeln weiter abgeglichen; kein tatsächlicher Kontoeingang ist bestätigt."
+            }
+          ],
+          "posten": [
+            "w2-teil"
+          ],
+          "karte": {
+            "sonderlagekarte": "SK43",
+            "beiLagekarte": "LK11"
+          }
+        },
+        {
+          "id": "gesamt",
+          "label": "Einen gemeinsamen Lauf nach Abgleich, mit Rückfall auf geprüfte Teilmenge vor Frist",
+          "wirkung": "Der gemeinsame Lauf wurde nach vollständigem Abgleich knapp vor der Frist mit 1.240 Datensätzen angenommen. Es blieb kaum Zeit für Rückfragen; kein Kontoeingang ist bestätigt. Die 40 Änderungsdatensätze bleiben im Kontrollregister.",
+          "folgen": [
+            {
+              "lagekarte": "LK11",
+              "zusatz": "Der gemeinsame Lauf wurde nach vollständigem Abgleich knapp vor der Frist mit 1.240 Datensätzen angenommen. Es blieb kaum Zeit für Rückfragen; kein Kontoeingang ist bestätigt. Die 40 Änderungsdatensätze bleiben im Kontrollregister."
+            }
+          ],
+          "posten": [
+            "w2-gesamt"
+          ],
+          "karte": {
+            "sonderlagekarte": "SK44",
+            "beiLagekarte": "LK11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "lagekarten": [
+        "LK14"
+      ],
+      "frage": "Welche zusätzliche Raumlösung wird unter Finanzierungsvorbehalt vorbereitet?",
+      "hinweis": "Auswahl ist kein Auftrag. Spielannahme: Deckung, zuständiges Organ, Vergabe und Abnahme sind bis zur Nutzung bestätigt.",
+      "optionen": [
+        {
+          "id": "modul",
+          "label": "80 Modulbüroplätze ab Freitag vorbereiten",
+          "wirkung": "Die 80 Modulbüroplätze sind nach Abnahme ab Freitag verfügbar; der höhere Mittelbedarf wurde dokumentiert.",
+          "folgen": [
+            {
+              "lagekarte": "LK19",
+              "zusatz": "Die 80 Modulbüroplätze sind nach Abnahme ab Freitag verfügbar; der höhere Mittelbedarf wurde dokumentiert."
+            }
+          ],
+          "posten": [
+            "w3-modul"
+          ]
+        },
+        {
+          "id": "rahmen",
+          "label": "35 Plätze über vorhandenen Rahmenvertrag ab Donnerstag vorbereiten",
+          "wirkung": "Die 35 Rahmenvertragsplätze sind nach Abnahme verfügbar; zusätzliche Terminpriorisierung bleibt nötig.",
+          "folgen": [
+            {
+              "lagekarte": "LK19",
+              "zusatz": "Die 35 Rahmenvertragsplätze sind nach Abnahme verfügbar; zusätzliche Terminpriorisierung bleibt nötig."
+            }
+          ],
+          "posten": [
+            "w3-rahmen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "lagekarten": [
+        "LK16"
+      ],
+      "frage": "Welche Dienstorganisation wird mit dem Personalrat abgestimmt?",
+      "hinweis": "Beide Optionen berücksichtigen Arbeitszeit, Ruhezeiten und Schutzbedarfe (Übungsannahme).",
+      "optionen": [
+        {
+          "id": "schichten",
+          "label": "Längere Öffnung in getrennten kurzen Schichten",
+          "wirkung": "Längere Erreichbarkeit hat zusätzliche Gespräche ermöglicht; Nacharbeit wurde teilweise verschoben.",
+          "folgen": [
+            {
+              "lagekarte": "LK24",
+              "zusatz": "Längere Erreichbarkeit hat zusätzliche Gespräche ermöglicht; Nacharbeit wurde teilweise verschoben."
+            }
+          ],
+          "posten": [
+            "w4-schichten"
+          ]
+        },
+        {
+          "id": "nacharbeit",
+          "label": "Reduzierte Öffnung mit geschützter Nacharbeit",
+          "wirkung": "Mehr Eingänge wurden intern geprüft; dafür sind längere Terminwartezeiten transparent zu erklären.",
+          "folgen": [
+            {
+              "lagekarte": "LK24",
+              "zusatz": "Mehr Eingänge wurden intern geprüft; dafür sind längere Terminwartezeiten transparent zu erklären."
+            }
+          ],
+          "posten": [
+            "w4-nacharbeit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W5",
+      "lagekarten": [
+        "LK21"
+      ],
+      "frage": "Wie werden die verbleibenden Termine priorisiert?",
+      "hinweis": "Unaufschiebbare Fachfristen und Härtefälle haben in beiden Modellen Vorrang.",
+      "optionen": [
+        {
+          "id": "triage",
+          "label": "Zentrale Härtefall-Triage für alle Ämter",
+          "wirkung": "Die zentrale Triage macht Kriterien einheitlich; fachliche Rückfragen benötigen Zusatzaufwand.",
+          "folgen": [
+            {
+              "lagekarte": "LK24",
+              "zusatz": "Die zentrale Triage macht Kriterien einheitlich; fachliche Rückfragen benötigen Zusatzaufwand."
+            }
+          ],
+          "posten": [
+            "w5-triage"
+          ]
+        },
+        {
+          "id": "fach",
+          "label": "Fachamtskontingente plus gemeinsame Härtefallreserve",
+          "wirkung": "Fachämter entscheiden fallnah; der tägliche Abgleich der Reserve mindert das Risiko unfairer Verteilung; Fachgrenzen können dennoch blinde Flecken erzeugen.",
+          "folgen": [
+            {
+              "lagekarte": "LK24",
+              "zusatz": "Fachämter entscheiden fallnah; der tägliche Abgleich der Reserve mindert das Risiko unfairer Verteilung; Fachgrenzen können dennoch blinde Flecken erzeugen."
+            }
+          ],
+          "posten": [
+            "w5-fach"
+          ]
+        }
+      ]
+    }
+  ],
+  "bonuskarten": [
+    {
+      "id": "B1",
+      "titel": "Die Vollmacht im Tresor",
+      "empfaenger": "recht",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab"
+      ],
+      "voraussetzung": [
+        "LK04"
+      ],
+      "text": "Eine Vertretungsurkunde ist nur als Papierexemplar im gesperrten Rathaus vorhanden. Die digitale Geschäftsordnung ist erreichbar.",
+      "moderatorHinweis": "Alternative Nachweise prüfen; keine Betretung."
+    },
+    {
+      "id": "B2",
+      "titel": "Der falsche Verteiler",
+      "empfaenger": "datenschutz",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht"
+      ],
+      "voraussetzung": [
+        "LK08"
+      ],
+      "text": "Eine interne Mail mit Fallreferenz (Personenbezug in der Geschichte noch ungeklärt) ist an einen zu großen Verteiler gegangen. Der genaue Empfängerkreis muss geprüft werden.",
+      "moderatorHinweis": "Vorfall erfassen; Risikobewertung statt Automatismus."
+    },
+    {
+      "id": "B3",
+      "titel": "Eine unerwartete Rechnung",
+      "empfaenger": "kaemmerei",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht"
+      ],
+      "voraussetzung": [
+        "LK14"
+      ],
+      "text": "Ein Anbieter verlangt für die Raumreservierung eine zusätzliche Kaution. Die Kaution ist noch nicht Teil des Angebots.",
+      "moderatorHinweis": "Keine Bindung ohne Deckung und Prüfung; nicht in Modellrechnung aufnehmen, solange nicht beschlossen."
+    },
+    {
+      "id": "B4",
+      "titel": "Die Vertretung fehlt",
+      "empfaenger": "personal",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht"
+      ],
+      "voraussetzung": [
+        "LK16"
+      ],
+      "text": "Die eingeplante Vertretung meldet einen privaten Betreuungskonflikt. Ein alternatives Team ist verfügbar, braucht aber Einweisung.",
+      "moderatorHinweis": "Vertretungsplan und Fürsorge prüfen."
+    },
+    {
+      "id": "B5",
+      "titel": "Vor dem falschen Eingang",
+      "empfaenger": "service",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht"
+      ],
+      "voraussetzung": [
+        "LK04"
+      ],
+      "text": "Eine Gruppe wartet irrtümlich vor einer Nebenstelle, die keine Bürgertermine übernimmt.",
+      "moderatorHinweis": "Sichere Wegweisung, keine Fallangaben öffentlich.",
+      "oeffentlich": true,
+      "buehnentext": "Eine Gruppe wartet irrtümlich vor einer Nebenstelle, die keine Bürgertermine übernimmt.",
+      "regie": "Sichere Wegweisung, keine Fallangaben öffentlich.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/b5.png",
+        "caption": "Synthetische Übungseinspielung"
+      }
+    },
+    {
+      "id": "B6",
+      "titel": "Ein Gerücht geht herum",
+      "empfaenger": "presse",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab",
+        "recht"
+      ],
+      "voraussetzung": [
+        "LK11"
+      ],
+      "text": "In einem lokalen Kanal heißt es, alle Sozialzahlungen seien gestoppt. Es gibt keine bestätigende Bankmeldung.",
+      "moderatorHinweis": "Bekanntes und Unbekanntes unterscheiden.",
+      "oeffentlich": true,
+      "buehnentext": "In einem lokalen Kanal heißt es, alle Sozialzahlungen seien gestoppt. Es gibt keine bestätigende Bankmeldung.",
+      "regie": "Bekanntes und Unbekanntes unterscheiden.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/b6.png",
+        "caption": "Synthetische Übungseinspielung"
+      }
+    },
+    {
+      "id": "B7",
+      "titel": "Die Stabsleitung ist gebunden",
+      "empfaenger": "stab",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "recht"
+      ],
+      "voraussetzung": [
+        "LK14"
+      ],
+      "text": "Die Stabsleitung muss für eine andere dringende dienstliche Aufgabe kurz aus der Sitzung.",
+      "moderatorHinweis": "Stellvertretung aktivieren und Übergabe festhalten.",
+      "oeffentlich": true,
+      "buehnentext": "Die Stabsleitung muss für eine andere dringende dienstliche Aufgabe kurz aus der Sitzung.",
+      "regie": "Stellvertretung aktivieren und Übergabe festhalten.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/b7.png",
+        "caption": "Synthetische Übungseinspielung"
+      },
+      "unterbrechung": {
+        "rolle": "stab",
+        "minuten": 2,
+        "text": "Stabsleitung kurz gebunden"
+      },
+      "erfordertBesetzt": "stab",
+      "minDauer": 90
+    },
+    {
+      "id": "B8",
+      "titel": "Eine zusätzliche Fristmeldung",
+      "empfaenger": "recht",
+      "fallbackEmpfaenger": [
+        "organisation",
+        "stab"
+      ],
+      "voraussetzung": [
+        "LK21"
+      ],
+      "text": "Eine Nebenstelle meldet einen weiteren schriftlichen Eingang mit ungeklärter Frist.",
+      "moderatorHinweis": "Verantwortung für die Prüfung und Wiedervorlage zuordnen.",
+      "oeffentlich": true,
+      "buehnentext": "Eine Nebenstelle meldet einen weiteren schriftlichen Eingang mit ungeklärter Frist.",
+      "regie": "Verantwortung für die Prüfung und Wiedervorlage zuordnen.",
+      "media": {
+        "type": "image",
+        "src": "/media/verwaltung/b8.png",
+        "caption": "Synthetische Übungseinspielung"
+      }
+    }
+  ],
+  "schwerpunkte": [
+    {
+      "key": "fuehrung",
+      "label": "Zuständigkeit und Krisenführung",
+      "beschreibung": "Entscheidungsbefugnis, Dokumentation, politische Schnittstellen",
+      "karten": [
+        "LK13",
+        "LK15",
+        "LK26",
+        "SK06",
+        "SK31",
+        "B1",
+        "B7"
+      ],
+      "leitfrage": "Wer darf entscheiden und wer muss beteiligt werden?",
+      "zusatzfragen": {
+        "LK14": "Welches Organ ist zuständig, wann greift der Eilweg?"
+      },
+      "debriefing": [
+        "Wo waren Vollmachten und Vertretung unklar?"
+      ],
+      "pflicht": [
+        "SK06"
+      ]
+    },
+    {
+      "key": "leistungen",
+      "label": "Leistungen und Fristen",
+      "beschreibung": "Existenzsicherung, Härtefälle und Priorisierung",
+      "karten": [
+        "LK05",
+        "LK10",
+        "LK12",
+        "LK23",
+        "SK05",
+        "SK22",
+        "B8"
+      ],
+      "leitfrage": "Welcher Schaden entsteht bei Verzögerung für die betroffene Person?",
+      "zusatzfragen": {
+        "LK21": "Welche Kriterien sind öffentlich erklärbar?"
+      },
+      "debriefing": [
+        "Welche Leistung wurde zu spät als kritisch erkannt?"
+      ],
+      "pflicht": [
+        "SK05"
+      ]
+    },
+    {
+      "key": "ressourcen",
+      "label": "Haushalt, Personal und Räume",
+      "beschreibung": "Deckung, Vergabe, Mitbestimmung und Personalreserve",
+      "karten": [
+        "LK14",
+        "LK18",
+        "LK22",
+        "LK25",
+        "SK09",
+        "SK29",
+        "SK32",
+        "B3",
+        "B4"
+      ],
+      "leitfrage": "Wie wird Notbetrieb nachhaltig finanzierbar und personell tragfähig?",
+      "zusatzfragen": {
+        "LK16": "Wie werden Ruhezeiten und Beteiligung geprüft?"
+      },
+      "debriefing": [
+        "Welche Vorabvereinbarung hätte geholfen?"
+      ],
+      "pflicht": [
+        "SK09"
+      ]
+    },
+    {
+      "key": "vertrauen",
+      "label": "Datenschutz, IT und Öffentlichkeit",
+      "beschreibung": "Verbundabhängigkeit, Schutz von Daten und transparente Kommunikation",
+      "karten": [
+        "LK06",
+        "LK09",
+        "LK17",
+        "LK20",
+        "SK10",
+        "SK36",
+        "B2",
+        "B6"
+      ],
+      "leitfrage": "Was wissen wir gesichert und was darf an wen weitergegeben werden?",
+      "zusatzfragen": {
+        "LK19": "Wie prüft ihr sicheren Betrieb der Ersatzplätze?"
+      },
+      "debriefing": [
+        "Wie wurde die Verfügbarkeit personenbezogener Daten bewertet?"
+      ],
+      "pflicht": [
+        "SK10"
+      ]
+    }
+  ],
+  "nachspiel": {
+    "titel": "Wieder erreichbar – noch nicht normal.",
+    "einleitung": "Nach knapp sieben Tagen: Der gesicherte Notdienst läuft. Das Rathaus bleibt gesperrt. Die Bürgerdienste arbeiten priorisiert; Zahlungsstatus und Rückstände werden geprüft. Die fiktive Rechnung umfasst modellierte zusätzliche Aufwendungen der ersten vier Wochen, keine Sozialleistungssummen und keine Gewinnkennzahl.",
+    "nacharbeiten": [
+      {
+        "zahl": "860",
+        "text": "verschobene Termine nach Dringlichkeit neu vergeben"
+      },
+      {
+        "zahl": "210",
+        "text": "offene Eingänge registrieren und auf Fristen prüfen"
+      },
+      {
+        "zahl": "40",
+        "text": "Änderungsdatensätze aus dem Zahlungslauf abgleichen; keine Aussage über Zahlungsausfälle"
+      },
+      {
+        "zahl": "480",
+        "text": "reguläre Arbeitsplätze am gesperrten Standort ersetzen oder umorganisieren"
+      },
+      {
+        "zahl": "4 Wochen",
+        "text": "Mindestzeit bis zur frühesten Teilfreigabe als Planannahme"
+      }
+    ],
+    "rechnung": [
+      {
+        "posten": "Gebäudesicherung und Gutachten",
+        "betrag": 65000,
+        "bcmHebel": "Wartung, Frühwarnung und Bauakten.",
+        "herleitung": "5 Fachaufträge × 13.000 € (Modell)."
+      },
+      {
+        "posten": "Trocknung und Sanierung, erste vier Wochen",
+        "betrag": 220000,
+        "bcmHebel": "Gebäude-Notfallvertrag.",
+        "herleitung": "Pauschales Modellangebot."
+      },
+      {
+        "posten": "Sichere Ersatzgeräte und Zugangstechnik",
+        "betrag": 48000,
+        "bcmHebel": "Vorkonfigurierter Notfallpool.",
+        "herleitung": "60 Sets × 800 €."
+      },
+      {
+        "posten": "Transport und Einrichtung der Nebenstellen",
+        "betrag": 18000,
+        "bcmHebel": "Geübtes Raumkonzept.",
+        "herleitung": "60 Plätze × 300 €."
+      },
+      {
+        "posten": "Zusätzliche externe IT-Unterstützung Grundbedarf",
+        "betrag": 30000,
+        "bcmHebel": "Verbund-Notfallvereinbarung.",
+        "herleitung": "500 Stunden × 60 €."
+      },
+      {
+        "posten": "Ausweichkommunikation und Wegweisung",
+        "betrag": 9000,
+        "bcmHebel": "Vorlagen und Telefonkonzept.",
+        "herleitung": "Pauschale für Hotlineerweiterung und Beschilderung."
+      },
+      {
+        "posten": "Zusätzliche Erfassung und Rückstandsprüfung",
+        "betrag": 36000,
+        "bcmHebel": "Offline-Register und Prioritätsregeln.",
+        "herleitung": "600 Stunden × 60 € Zusatzaufwand."
+      },
+      {
+        "posten": "Aktenprüfung und sichere Aufbewahrung",
+        "betrag": 24000,
+        "bcmHebel": "Digitale Akten und Lagerkonzept.",
+        "herleitung": "Pauschales Fachangebot."
+      },
+      {
+        "posten": "Grundaufwand für zusätzliche personelle Vertretung im Notbetrieb",
+        "betrag": 12000,
+        "bcmHebel": "Vertretungsqualifikation und Reserve.",
+        "herleitung": "200 Stunden × 60 € zusätzlicher Personalersatz."
+      }
+    ],
+    "optionalePosten": [
+      {
+        "id": "w1-zentral",
+        "frage": "Zentrale Prioritätenliste und gemeinsamer Zugangspool",
+        "posten": "Zusätzliche zentrale Disposition",
+        "betrag": 12000,
+        "bcmHebel": "Priorisierung und Zugangspool vorab üben.",
+        "herleitung": "200 Stunden × 60 € externer Zusatzsupport."
+      },
+      {
+        "id": "w1-kontingent",
+        "frage": "Feste Mindestkontingente für Fachämter, gemeinsame Härtefallreserve",
+        "posten": "Zusätzliche Einweisung und Umverteilung",
+        "betrag": 18000,
+        "bcmHebel": "Kontingente mit Rückgaberegel testen.",
+        "herleitung": "300 Stunden × 60 € externer Zusatzsupport."
+      },
+      {
+        "id": "w2-teil",
+        "frage": "1.200 unveränderte Fälle nach Freigabe vorab übermitteln; 40 separat prüfen",
+        "posten": "Zusätzliche separate Dateiprüfung",
+        "betrag": 6000,
+        "bcmHebel": "Geteilte Zahlungsläufe und eindeutige Referenzen erproben.",
+        "herleitung": "100 Zusatzstunden × 60 €."
+      },
+      {
+        "id": "w2-gesamt",
+        "frage": "Einen gemeinsamen Lauf nach Abgleich, mit Rückfall auf geprüfte Teilmenge vor Frist",
+        "posten": "Zusätzlicher Abgleich und Rückfallprüfung",
+        "betrag": 9000,
+        "bcmHebel": "Zeitpuffer und Freigabevertretung testen.",
+        "herleitung": "150 Zusatzstunden × 60 €."
+      },
+      {
+        "id": "w3-modul",
+        "frage": "80 Modulbüroplätze ab Freitag vorbereiten",
+        "posten": "Vier Wochen Modulbüros",
+        "betrag": 96000,
+        "bcmHebel": "Vorab geprüfte Ausweichverträge.",
+        "herleitung": "80 Plätze × 1.200 € je Vierwochenzeitraum."
+      },
+      {
+        "id": "w3-rahmen",
+        "frage": "35 Plätze über vorhandenen Rahmenvertrag ab Donnerstag vorbereiten",
+        "posten": "Vier Wochen Rahmenvertragsplätze",
+        "betrag": 35000,
+        "bcmHebel": "Rahmenvertrag und Kapazitätsgrenzen testen.",
+        "herleitung": "35 Plätze × 1.000 € je Vierwochenzeitraum."
+      },
+      {
+        "id": "w4-schichten",
+        "frage": "Längere Öffnung in getrennten kurzen Schichten",
+        "posten": "Zusätzliche Schichtzulagen und Vertretung",
+        "betrag": 24000,
+        "bcmHebel": "Schichtplan und Personalreserve vorbereiten.",
+        "herleitung": "400 Zusatzstunden × 60 €."
+      },
+      {
+        "id": "w4-nacharbeit",
+        "frage": "Reduzierte Öffnung mit geschützter Nacharbeit",
+        "posten": "Zusätzlicher Rückruf- und Termindienst",
+        "betrag": 15000,
+        "bcmHebel": "Terminnotfallplan und Rückrufsystem.",
+        "herleitung": "250 Zusatzstunden × 60 €."
+      },
+      {
+        "id": "w5-triage",
+        "frage": "Zentrale Härtefall-Triage für alle Ämter",
+        "posten": "Triagekoordination",
+        "betrag": 12000,
+        "bcmHebel": "Gemeinsame Kritikalitätskriterien üben.",
+        "herleitung": "200 Zusatzstunden × 60 €."
+      },
+      {
+        "id": "w5-fach",
+        "frage": "Fachamtskontingente plus gemeinsame Härtefallreserve",
+        "posten": "Kontingentabgleich",
+        "betrag": 9000,
+        "bcmHebel": "Gemeinsames Rückstandsregister vorbereiten.",
+        "herleitung": "150 Zusatzstunden × 60 €."
+      }
+    ],
+    "versicherung": {
+      "text": "Unbestätigte Erstattung: nicht eingerechnet",
+      "betrag": 0,
+      "erlaeuterung": "Versicherung und mögliche Ansprüche sind offen; keine Erstattung zur Deckung unterstellt."
+    },
+    "jahreshaushalt": 310000000,
+    "fazit": "Verwaltung funktioniert, wenn Menschen auch unter Unsicherheit verlässlich zu ihren dringendsten Leistungen kommen – und Entscheidungen nachvollziehbar bleiben.",
+    "hinweis": "Fiktive Beispielrechnung und Rechtsannahmen; keine Haushalts-, Rechts- oder Versicherungsberatung. Zählgrößen überlappen; Kosten sind zusätzliche Modellaufwendungen, kein bestätigter Liquiditätsabfluss."
+  },
+  "sounds": {
+    "idle": {
+      "src": "/media/verwaltung/ambience.mp3",
+      "loop": true,
+      "volume": 0.2
+    }
+  },
+  "bewertungskriterien": [
+    "Rollenverständnis",
+    "Kommunikation",
+    "Entscheidungsfähigkeit",
+    "Zusammenarbeit",
+    "Krisenmanagement",
+    "Priorisierung",
+    "Dokumentation"
+  ],
+  "protokollKriterien": [
+    "Zuständigkeit und Eilweg (W3)",
+    "Existenzsicherung und Zahlungsprüfung (W2)",
+    "Kapazitätsverteilung (W1/W5)",
+    "Deckung und Vergabebegründung (W3)",
+    "Personalvertretung (W4)",
+    "Datenschutz und Verfügbarkeit (LK09/LK20)",
+    "Schnittstelle Gefahrenabwehr (LK18)",
+    "Übergabe und Wiederanlauf (LK27)"
+  ],
+  "urkunde": {
+    "veranstaltung": "BCM-Krisensimulation „Das Rathaus bleibt zu“"
+  }
+}

@@ -1,0 +1,3368 @@
+{
+ "szenario": "scenario.nordtech.json",
+ "szenarioId": "nordtech-7-tage-ausnahmezustand",
+ "zeitpunkt": "2026-12-30T11:41:24.035Z",
+ "beschleunigung": "Countdown 0 s; Lagen per Zeitsprung",
+ "orakel": "tools/qa/orakel.js (eigene Logik aus der Drehbuch-Spezifikation)",
+ "orakelSelbsttest": {
+  "Entscheidungskombination": {
+   "lauf": "E01",
+   "umgedrehteEntscheidungen": 13,
+   "falscheEmpfaenger": 13,
+   "vertauschteReihenfolge": 26,
+   "erkannt": true,
+   "beispiele": [
+    "Zusatz fehlt auf LK12",
+    "SK34: Rolle falsche-rolle statt it-service-desk",
+    "Plan: LK21 vor LK15"
+   ]
+  },
+  "Dauer × Schwerpunkt": {
+   "lauf": "D45-ausgewogen",
+   "umgedrehteEntscheidungen": 13,
+   "falscheEmpfaenger": 6,
+   "vertauschteReihenfolge": 17,
+   "erkannt": true,
+   "beispiele": [
+    "Zusatz fehlt auf LK12",
+    "SK40: Rolle falsche-rolle statt leitung-produktion",
+    "Plan: LK12 vor LK15"
+   ]
+  }
+ },
+ "laeufe": 41,
+ "fehlgeschlagen": 0,
+ "ergebnisse": [
+  {
+   "id": "E01",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114049-wkte",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 350000,
+     "brutto": 4610000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3210000,
+     "posten": [
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4610000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3210000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "E02",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114050-vbyi",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2350000,
+     "brutto": 6610000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5210000,
+     "posten": [
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 6610000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5210000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "E03",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114051-4hcn",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 500000,
+     "brutto": 4760000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3360000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4760000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3360000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "E04",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114052-t00t",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2500000,
+     "brutto": 6760000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5360000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 6760000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5360000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E05",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114053-rq91",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 950000,
+     "brutto": 5210000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3810000,
+     "posten": [
+      "kundenkommunikation",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 5210000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3810000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "E06",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114054-et4r",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2950000,
+     "brutto": 7210000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5810000,
+     "posten": [
+      "kundenkommunikation",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 7210000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5810000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E07",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114055-fyf7",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 1100000,
+     "brutto": 5360000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3960000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 5360000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3960000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E08",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114056-3vth",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 3100000,
+     "brutto": 7360000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5960000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 7360000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5960000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E09",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114057-fy28",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 0,
+     "brutto": 4260000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 2860000,
+     "posten": []
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4260000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 2860000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "E10",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114057-cdp2",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2000000,
+     "brutto": 6260000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 4860000,
+     "posten": [
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 6260000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 4860000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "E11",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114058-9vzc",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 150000,
+     "brutto": 4410000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3010000,
+     "posten": [
+      "datenschutz-verspaetet"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4410000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3010000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "E12",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114059-rfc9",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2150000,
+     "brutto": 6410000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5010000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 6410000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5010000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E13",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114100-p9jn",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 600000,
+     "brutto": 4860000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3460000,
+     "posten": [
+      "kundenkommunikation"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4860000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3460000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "E14",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114101-46kv",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2600000,
+     "brutto": 6860000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5460000,
+     "posten": [
+      "kundenkommunikation",
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 6860000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5460000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E15",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114101-5bzg",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 750000,
+     "brutto": 5010000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3610000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 5010000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3610000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E16",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114102-p4au",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2750000,
+     "brutto": 7010000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5610000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 7010000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5610000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "D45-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114103-croj",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 350000,
+     "brutto": 4610000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3210000,
+     "posten": [
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK18→geschaeftsfuehrerin-vertrieb"
+    ],
+    "bilanz": {
+     "summe": 4610000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3210000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 6,
+   "mails": 6
+  },
+  {
+   "id": "D45-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114104-l3e5",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2350000,
+     "brutto": 6610000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5210000,
+     "posten": [
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK01→leiter-it",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK47→kaufmaennische-leiterin-cfo",
+     "SK18→geschaeftsfuehrerin-vertrieb"
+    ],
+    "bilanz": {
+     "summe": 6610000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5210000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 7,
+   "mails": 7
+  },
+  {
+   "id": "D45-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114105-l6sf",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 500000,
+     "brutto": 4760000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3360000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK01→leiter-it",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo"
+    ],
+    "bilanz": {
+     "summe": 4760000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3360000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 8,
+   "mails": 8
+  },
+  {
+   "id": "D45-produktion",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "produktion",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114106-tcga",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2500000,
+     "brutto": 6760000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5360000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→leitung-produktion",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK18→geschaeftsfuehrerin-vertrieb"
+    ],
+    "bilanz": {
+     "summe": 6760000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5360000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 9,
+   "mails": 9
+  },
+  {
+   "id": "D45-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114106-kjxb",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 950000,
+     "brutto": 5210000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3810000,
+     "posten": [
+      "kundenkommunikation",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo"
+    ],
+    "bilanz": {
+     "summe": 5210000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3810000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 7,
+   "mails": 7
+  },
+  {
+   "id": "D60-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114107-pm4l",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2950000,
+     "brutto": 7210000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5810000,
+     "posten": [
+      "kundenkommunikation",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→leitung-produktion",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK18→geschaeftsfuehrerin-vertrieb",
+     "SK42→leitung-produktion"
+    ],
+    "bilanz": {
+     "summe": 7210000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5810000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 12,
+   "mails": 12
+  },
+  {
+   "id": "D60-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114108-9n1g",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 1100000,
+     "brutto": 5360000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3960000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→leitung-produktion",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK47→kaufmaennische-leiterin-cfo",
+     "SK18→geschaeftsfuehrerin-vertrieb",
+     "SK15→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 5360000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3960000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 12,
+   "mails": 12
+  },
+  {
+   "id": "D60-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114109-bl6n",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 3100000,
+     "brutto": 7360000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5960000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK42→leitung-produktion"
+    ],
+    "bilanz": {
+     "summe": 7360000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5960000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 12,
+   "mails": 12
+  },
+  {
+   "id": "D60-produktion",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "produktion",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114109-usaj",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 0,
+     "brutto": 4260000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 2860000,
+     "posten": []
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→leitung-produktion",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK18→geschaeftsfuehrerin-vertrieb",
+     "SK42→leitung-produktion"
+    ],
+    "bilanz": {
+     "summe": 4260000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 2860000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 10,
+   "mails": 10
+  },
+  {
+   "id": "D60-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114110-ut3e",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2000000,
+     "brutto": 6260000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 4860000,
+     "posten": [
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK01→leiter-it",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→geschaeftsfuehrerin-vertrieb",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK33→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 6260000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 4860000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 11,
+   "mails": 11
+  },
+  {
+   "id": "D90-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114111-q85g",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 150000,
+     "brutto": 4410000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3010000,
+     "posten": [
+      "datenschutz-verspaetet"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4410000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3010000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "D90-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114111-x073",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2150000,
+     "brutto": 6410000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5010000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK05",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK23→notfallmanagement-bcm",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK47→kaufmaennische-leiterin-cfo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 6410000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5010000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "D90-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114112-paqp",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 600000,
+     "brutto": 4860000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3460000,
+     "posten": [
+      "kundenkommunikation"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK02→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK47→kaufmaennische-leiterin-cfo",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4860000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3460000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "D90-produktion",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "produktion",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114113-o0x4",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2600000,
+     "brutto": 6860000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5460000,
+     "posten": [
+      "kundenkommunikation",
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK45→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK18→geschaeftsfuehrerin-vertrieb",
+     "SK33→kommunikation-marketing",
+     "SK42→leitung-produktion"
+    ],
+    "bilanz": {
+     "summe": 6860000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5460000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "D90-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114114-mzbv",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 750000,
+     "brutto": 5010000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3610000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK10",
+     "LK12",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→geschaeftsfuehrerin-vertrieb",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 5010000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3610000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "D120-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114115-2un3",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2750000,
+     "brutto": 7010000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5610000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "loesegeld"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK05",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK03→leiterin-personal",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK08→kaufmaennische-leiterin-cfo",
+     "SK11→leiter-einkauf",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 7010000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5610000
+    }
+   },
+   "lagen": 15,
+   "zustellungen": 19,
+   "mails": 19
+  },
+  {
+   "id": "D120-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114116-zij6",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 350000,
+     "brutto": 4610000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3210000,
+     "posten": [
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK05",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK45→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK03→leiterin-personal",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK11→leiter-einkauf",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK47→kaufmaennische-leiterin-cfo",
+     "SK37→kundenservice-callcenter",
+     "SK15→notfallmanagement-bcm",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4610000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3210000
+    }
+   },
+   "lagen": 15,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "D120-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114117-e99c",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2350000,
+     "brutto": 6610000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5210000,
+     "posten": [
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK12",
+     "LK14",
+     "LK25",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK02→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK38→it-service-desk",
+     "SK32→leiter-einkauf",
+     "SK33→kommunikation-marketing",
+     "SK49→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 6610000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5210000
+    }
+   },
+   "lagen": 15,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D120-produktion",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "produktion",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114117-710p",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 500000,
+     "brutto": 4760000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3360000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK12",
+     "LK21",
+     "LK14",
+     "LK25",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK18→geschaeftsfuehrerin-vertrieb",
+     "SK15→notfallmanagement-bcm",
+     "SK38→it-service-desk",
+     "SK32→leiter-einkauf",
+     "SK33→kommunikation-marketing",
+     "SK49→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 4760000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3360000
+    }
+   },
+   "lagen": 15,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D120-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "proaktiv",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114118-z96d",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2500000,
+     "brutto": 6760000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5360000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK07",
+     "LK09",
+     "LK17",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK21",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK34→it-service-desk",
+     "SK40→leitung-produktion",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK35→kundenservice-callcenter",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK19→leiter-it",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK28→leiterin-personal",
+     "SK29→kaufmaennische-leiterin-cfo",
+     "SK32→leiter-einkauf",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 6760000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5360000
+    }
+   },
+   "lagen": 15,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "D180-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114119-eqwz",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 950000,
+     "brutto": 5210000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3810000,
+     "posten": [
+      "kundenkommunikation",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK05",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK13",
+     "LK21",
+     "LK14",
+     "LK25",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→standortleitung-werk-sued",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK06→key-account-automotive",
+     "SK25→key-account-pharma",
+     "SK08→kaufmaennische-leiterin-cfo",
+     "SK11→leiter-einkauf",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK14→inventuren-spezialprozesse",
+     "SK09→debitorenbuchhaltung",
+     "SK10→debitorenmanagement",
+     "SK19→leiter-it",
+     "SK02→it-mitarbeiter",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK13→erp-beratung",
+     "SK48→erp-stammdaten",
+     "SK38→it-service-desk",
+     "SK33→kommunikation-marketing",
+     "SK49→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 5210000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3810000
+    }
+   },
+   "lagen": 21,
+   "zustellungen": 24,
+   "mails": 24
+  },
+  {
+   "id": "D180-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "melden",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114120-iba5",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 2950000,
+     "brutto": 7210000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5810000,
+     "posten": [
+      "kundenkommunikation",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK05",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK13",
+     "LK21",
+     "LK14",
+     "LK25",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→standortleitung-werk-sued",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK06→key-account-automotive",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK25→key-account-pharma",
+     "SK04→leiterin-personal",
+     "SK11→leiter-einkauf",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK14→inventuren-spezialprozesse",
+     "SK09→debitorenbuchhaltung",
+     "SK10→debitorenmanagement",
+     "SK27→leiter-it",
+     "SK02→it-mitarbeiter",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK47→kaufmaennische-leiterin-cfo",
+     "SK37→kundenservice-callcenter",
+     "SK13→erp-beratung",
+     "SK15→notfallmanagement-bcm",
+     "SK48→erp-stammdaten",
+     "SK38→it-service-desk",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 7210000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5810000
+    }
+   },
+   "lagen": 21,
+   "zustellungen": 25,
+   "mails": 25
+  },
+  {
+   "id": "D180-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114121-5qyh",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 1100000,
+     "brutto": 5360000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 3960000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK23",
+     "LK05",
+     "LK07",
+     "LK08",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK10",
+     "LK12",
+     "LK21",
+     "LK14",
+     "LK25",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→standortleitung-werk-sued",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK06→key-account-automotive",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK25→key-account-pharma",
+     "SK04→leiterin-personal",
+     "SK11→leiter-einkauf",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK14→inventuren-spezialprozesse",
+     "SK09→debitorenbuchhaltung",
+     "SK10→debitorenmanagement",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK19→leiter-it",
+     "SK02→it-mitarbeiter",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK13→erp-beratung",
+     "SK48→erp-stammdaten",
+     "SK38→it-service-desk",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 5360000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 3960000
+    }
+   },
+   "lagen": 21,
+   "zustellungen": 25,
+   "mails": 25
+  },
+  {
+   "id": "D180-produktion",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "produktion",
+   "entscheidungen": {
+    "W1": "am-netz",
+    "W2": "abwarten",
+    "W3": "abwarten",
+    "W4": "gezahlt"
+   },
+   "sitzung": "20261230114122-a1d2",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 3100000,
+     "brutto": 7360000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 5960000,
+     "posten": [
+      "datenschutz-verspaetet",
+      "kundenkommunikation",
+      "loesegeld",
+      "ot-ausbreitung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK07",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK12",
+      "erwartet": true
+     },
+     {
+      "id": "SK27",
+      "bei": "LK17",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK04",
+     "LK05",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK21",
+     "LK14",
+     "LK25",
+     "LK15",
+     "LK26"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→standortleitung-werk-sued",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK43→geschaeftsfuehrerin-vertrieb",
+     "SK05→geschaeftsfuehrerin-vertrieb",
+     "SK06→key-account-automotive",
+     "SK25→key-account-pharma",
+     "SK08→kaufmaennische-leiterin-cfo",
+     "SK11→leiter-einkauf",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK14→inventuren-spezialprozesse",
+     "SK09→debitorenbuchhaltung",
+     "SK10→debitorenmanagement",
+     "SK44→geschaeftsfuehrer-ceo",
+     "SK27→leiter-it",
+     "SK02→it-mitarbeiter",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK13→erp-beratung",
+     "SK48→erp-stammdaten",
+     "SK38→it-service-desk",
+     "SK33→kommunikation-marketing",
+     "SK42→leitung-produktion",
+     "SK49→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 7360000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 5960000
+    }
+   },
+   "lagen": 21,
+   "zustellungen": 26,
+   "mails": 26
+  },
+  {
+   "id": "D180-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "trennen",
+    "W2": "proaktiv",
+    "W3": "melden",
+    "W4": "nicht-gezahlt"
+   },
+   "sitzung": "20261230114123-iyhp",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 4260000,
+     "extra": 0,
+     "brutto": 4260000,
+     "erstattung": 1400000,
+     "beimUnternehmen": 2860000,
+     "posten": []
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK01",
+     "LK16",
+     "LK02",
+     "LK22",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK07",
+     "LK09",
+     "LK24",
+     "LK17",
+     "LK10",
+     "LK11",
+     "LK12",
+     "LK21",
+     "LK14",
+     "LK15"
+    ],
+    "zustellungen": [
+     "SK40→leitung-produktion",
+     "SK45→standortleitung-werk-sued",
+     "SK21→notfallmanagement-bcm",
+     "SK01→leiter-it",
+     "SK22→kaufmaennische-leiterin-cfo",
+     "SK35→kundenservice-callcenter",
+     "SK06→key-account-automotive",
+     "SK25→key-account-pharma",
+     "SK11→leiter-einkauf",
+     "SK46→geschaeftsfuehrerin-vertrieb",
+     "SK41→leitung-qualitaet",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK14→inventuren-spezialprozesse",
+     "SK09→debitorenbuchhaltung",
+     "SK10→debitorenmanagement",
+     "SK02→it-mitarbeiter",
+     "SK17→geschaeftsfuehrer-ceo",
+     "SK37→kundenservice-callcenter",
+     "SK28→leiterin-personal",
+     "SK13→erp-beratung",
+     "SK48→erp-stammdaten",
+     "SK38→it-service-desk",
+     "SK33→kommunikation-marketing"
+    ],
+    "bilanz": {
+     "summe": 4260000,
+     "versicherung": 1400000,
+     "versicherungText": "Mögliche Erstattung durch die Cyberversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,4 Mio. € ist eine unbestätigte Modellannahme; Vertragsbedingungen, Selbstbehalte, Ausschlüsse und die Anerkennung einzelner Kostenpositionen sind nicht bewertet. Ein Lösegeld ist darin nicht enthalten.",
+     "eigenanteil": 2860000
+    }
+   },
+   "lagen": 21,
+   "zustellungen": 23,
+   "mails": 23
+  }
+ ]
+}
