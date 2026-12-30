@@ -1,0 +1,5287 @@
+{
+ "szenario": "scenario.waterkant.json",
+ "szenarioId": "waterkant-rechenzentrum",
+ "zeitpunkt": "2026-12-30T11:41:40.487Z",
+ "beschleunigung": "Countdown 0 s; Lagen per Zeitsprung",
+ "orakel": "tools/qa/orakel.js (eigene Logik aus der Drehbuch-Spezifikation)",
+ "orakelSelbsttest": {
+  "Entscheidungskombination": {
+   "lauf": "E01",
+   "umgedrehteEntscheidungen": 16,
+   "falscheEmpfaenger": 16,
+   "vertauschteReihenfolge": 30,
+   "erkannt": true,
+   "beispiele": [
+    "Zusatz fehlt auf LK08",
+    "SK03: Rolle falsche-rolle statt leiter-it",
+    "Plan: LK22 vor LK27"
+   ]
+  },
+  "Dauer × Schwerpunkt": {
+   "lauf": "D45-ausgewogen",
+   "umgedrehteEntscheidungen": 13,
+   "falscheEmpfaenger": 14,
+   "vertauschteReihenfolge": 25,
+   "erkannt": true,
+   "beispiele": [
+    "Zusatz fehlt auf LK27",
+    "SK03: Rolle falsche-rolle statt leiter-it",
+    "Plan: LK22 vor LK27"
+   ]
+  }
+ },
+ "laeufe": 57,
+ "fehlgeschlagen": 0,
+ "ergebnisse": [
+  {
+   "id": "E01",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114048-ev7t",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 475000,
+     "brutto": 3651000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2051000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3651000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2051000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E02",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114050-4o30",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 490000,
+     "brutto": 3666000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2066000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3666000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2066000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E03",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114051-g362",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E04",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114052-df3o",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E05",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114053-f3hb",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 490000,
+     "brutto": 3666000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2066000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3666000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2066000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E06",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114054-t4jf",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E07",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114055-7wxj",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "E08",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114056-q86k",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 535000,
+     "brutto": 3711000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2111000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3711000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2111000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E09",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114056-ee8s",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 490000,
+     "brutto": 3666000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2066000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3666000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2066000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E10",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114057-mz4w",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "E11",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114058-f0r3",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E12",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114059-eo56",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 535000,
+     "brutto": 3711000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2111000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3711000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2111000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "E13",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114100-g3x8",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E14",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114101-ociz",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E15",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114102-c4oe",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 535000,
+     "brutto": 3711000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2111000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3711000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2111000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E16",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114103-l34w",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 550000,
+     "brutto": 3726000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2126000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3726000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2126000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E17",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114104-lnk4",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 470000,
+     "brutto": 3646000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2046000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3646000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2046000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E18",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114105-6fa1",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 485000,
+     "brutto": 3661000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2061000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3661000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2061000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "E19",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114106-rdhj",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 500000,
+     "brutto": 3676000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2076000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3676000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2076000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E20",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114107-3jn7",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 515000,
+     "brutto": 3691000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2091000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3691000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2091000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "E21",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114108-tty2",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 485000,
+     "brutto": 3661000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2061000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3661000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2061000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E22",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114109-t1n2",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 500000,
+     "brutto": 3676000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2076000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3676000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2076000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E23",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114109-zu9m",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 515000,
+     "brutto": 3691000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2091000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3691000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2091000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "E24",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114110-l9ff",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 530000,
+     "brutto": 3706000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2106000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3706000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2106000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E25",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114111-fruk",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 485000,
+     "brutto": 3661000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2061000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerkulanz",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3661000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2061000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "E26",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114112-7x8g",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 500000,
+     "brutto": 3676000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2076000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3676000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2076000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 19,
+   "mails": 19
+  },
+  {
+   "id": "E27",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114114-g2i0",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 515000,
+     "brutto": 3691000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2091000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerkulanz",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3691000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2091000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "E28",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114115-w9z7",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 530000,
+     "brutto": 3706000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2106000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3706000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2106000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 19,
+   "mails": 19
+  },
+  {
+   "id": "E29",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114116-u30g",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 500000,
+     "brutto": 3676000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2076000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerkulanz",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3676000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2076000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E30",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114116-79ak",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 515000,
+     "brutto": 3691000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2091000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3691000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2091000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "E31",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114117-y6ww",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 530000,
+     "brutto": 3706000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2106000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerkulanz",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3706000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2106000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "E32",
+   "gruppe": "Entscheidungskombination",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114118-2xem",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 545000,
+     "brutto": 3721000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2121000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3721000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2121000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "D45-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114119-2gc3",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 475000,
+     "brutto": 3651000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2051000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-it",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK43→leiter-arbeitssicherheit",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3651000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2051000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "D45-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114119-0nui",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 490000,
+     "brutto": 3666000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2066000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-it",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3666000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2066000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "D45-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114120-mtm8",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-it",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK43→leiter-arbeitssicherheit",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "D45-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114121-k6hg",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-it",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "D45-betrieb",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 45,
+   "schwerpunkt": "betrieb",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114122-ke6i",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 490000,
+     "brutto": 3666000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2066000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": []
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-it",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK28→leiter-it",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3666000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2066000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "D60-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114123-gl73",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "D60-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114123-ery7",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerplanung",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 13,
+   "mails": 13
+  },
+  {
+   "id": "D60-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114124-wloe",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 535000,
+     "brutto": 3711000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2111000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3711000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2111000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 14,
+   "mails": 14
+  },
+  {
+   "id": "D60-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114125-lj71",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 490000,
+     "brutto": 3666000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2066000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK43→leiter-arbeitssicherheit",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3666000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2066000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 15,
+   "mails": 15
+  },
+  {
+   "id": "D60-betrieb",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 60,
+   "schwerpunkt": "betrieb",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114126-vmot",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→leiter-it",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK43→leiter-arbeitssicherheit",
+     "SK44→partnerbetreuung",
+     "SK28→leiter-it",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 9,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D90-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114127-6kt4",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 13,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D90-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114128-w6e3",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 535000,
+     "brutto": 3711000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2111000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK18",
+     "LK20",
+     "LK22",
+     "LK24",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK04→leiter-arbeitssicherheit",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK27→leiter-finanzen-cfo",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3711000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2111000
+    }
+   },
+   "lagen": 12,
+   "zustellungen": 21,
+   "mails": 21
+  },
+  {
+   "id": "D90-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114129-pup5",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 505000,
+     "brutto": 3681000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2081000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK07",
+     "LK09",
+     "LK10",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3681000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2081000
+    }
+   },
+   "lagen": 12,
+   "zustellungen": 16,
+   "mails": 16
+  },
+  {
+   "id": "D90-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114130-2dyx",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 520000,
+     "brutto": 3696000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2096000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK11→partnerbetreuung",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3696000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2096000
+    }
+   },
+   "lagen": 12,
+   "zustellungen": 17,
+   "mails": 17
+  },
+  {
+   "id": "D90-betrieb",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 90,
+   "schwerpunkt": "betrieb",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114131-20pj",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 535000,
+     "brutto": 3711000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2111000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerkulanz",
+      "preisuebertragung",
+      "reihenfolgegleich"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK12",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→geschaeftsfuehrer-ceo",
+     "SK08→leiter-it",
+     "SK35→leiter-it",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK16→geschaeftsfuehrer-ceo",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK28→leiter-it",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3711000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2111000
+    }
+   },
+   "lagen": 12,
+   "zustellungen": 18,
+   "mails": 18
+  },
+  {
+   "id": "D120-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "herunterfahren",
+    "W2": "spaeter",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114132-431f",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 550000,
+     "brutto": 3726000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2126000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerkulanz",
+      "preisuebertragung"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK10",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK04→leiter-arbeitssicherheit",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK11→partnerbetreuung",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK23→online-shop-leitung",
+     "SK24→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3726000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2126000
+    }
+   },
+   "lagen": 15,
+   "zustellungen": 19,
+   "mails": 19
+  },
+  {
+   "id": "D120-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114133-mwlr",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 470000,
+     "brutto": 3646000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2046000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK18",
+     "LK20",
+     "LK22",
+     "LK24",
+     "LK26",
+     "LK27",
+     "LK28"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK04→leiter-arbeitssicherheit",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK11→partnerbetreuung",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK27→leiter-finanzen-cfo",
+     "SK39→online-shop-leitung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3646000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2046000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 21,
+   "mails": 21
+  },
+  {
+   "id": "D120-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114134-pdml",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 485000,
+     "brutto": 3661000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2061000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK07",
+     "LK09",
+     "LK10",
+     "LK13",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK23",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK11→partnerbetreuung",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK41→rz-betrieb",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK23→online-shop-leitung",
+     "SK29→rz-betrieb",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3661000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2061000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 20,
+   "mails": 20
+  },
+  {
+   "id": "D120-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114134-jasm",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 500000,
+     "brutto": 3676000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2076000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK18",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK11→partnerbetreuung",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK41→rz-betrieb",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK23→online-shop-leitung",
+     "SK24→leiterin-kommunikation-pr",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK43→leiter-arbeitssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3676000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2076000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 19,
+   "mails": 19
+  },
+  {
+   "id": "D120-betrieb",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 120,
+   "schwerpunkt": "betrieb",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "bergen",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114135-la1s",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 515000,
+     "brutto": 3691000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2091000,
+     "posten": [
+      "ausweichausbau",
+      "bergung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK12",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK20",
+     "LK22",
+     "LK25",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK16→geschaeftsfuehrer-ceo",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-finanzen-cfo",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→leiterin-kommunikation-pr",
+     "SK43→leiter-arbeitssicherheit",
+     "SK45→online-shop-leitung",
+     "SK44→partnerbetreuung",
+     "SK28→it-support-filialen",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK39→online-shop-leitung",
+     "SK32→geschaeftsfuehrer-ceo"
+    ],
+    "bilanz": {
+     "summe": 3691000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2091000
+    }
+   },
+   "lagen": 14,
+   "zustellungen": 22,
+   "mails": 22
+  },
+  {
+   "id": "D180-ausgewogen",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "ausgewogen",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114136-atnb",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 485000,
+     "brutto": 3661000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2061000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK10",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK19",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK23",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK04→leiter-arbeitssicherheit",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK10→regionalleiter-filialen-sued",
+     "SK11→partnerbetreuung",
+     "SK12→leiter-finanzen-cfo",
+     "SK41→rz-betrieb",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-einkauf",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK22→informationssicherheit",
+     "SK23→online-shop-leitung",
+     "SK24→kundenservice-hotline",
+     "SK25→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK31→leiterin-logistik-zentrallager",
+     "SK32→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 3661000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2061000
+    }
+   },
+   "lagen": 18,
+   "zustellungen": 23,
+   "mails": 23
+  },
+  {
+   "id": "D180-fuehrung",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "fuehrung",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "minimal",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114137-6wui",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 500000,
+     "brutto": 3676000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2076000,
+     "posten": [
+      "ausweichminimal",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK14",
+     "LK15",
+     "LK18",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK24",
+     "LK26",
+     "LK27",
+     "LK28"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK04→leiter-arbeitssicherheit",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK10→regionalleiter-filialen-sued",
+     "SK11→partnerbetreuung",
+     "SK41→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK17→leiterin-logistik-zentrallager",
+     "SK18→leiter-einkauf",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK24→kundenservice-hotline",
+     "SK25→leiterin-kommunikation-pr",
+     "SK40→informationssicherheit",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK44→partnerbetreuung",
+     "SK27→leiter-finanzen-cfo",
+     "SK39→online-shop-leitung",
+     "SK32→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 3676000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2076000
+    }
+   },
+   "lagen": 18,
+   "zustellungen": 25,
+   "mails": 25
+  },
+  {
+   "id": "D180-it",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "it",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114137-wc5u",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 515000,
+     "brutto": 3691000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2091000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerplanung",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK07",
+     "LK09",
+     "LK10",
+     "LK13",
+     "LK14",
+     "LK15",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK23",
+     "LK26",
+     "LK27",
+     "LK28"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK11→partnerbetreuung",
+     "SK10→regionalleiter-filialen-sued",
+     "SK12→leiter-finanzen-cfo",
+     "SK41→rz-betrieb",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK18→leiter-einkauf",
+     "SK19→leiter-it",
+     "SK21→leiter-arbeitssicherheit",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK22→informationssicherheit",
+     "SK24→kundenservice-hotline",
+     "SK25→leiterin-kommunikation-pr",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK31→leiterin-logistik-zentrallager",
+     "SK39→online-shop-leitung",
+     "SK32→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 3691000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2091000
+    }
+   },
+   "lagen": 18,
+   "zustellungen": 22,
+   "mails": 22
+  },
+  {
+   "id": "D180-kunden",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "kunden",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "frueh",
+    "W3": "abwarten",
+    "W4": "ausbauen",
+    "W5": "eigene"
+   },
+   "sitzung": "20261230114138-9nhu",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 530000,
+     "brutto": 3706000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2106000,
+     "posten": [
+      "ausweichausbau",
+      "nacherfassung",
+      "partnerabwanderung",
+      "partnerplanung",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK45",
+      "bei": "LK25",
+      "erwartet": false
+     },
+     {
+      "id": "SK44",
+      "bei": "LK27",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK05",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK11",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK18",
+     "LK20",
+     "LK21",
+     "LK22",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK04→leiter-arbeitssicherheit",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK10→regionalleiter-filialen-sued",
+     "SK11→partnerbetreuung",
+     "SK12→leiter-finanzen-cfo",
+     "SK41→rz-betrieb",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK17→leiterin-logistik-zentrallager",
+     "SK18→leiter-einkauf",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK23→online-shop-leitung",
+     "SK24→kundenservice-hotline",
+     "SK25→leiterin-kommunikation-pr",
+     "SK20→geschaeftsfuehrer-ceo",
+     "SK40→informationssicherheit",
+     "SK44→partnerbetreuung",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK32→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 3706000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2106000
+    }
+   },
+   "lagen": 18,
+   "zustellungen": 25,
+   "mails": 25
+  },
+  {
+   "id": "D180-betrieb",
+   "gruppe": "Dauer × Schwerpunkt",
+   "minuten": 180,
+   "schwerpunkt": "betrieb",
+   "entscheidungen": {
+    "W1": "weiterlaufen",
+    "W2": "spaeter",
+    "W3": "bergen",
+    "W4": "minimal",
+    "W5": "gleichrangig"
+   },
+   "sitzung": "20261230114139-9cj6",
+   "ok": true,
+   "befunde": [],
+   "soll": {
+    "rechnung": {
+     "grund": 3176000,
+     "extra": 485000,
+     "brutto": 3661000,
+     "erstattung": 1600000,
+     "beimUnternehmen": 2061000,
+     "posten": [
+      "ausweichminimal",
+      "bergung",
+      "partnerkulanz",
+      "reihenfolgegleich",
+      "russeintrag"
+     ]
+    },
+    "folgekarten": [
+     {
+      "id": "SK41",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK42",
+      "bei": "LK14",
+      "erwartet": true
+     },
+     {
+      "id": "SK43",
+      "bei": "LK22",
+      "erwartet": true
+     }
+    ]
+   },
+   "ist": {
+    "lagen": [
+     "LK01",
+     "LK02",
+     "LK03",
+     "LK04",
+     "LK06",
+     "LK08",
+     "LK09",
+     "LK12",
+     "LK14",
+     "LK15",
+     "LK16",
+     "LK17",
+     "LK19",
+     "LK20",
+     "LK22",
+     "LK23",
+     "LK25",
+     "LK27"
+    ],
+    "zustellungen": [
+     "SK03→leiter-it",
+     "SK06→leiter-arbeitssicherheit",
+     "SK34→notfallmanagement-bcm",
+     "SK08→it-support-filialen",
+     "SK35→notfallmanagement-bcm",
+     "SK10→regionalleiter-filialen-sued",
+     "SK11→partnerbetreuung",
+     "SK12→leiter-finanzen-cfo",
+     "SK41→rz-betrieb",
+     "SK42→geschaeftsfuehrer-ceo",
+     "SK16→leiterin-logistik-zentrallager",
+     "SK13→facility-management",
+     "SK14→rz-betrieb",
+     "SK21→leiter-arbeitssicherheit",
+     "SK18→leiter-einkauf",
+     "SK19→leiter-it",
+     "SK46→geschaeftsfuehrer-ceo",
+     "SK24→kundenservice-hotline",
+     "SK25→leiterin-kommunikation-pr",
+     "SK40→informationssicherheit",
+     "SK43→leiter-arbeitssicherheit",
+     "SK28→it-support-filialen",
+     "SK38→regionalleiterin-filialen-nord",
+     "SK39→online-shop-leitung",
+     "SK32→leiterin-personal"
+    ],
+    "bilanz": {
+     "summe": 3661000,
+     "versicherung": 1600000,
+     "versicherungText": "Mögliche Erstattung durch Elektronik- und Betriebsunterbrechungsversicherung (optimistische Modellannahme, nicht bestätigt)",
+     "versicherungErlaeuterung": "Der Gesamtschaden steht brutto. Die Erstattung von bis zu 1,6 Mio. € ist eine unbestätigte Modellannahme; Wartungsauflagen (USV-Wartung überfällig), Selbstbehalte, Karenzzeit und die Anerkennung einzelner Kostenpositionen sind nicht bewertet.",
+     "eigenanteil": 2061000
+    }
+   },
+   "lagen": 18,
+   "zustellungen": 25,
+   "mails": 25
+  }
+ ]
+}

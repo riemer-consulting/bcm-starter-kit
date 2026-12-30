@@ -37,7 +37,7 @@ const GESCHICHTEN = {
     { nr: 8, minuten: 180, sp: 'betrieb', wahl: { W1: 'herunterfahren', W2: 'frueh', W3: 'abwarten', W4: 'minimal', W5: 'gleichrangig' } }
   ]
 };
-const LAEUFE = (GESCHICHTEN[s.id] || []).map(l => Object.assign({ name: kurz(l.wahl) }, l));
+const LAEUFE = (GESCHICHTEN[s.id] || (s.id === "duennwerder-verwaltung" ? [45, 60, 90, 90, 90, 90, 120, 180].map((minuten,i) => ({nr:i+1,minuten,sp:[null,"leistungen",null,"fuehrung","ressourcen","vertrauen","leistungen",null][i],wahl:Object.fromEntries(s.weichen.map((w,j)=>[w.id,w.optionen[(i>> (j%3)) & 1].id]))})) : [])).map(l => Object.assign({ name: kurz(l.wahl) }, l));
 w(`# ${s.company.name} – durchgespielte Geschichten zur fachlichen Prüfung`, '',
   `Stand: ${new Date().toISOString().slice(0, 10)} · Alle Angaben fiktiv. Erzeugt direkt aus dem Werkzeug: genau diese Karten, Texte und Reihenfolgen sieht der Tisch.`, '',
   '## Auftrag', '',
@@ -128,7 +128,7 @@ LAEUFE.forEach(l => {
   const summe = basis + zusatz.reduce((a, p) => a + p.betrag, 0);
   const eigen = summe - n.versicherung.betrag;
   w('### Abschluss', '', n.einleitung, '',
-    `Rechnung: Grundschaden ${eur(basis)}${zusatz.length ? ' + aus Entscheidungen: ' + zusatz.map(p => `${p.posten} (${eur(p.betrag)})`).join('; ') : ' (keine Zusatzposten)'} = **${eur(summe)}**; ${n.versicherung.text}: − ${eur(n.versicherung.betrag)} → **beim Unternehmen bleiben ${eur(eigen)}** (${Math.round(eigen / (n.jahresumsatz * n.umsatzrendite) * 100)} % des Jahresgewinns).`, '',
+    `Rechnung: ${n.jahreshaushalt ? "Grundaufwand" : "Grundschaden"} ${eur(basis)}${zusatz.length ? ' + aus Entscheidungen: ' + zusatz.map(p => `${p.posten} (${eur(p.betrag)})`).join('; ') : ' (keine Zusatzposten)'} = **${eur(summe)}**; ${n.versicherung.text}: − ${eur(n.versicherung.betrag)} → **${n.jahreshaushalt ? "Haushaltswirkung" : "beim Unternehmen bleiben"} ${eur(eigen)}** (${n.jahreshaushalt ? Math.round(eigen / n.jahreshaushalt * 10000) / 100 : Math.round(eigen / (n.jahresumsatz * n.umsatzrendite) * 100)} % ${n.jahreshaushalt ? "des Jahreshaushalts" : "des Jahresgewinns"}).`, '',
     `*Fazit auf der Bühne:* ${n.fazit}`, '');
   w('### Debriefing in dieser Geschichte', '', ...s.moderationsleitfaden.debriefingFragen.map(q => '- ' + q), ...((sp && sp.debriefing) || []).map(q => '- *(Schwerpunkt)* ' + q), '');
 });

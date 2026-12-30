@@ -274,7 +274,10 @@ function zuruecklegen() { ['settings.json', 'run-state.json'].forEach(f => { con
     const { execFileSync } = require('child_process');
     let val = ''; try { val = execFileSync(process.execPath, ['server/validate.js'], { cwd: ROOT, encoding: 'utf8', env: Object.assign({}, process.env, { TABLETOP_DATA_DIR: DATADIR }) }); } catch (er) { val = (er.stdout || '') + (er.stderr || ''); }
     fs.unlinkSync(tmp);
-    const http404 = (await fetch(B + '/media/gibt-es-nicht.png')).status;
+    // Der synchrone Validator kann den Keep-Alive-Socket überleben. Ein neuer
+    // GET nach einem Transportfehler prüft dieselbe idempotente Ressource.
+    const missingURL = B + '/media/gibt-es-nicht.png';
+    const http404 = (await fetch(missingURL).catch(() => fetch(missingURL))).status;
     pruef('N10', 'Fehlende Mediendatei', /gibt-es-nicht\.png/.test(val) && /FEHLER|Fehler/.test(val) && http404 === 404, 'Prüfung meldet die fehlende Datei als Fehler, bevor geübt wird; Server liefert 404 statt Absturz', `Prüfung: „${(val.split('\n').find(l => /gibt-es-nicht/.test(l)) || '').trim()}“; HTTP ${http404}`);
 
     // N6b: dieselbe Überraschung, wenn ihre Pflichtrolle NICHT besetzt ist

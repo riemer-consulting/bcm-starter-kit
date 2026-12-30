@@ -165,6 +165,7 @@ function validateScenario(scenario, { simulations = 400 } = {}) {
     if (n.versicherung && n.versicherung.betrag > summe) errors.push('Abschluss: Versicherungsleistung ist höher als der Schaden.');
     if (!n.fazit) errors.push('Abschluss: kein Fazit hinterlegt.');
     if (!n.hinweis) warnings.push('Abschluss: kein Hinweis, dass es sich um eine fiktive Beispielrechnung handelt.');
+    if (n.jahreshaushalt !== undefined && (!Number.isFinite(n.jahreshaushalt) || n.jahreshaushalt <= 0 || n.jahresumsatz || n.umsatzrendite)) errors.push("Abschluss: Jahreshaushalt muss positiv sein und darf nicht mit Umsatzkennzahlen kombiniert werden.");
     if (n.umsatzrendite && (n.umsatzrendite <= 0 || n.umsatzrendite >= 1)) errors.push('Abschluss: Umsatzrendite muss als Anteil angegeben werden (z. B. 0.05).');
   }
 

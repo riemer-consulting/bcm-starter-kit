@@ -113,9 +113,15 @@ Im Ordner `docs/`:
 - `docs/review/05-waterkant-vollstaendiges-szenario.md` – das komplette Drehbuch mit Bestandsanalyse und Variantenprüfung
 - `docs/review/11-finaler-unabhaengiger-review.md` – unabhängige Prüfungen und Umgang mit den Befunden
 
+## Unterlagen zum Szenario Dünnwerder (öffentliche Verwaltung)
+
+- [Moderationshandbuch](docs/verwaltung-moderationshandbuch.md) – Vorbereitung, 90-Minuten-Ablauf, Rollen, Weichen und Abschluss.
+- [Drehbuch und Prüfnachweise](docs/verwaltung/drehbuch.md), [Varianten](docs/verwaltung/varianten.md), [fachlicher Prüfbericht](docs/verwaltung/fachpruefung.md).
+- Modell einer kreisfreien Stadt, gesperrtes Rathaus, sichere Ersatzarbeitsplätze und fristgebundene Leistungen. Landesrecht Niedersachsen ausschließlich als Übungsannahme.
+
 ## Prüfwerkzeuge und Review-Paket
 
-Für beide Drehbücher (Aufruf jeweils mit `data/scenario.<name>.json`):
+Für alle drei Drehbücher (Aufruf jeweils mit `data/scenario.<name>.json`):
 
 - `npm run pruefen` – Drehbuchprüfung (Pflichtfelder, Verweise, Medien, Rollenabdeckung)
 - `node tools/varianten.js <drehbuch> bericht.md` – alle 25 Kombinationen aus Dauer und Schwerpunkt und alle Entscheidungskombinationen
@@ -144,8 +150,8 @@ Das Review-Paket aus dem Abschluss der Prüfung liegt unter `docs/review/` (zwö
    einem Schritt ein (auch auf einem anderen Rechner), statt alles erneut
    einzutippen. Am Ende dieses Setups (Schritt 7) kannst du die aktuelle
    Konfiguration jederzeit wieder als neue Vorlage herunterladen.
-1. **Setup öffnen.** Oben zuerst das **Szenario** wählen (z. B. NordTech oder
-   Waterkant) — ein Wechsel setzt nur den Lauf zurück. Alle eingetragenen
+1. **Setup öffnen.** Oben zuerst das **Szenario** wählen (z. B. NordTech, Waterkant oder
+   Dünnwerder) — ein Wechsel setzt nur den Lauf zurück. Alle eingetragenen
    Personen bleiben erhalten; Rollen, die es im neuen Szenario genauso gibt
    (z. B. IT-Leitung, Personalleitung), bleiben zugewiesen, die übrigen wählst
    du neu. Die Auswahl wird gespeichert und
@@ -324,7 +330,7 @@ Meldungen (NordTech: ERP-Anmeldung hakt, Maschine 4 zeigt Dateien mit der
 Endung .shadowvault, keine Aufträge mehr; Waterkant: Batteriewarnung der
 USV, Geruch im Technikflur, Serverraum wird warm). Das
 Hintergrundgeräusch läuft dabei weiter. Vorboten kosten nur die im Drehbuch
-eingestellte Zeit (`standardablauf.vorbotenMinuten`, in beiden Drehbüchern
+eingestellte Zeit (`standardablauf.vorbotenMinuten`, in allen drei Drehbüchern
 3 Minuten; wird es knapp, mindestens 2 Minuten), ohne Sprechrunde. Erst dann folgt der Ausbruch. Die Übung
 durchläuft jeden Akt mindestens
 einmal und endet mit dem Wiederanlauf, gefolgt vom Abschluss (Nacharbeiten und
@@ -348,7 +354,7 @@ den Akt an, die Setup-Vorschau zeigt den geplanten Bogen.
 ## Ein Drehbuch erweitern oder ein neues anlegen
 
 Das Drehbuch liegt als lesbare JSON-Datei unter `data/scenario.<name>.json`.
-Mitgeliefert sind zwei vollständig unabhängige Beispielszenarien aus
+Mitgeliefert sind drei vollständig unabhängige Beispielszenarien aus
 unterschiedlichen Branchen:
 
 - `data/scenario.nordtech.json` — "7 Tage im Ausnahmezustand": Ransomware-Angriff
@@ -361,7 +367,9 @@ unterschiedlichen Branchen:
   Datenlücke, Saisonstart. Die frühere Fassung (Lagerbrand) liegt unter
   `data/archiv/` und wird nicht geladen.
 
-Beide dienen als Vorlage für eigene Branchen (z. B. Spedition, Handwerk,
+- `data/scenario.verwaltung.json` — „Das Rathaus bleibt zu“: Gebäude gesperrt, Fachverfahren beim gemeinsamen IT-Verbund verfügbar; Bürgerleistungen, Zuständigkeit, Haushalt, Personalvertretung und Öffentlichkeit.
+
+Die drei dienen als Vorlage für eigene Branchen (z. B. Spedition, Handwerk,
 Dienstleistung) — Datei kopieren, Inhalte ersetzen. Struktur:
 
 - `roles` / `roleGroups` — Personas und ihre Funktionsbereiche
@@ -467,7 +475,7 @@ Dienstleistung) — Datei kopieren, Inhalte ersetzen. Struktur:
   geholfen hätte), `optionalePosten[]` (zusätzlich `id` und `frage`, in der
   Moderation an-/abwählbar), `versicherung` (`text`, `betrag`),
   `jahresumsatz`, `umsatzrendite` (z. B. `0.05`), `fazit` und `hinweis`
-  (z. B. "Fiktive Beispielrechnung")
+  (z. B. "Fiktive Beispielrechnung"). Für Verwaltungen alternativ `jahreshaushalt` (jährliche Haushaltsaufwendungen; positiv, ohne `jahresumsatz`/`umsatzrendite`): Bilanz und Einordnung zeigen modellierte Haushaltswirkung statt Gewinn und Zusatzumsatz.
 
 **Drehbuch prüfen:** Nach jeder Änderung `npm run pruefen` ausführen. Die
 Prüfung kontrolliert Verweise auf Rollen, Prioritäten und feste Zeitangaben
@@ -512,9 +520,8 @@ Die Bühne fragt beim ersten Laden einmal per Klick ("Ton aktivieren") die
 Erlaubnis zur Audiowiedergabe ab (Browser blockieren Ton sonst), danach läuft
 alles automatisch mit.
 
-Beide Szenarien nutzen eine Dauerschleife für die Vorlaufphase
-(Maschinenraum bei NordTech, Lüfter und Klima im Rechenzentrum bei Waterkant)
-und Töne nur an Karten, bei denen ein Signal oder eine Einspielung die Lage
+Alle Szenarien nutzen eine Dauerschleife für die Vorlaufphase
+(Maschinenraum bei NordTech, Lüfter und Klima im Rechenzentrum bei Waterkant, leise Büroatmosphäre bei Dünnwerder) und Töne nur an Karten, bei denen ein Signal oder eine Einspielung die Lage
 trägt (Alarm, Anruf, Funk, Nachrichten). Jeder Ton endet von selbst, ist in
 der Moderation stummschaltbar und führt keine Fakten ein, die nicht auch auf
 der Karte stehen; Alarmtöne zeigen auf der Bühne „Übungseinspielung – kein

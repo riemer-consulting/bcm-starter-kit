@@ -1,6 +1,6 @@
 # Kurzanleitung: BCM Tabletop-Regie
 
-Die Tabletop-Regie führt eine Krisenstabsübung: Lagekarten erscheinen auf einer Bühne (Beamer oder zweiter Bildschirm), vertrauliche Karten gehen per E-Mail an einzelne Rollen, die Moderation steuert alles aus einer eigenen Ansicht. Enthalten sind zwei Szenarien: **NordTech** (Ransomware) und **Waterkant** (Brand im Rechenzentrum).
+Die Tabletop-Regie führt eine Krisenstabsübung: Lagekarten erscheinen auf einer Bühne (Beamer oder zweiter Bildschirm), vertrauliche Karten gehen per E-Mail an einzelne Rollen, die Moderation steuert alles aus einer eigenen Ansicht. Enthalten sind drei Szenarien: **NordTech** (Ransomware), **Waterkant** (Brand im Rechenzentrum) und **Dünnwerder** (öffentliche Verwaltung, gesperrtes Rathaus).
 
 ## 1. Voraussetzungen
 
@@ -22,7 +22,7 @@ Ohne `start.bat`: Ordner `tabletop-regie` öffnen, in die Adresszeile des Explor
 
 ## 3. Übung einrichten (Seite „Setup“)
 
-1. **Szenario:** NordTech oder Waterkant auswählen, „Szenario wechseln“.
+1. **Szenario:** NordTech, Waterkant oder Dünnwerder auswählen, „Szenario wechseln“.
 2. **E-Mail (optional):** Mailserver eintragen und „Einstellungen speichern“, mit „Test-E-Mail senden“ prüfen. Zum Ausprobieren **„Trockenlauf (Testmodus)“** aktivieren und eine eigene Adresse als Dummy-Adresse eintragen: Dann gehen alle Mails dorthin, mit Hinweis, wer eigentlich gemeint war.
 3. **Rollen:** Übungsdauer wählen und „Passende Rollen vorschlagen“ (oder „Alle“).
 4. **Teilnehmende:** Unter „Teilnehmer importieren (aus Excel oder CSV)“ Namen und E-Mail-Adressen einfügen und „Übernehmen“, dann „Auf Teams verteilen“ und „Teilnehmerliste speichern“. Zum Ausprobieren nur Testadressen verwenden.
@@ -51,6 +51,7 @@ Ohne `start.bat`: Ordner `tabletop-regie` öffnen, in die Adresszeile des Explor
 
 ## 6. Weitere Unterlagen
 
+- Dünnwerder-Moderationshandbuch: `docs/verwaltung-moderationshandbuch.md`
 - Waterkant-Moderationshandbuch: `docs/waterkant-moderationshandbuch.md`
 - NordTech-Unterlagen: `docs/` (Handbuch, Medienmatrix, Gesamtpaket)
 - Ausführliche Beschreibung der Anwendung: `README.md`

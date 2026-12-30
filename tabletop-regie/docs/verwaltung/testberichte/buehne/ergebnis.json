@@ -1,0 +1,347 @@
+{
+  "szenario": "scenario.verwaltung.json",
+  "zeitpunkt": "2026-12-30T11:44:26.790Z",
+  "ergebnisse": [
+    {
+      "id": "B",
+      "name": "Unterbrechung B7 (Verwaltungsvorstand / Krisenstabsleitung, 2 Min.)",
+      "ok": true,
+      "erwartet": "Bühne zeigt die Unterbrechung mit Restzeit; Moderation sieht Rolle und Rückkehr",
+      "beobachtet": "Bühne enthält Zeitangabe: ja; Moderation erwähnt B7: ja"
+    },
+    {
+      "id": "G",
+      "name": "Generalprobe: 27 Lagen und 4 öffentliche Überraschungen",
+      "ok": true,
+      "erwartet": "jedes Bild geladen; jeder vorgesehene Ton gestartet; Übungshinweis sichtbar, wo vorgesehen",
+      "beobachtet": "31 Bühnenzustände; Abweichungen: keine"
+    },
+    {
+      "id": "N3",
+      "name": "Stummschalten mitten im Ton (LK04)",
+      "ok": true,
+      "erwartet": "Kartenton stoppt sofort (≤ 3 s); nach Aufheben startet er nicht ungefragt neu, sondern über „Ton erneut abspielen“ (Hintergrundton gibt es nur vor der Krise und in den Vorboten)",
+      "beobachtet": "vorher: läuft telefon.mp3; nach Stumm: Kartenton aus, Hintergrund aus; nach Aufheben: Kartenton aus, Hintergrund aus"
+    },
+    {
+      "id": "N3",
+      "name": "Ton erneut abspielen nach Stummschaltung",
+      "ok": true,
+      "erwartet": "Kartenton startet von vorn",
+      "beobachtet": "Kartenton läuft (telefon.mp3, 2.3 s)"
+    },
+    {
+      "id": "N4",
+      "name": "Zeitsprung mitten im Ton (LK04 → LK05)",
+      "ok": true,
+      "erwartet": "alter Ton endet; neue Lage ohne eigenen Ton bleibt still",
+      "beobachtet": "danach: Kartenton aus; Hintergrund aus"
+    },
+    {
+      "id": "N2",
+      "name": "Bühne neu laden mitten im Lauf",
+      "ok": true,
+      "erwartet": "Bühne zeigt sofort wieder die aktuelle Lage; Ton braucht einen Klick (Browserregel)",
+      "beobachtet": "Ton-Freigabe angezeigt: ja; aktuelle Lage „Die Bankfrist läuft“ sichtbar: ja; nach Klick Hintergrund aus"
+    },
+    {
+      "id": "F",
+      "name": "Abschluss auf der Bühne bis zum Fazit",
+      "ok": true,
+      "erwartet": "Nacharbeiten, Rechnung, Bilanz, Einordnung und Fazit erscheinen nacheinander",
+      "beobachtet": "6 Bildschirmfotos, letzte Phase: fazit"
+    },
+    {
+      "id": "M",
+      "name": "Keine Browserfehler in Bühne und Moderation",
+      "ok": true,
+      "erwartet": "keine JavaScript-Fehler",
+      "beobachtet": "keine"
+    }
+  ],
+  "generalprobe": [
+    {
+      "id": "LK01",
+      "titel": "Ein feuchter Fleck",
+      "bild": "02-LK01.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK02",
+      "titel": "Die Nachtmeldung",
+      "bild": "03-LK02.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK03",
+      "titel": "Vor der ersten Öffnung",
+      "bild": "04-LK03.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK04",
+      "titel": "480 Plätze fehlen",
+      "bild": "05-LK04.png",
+      "bildGeladen": true,
+      "sollTon": "telefon.mp3",
+      "ton": "telefon.mp3",
+      "uebungshinweis": null
+    },
+    {
+      "id": "B5",
+      "titel": "Vor dem falschen Eingang",
+      "bild": "06-B5.png",
+      "ausgeloest": true,
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK05",
+      "titel": "Die Bankfrist läuft",
+      "bild": "07-LK05.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK06",
+      "titel": "Anruf vom IT-Verbund",
+      "bild": "08-LK06.png",
+      "bildGeladen": true,
+      "sollTon": "telefon.mp3",
+      "ton": "telefon.mp3",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK07",
+      "titel": "Die Schlange vor dem Rathaus",
+      "bild": "09-LK07.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK08",
+      "titel": "1200 oder 1240?",
+      "bild": "10-LK08.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK09",
+      "titel": "Zwei Stimmen im Rathausflur",
+      "bild": "11-LK09.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK10",
+      "titel": "Ein Nachweis für morgen",
+      "bild": "12-LK10.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK11",
+      "titel": "Die Bank hat Rückmeldung",
+      "bild": "13-LK11.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "B6",
+      "titel": "Ein Gerücht geht herum",
+      "bild": "14-B6.png",
+      "ausgeloest": true,
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK12",
+      "titel": "Das Bürgertelefon ist überlastet",
+      "bild": "15-LK12.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK13",
+      "titel": "Ein Rechtsbehelf liegt in der Post",
+      "bild": "16-LK13.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK14",
+      "titel": "Ein Angebot für vier Wochen",
+      "bild": "17-LK14.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "B7",
+      "titel": "Die Stabsleitung ist gebunden",
+      "bild": "18-B7.png",
+      "ausgeloest": true,
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK15",
+      "titel": "Der Hauptausschuss fragt",
+      "bild": "19-LK15.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK16",
+      "titel": "Das Team am Limit",
+      "bild": "20-LK16.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK17",
+      "titel": "Nordkanal will Antworten",
+      "bild": "21-LK17.png",
+      "bildGeladen": true,
+      "sollTon": "telefon.mp3",
+      "ton": "telefon.mp3",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK18",
+      "titel": "Ein Raum für die Feuerwehr?",
+      "bild": "22-LK18.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK19",
+      "titel": "Mehr Plätze, neue Grenzen",
+      "bild": "23-LK19.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK20",
+      "titel": "Das Bild ist geklärt",
+      "bild": "24-LK20.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK21",
+      "titel": "Wer kommt zuerst dran?",
+      "bild": "25-LK21.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "B8",
+      "titel": "Eine zusätzliche Fristmeldung",
+      "bild": "26-B8.png",
+      "ausgeloest": true,
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK22",
+      "titel": "Der Plan für das Wochenende",
+      "bild": "27-LK22.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK23",
+      "titel": "Ein Samstag im Ersatzamt",
+      "bild": "28-LK23.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK24",
+      "titel": "Der Rückstand bekommt Namen",
+      "bild": "29-LK24.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK25",
+      "titel": "Die Sanierung dauert",
+      "bild": "30-LK25.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK26",
+      "titel": "Ein Bericht an die Politik",
+      "bild": "31-LK26.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    },
+    {
+      "id": "LK27",
+      "titel": "Geöffnet – aber anders",
+      "bild": "32-LK27.png",
+      "bildGeladen": true,
+      "sollTon": null,
+      "ton": "–",
+      "uebungshinweis": null
+    }
+  ]
+}

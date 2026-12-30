@@ -32,6 +32,7 @@ function bill(nachspiel, optionen) {
     versicherungText: nachspiel.versicherung ? nachspiel.versicherung.text : null,
     versicherungErlaeuterung: nachspiel.versicherung ? (nachspiel.versicherung.erlaeuterung || null) : null,
     eigenanteil,
+    ...(nachspiel.jahreshaushalt ? { jahreshaushalt: nachspiel.jahreshaushalt, anteilJahreshaushalt: eigenanteil / nachspiel.jahreshaushalt } : {}),
     anteilJahresgewinnOhneErstattung: jahresgewinn ? summe / jahresgewinn : null,
     jahresumsatz: nachspiel.jahresumsatz || null,
     umsatzrendite: nachspiel.umsatzrendite || null,
@@ -51,7 +52,7 @@ function steps(nachspiel, optionen) {
   const m = activePosten(nachspiel, optionen).length;
   for (let k = 1; k <= m; k++) list.push({ phase: 'rechnung', reveal: k });
   list.push({ phase: 'bilanz', reveal: 0 });
-  if (nachspiel.jahresumsatz && nachspiel.umsatzrendite) list.push({ phase: 'aha', reveal: 0 });
+  if (nachspiel.jahreshaushalt || (nachspiel.jahresumsatz && nachspiel.umsatzrendite)) list.push({ phase: 'aha', reveal: 0 });
   list.push({ phase: 'fazit', reveal: 0 });
   return list;
 }
@@ -82,9 +83,9 @@ function view(nachspiel, finaleState) {
     postenGesamt: b.posten.length,
     laufendeSumme: sichtbarePosten.reduce((s, p) => s + (Number(p.betrag) || 0), 0),
     bilanz: reached('bilanz') ? {
-      summe: b.summe, versicherung: b.versicherung, versicherungText: b.versicherungText, versicherungErlaeuterung: b.versicherungErlaeuterung, eigenanteil: b.eigenanteil
+      summe: b.summe, versicherung: b.versicherung, versicherungText: b.versicherungText, versicherungErlaeuterung: b.versicherungErlaeuterung, eigenanteil: b.eigenanteil, ...(b.jahreshaushalt ? { jahreshaushalt: b.jahreshaushalt } : {})
     } : null,
-    aha: reached('aha') && b.jahresgewinn ? {
+    aha: reached('aha') && b.jahreshaushalt ? { jahreshaushalt: b.jahreshaushalt, anteilJahreshaushalt: b.anteilJahreshaushalt, eigenanteil: b.eigenanteil } : reached('aha') && b.jahresgewinn ? {
       jahresumsatz: b.jahresumsatz, umsatzrendite: b.umsatzrendite, jahresgewinn: b.jahresgewinn,
       anteilJahresgewinn: b.anteilJahresgewinn, noetigerZusatzumsatz: b.noetigerZusatzumsatz, eigenanteil: b.eigenanteil,
       summe: b.summe, versicherung: b.versicherung, anteilJahresgewinnOhneErstattung: b.anteilJahresgewinnOhneErstattung
@@ -106,7 +107,7 @@ function stepLabel(nachspiel, finaleState, offset) {
     case 'nacharbeiten': { const n = nachspiel.nacharbeiten[s.reveal - 1]; return `Nacharbeit ${s.reveal}/${nachspiel.nacharbeiten.length}: ${n.zahl} ${n.text}`; }
     case 'rechnung': { const p = posten[s.reveal - 1]; return `Kosten ${s.reveal}/${posten.length}: ${p.posten}`; }
     case 'bilanz': return 'Summe, Versicherung, Eigenanteil';
-    case 'aha': return 'Was das für das Unternehmen bedeutet (Jahresgewinn, nötiger Zusatzumsatz)';
+    case 'aha': if (nachspiel.jahreshaushalt) return 'Einordnung in den Jahreshaushalt'; return 'Was das für das Unternehmen bedeutet (Jahresgewinn, nötiger Zusatzumsatz)';
     case 'fazit': return 'Fazit: ' + nachspiel.fazit;
     default: return null;
   }

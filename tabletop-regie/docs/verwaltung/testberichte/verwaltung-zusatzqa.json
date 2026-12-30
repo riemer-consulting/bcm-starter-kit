@@ -1,0 +1,529 @@
+{
+  "baseline": "7cfb588f67433c174a06f78a1d5dc99290c9086f",
+  "delta": {
+    "nordtech": {
+      "kombinationen": 16,
+      "drehbuchIdentisch": true,
+      "abschlusssichtenIdentisch": true
+    },
+    "waterkant": {
+      "kombinationen": 32,
+      "drehbuchIdentisch": true,
+      "abschlusssichtenIdentisch": true
+    }
+  },
+  "haushalt": [
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "modul",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 612000,
+      "ist": 612000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "modul",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 609000,
+      "ist": 609000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "modul",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 603000,
+      "ist": 603000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "modul",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 600000,
+      "ist": 600000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "rahmen",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 551000,
+      "ist": 551000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "rahmen",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 548000,
+      "ist": 548000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "rahmen",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 542000,
+      "ist": 542000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "teil",
+        "rahmen",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 539000,
+      "ist": 539000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "modul",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 615000,
+      "ist": 615000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "modul",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 612000,
+      "ist": 612000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "modul",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 606000,
+      "ist": 606000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "modul",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 603000,
+      "ist": 603000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "rahmen",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 554000,
+      "ist": 554000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "rahmen",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 551000,
+      "ist": 551000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "rahmen",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 545000,
+      "ist": 545000
+    },
+    {
+      "optionen": [
+        "zentral",
+        "gesamt",
+        "rahmen",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 542000,
+      "ist": 542000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "modul",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 618000,
+      "ist": 618000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "modul",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 615000,
+      "ist": 615000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "modul",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 609000,
+      "ist": 609000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "modul",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 606000,
+      "ist": 606000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "rahmen",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 557000,
+      "ist": 557000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "rahmen",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 554000,
+      "ist": 554000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "rahmen",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 548000,
+      "ist": 548000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "teil",
+        "rahmen",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 545000,
+      "ist": 545000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "modul",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 621000,
+      "ist": 621000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "modul",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 618000,
+      "ist": 618000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "modul",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 612000,
+      "ist": 612000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "modul",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 609000,
+      "ist": 609000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "rahmen",
+        "schichten",
+        "triage"
+      ],
+      "erwartet": 560000,
+      "ist": 560000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "rahmen",
+        "schichten",
+        "fach"
+      ],
+      "erwartet": 557000,
+      "ist": 557000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "rahmen",
+        "nacharbeit",
+        "triage"
+      ],
+      "erwartet": 551000,
+      "ist": 551000
+    },
+    {
+      "optionen": [
+        "kontingent",
+        "gesamt",
+        "rahmen",
+        "nacharbeit",
+        "fach"
+      ],
+      "erwartet": 548000,
+      "ist": 548000
+    }
+  ],
+  "varianten": [
+    {
+      "m": 45,
+      "sp": null,
+      "rollen": 5,
+      "originär": true
+    },
+    {
+      "m": 45,
+      "sp": "fuehrung",
+      "rollen": 5,
+      "originär": true
+    },
+    {
+      "m": 45,
+      "sp": "leistungen",
+      "rollen": 5,
+      "originär": true
+    },
+    {
+      "m": 45,
+      "sp": "ressourcen",
+      "rollen": 5,
+      "originär": true
+    },
+    {
+      "m": 45,
+      "sp": "vertrauen",
+      "rollen": 5,
+      "originär": true
+    },
+    {
+      "m": 60,
+      "sp": null,
+      "rollen": 6,
+      "originär": true
+    },
+    {
+      "m": 60,
+      "sp": "fuehrung",
+      "rollen": 6,
+      "originär": true
+    },
+    {
+      "m": 60,
+      "sp": "leistungen",
+      "rollen": 6,
+      "originär": true
+    },
+    {
+      "m": 60,
+      "sp": "ressourcen",
+      "rollen": 6,
+      "originär": true
+    },
+    {
+      "m": 60,
+      "sp": "vertrauen",
+      "rollen": 6,
+      "originär": true
+    },
+    {
+      "m": 90,
+      "sp": null,
+      "rollen": 9,
+      "originär": true
+    },
+    {
+      "m": 90,
+      "sp": "fuehrung",
+      "rollen": 9,
+      "originär": true
+    },
+    {
+      "m": 90,
+      "sp": "leistungen",
+      "rollen": 9,
+      "originär": true
+    },
+    {
+      "m": 90,
+      "sp": "ressourcen",
+      "rollen": 9,
+      "originär": true
+    },
+    {
+      "m": 90,
+      "sp": "vertrauen",
+      "rollen": 9,
+      "originär": true
+    },
+    {
+      "m": 120,
+      "sp": null,
+      "rollen": 12,
+      "originär": true
+    },
+    {
+      "m": 120,
+      "sp": "fuehrung",
+      "rollen": 12,
+      "originär": true
+    },
+    {
+      "m": 120,
+      "sp": "leistungen",
+      "rollen": 12,
+      "originär": true
+    },
+    {
+      "m": 120,
+      "sp": "ressourcen",
+      "rollen": 12,
+      "originär": true
+    },
+    {
+      "m": 120,
+      "sp": "vertrauen",
+      "rollen": 12,
+      "originär": true
+    },
+    {
+      "m": 180,
+      "sp": null,
+      "rollen": 21,
+      "originär": true
+    },
+    {
+      "m": 180,
+      "sp": "fuehrung",
+      "rollen": 21,
+      "originär": true
+    },
+    {
+      "m": 180,
+      "sp": "leistungen",
+      "rollen": 21,
+      "originär": true
+    },
+    {
+      "m": 180,
+      "sp": "ressourcen",
+      "rollen": 21,
+      "originär": true
+    },
+    {
+      "m": 180,
+      "sp": "vertrauen",
+      "rollen": 21,
+      "originär": true
+    }
+  ],
+  "setup": {
+    "optionen": [
+      "scenario.nordtech.json",
+      "scenario.waterkant.json",
+      "scenario.verwaltung.json"
+    ],
+    "ausgewaehlt": "scenario.verwaltung.json"
+  }
+}
